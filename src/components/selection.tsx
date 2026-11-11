@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "./link";
-import { Check, Plus, Heart, ArrowRight, X, Scale } from "lucide-react";
+import { Check, ChevronUp, Plus, Heart, ArrowRight, X, Scale } from "lucide-react";
 import type { Product } from "@/lib/domain";
 import { getProducts } from "@/data/catalog";
 
@@ -41,8 +41,32 @@ export function useSelection() {
 }
 export function SelectionTray({ products }: { products: Product[] }) {
   const { ids, toggle, clear } = useSelection();
-  if (!ids.length) return null;
-  return <aside className="compare-tray" aria-label="已选对比产品"><div className="compare-tray-inner"><span className="tray-title"><Scale size={18}/><b>{ids.length}</b> 款待对比</span><div className="tray-products">{ids.map(id => <button key={id} className="tray-chip" onClick={() => toggle(id)} aria-label={`移除${products.find(p => p.id === id)?.name}`}>{products.find(p => p.id === id)?.name}<X size={13}/></button>)}</div><button className="text-button" onClick={clear}>清空</button><Link href={`/compare?ids=${ids.join(",")}`} className="button button-dark">开始对比 <ArrowRight size={16}/></Link></div></aside>;
+  const modal = useRef<HTMLDialogElement>(null);
+  const tray = useRef<HTMLElement>(null);
+  const chosen = ids.map(id => products.find(p => p.id === id)).filter((p): p is Product => !!p);
+  useEffect(() => {
+    if (!tray.current) return;
+    const observer = new ResizeObserver(entries => document.documentElement.style.setProperty("--compare-tray-height", `${entries[0].target.getBoundingClientRect().height}px`));
+    observer.observe(tray.current);
+    return () => { observer.disconnect(); document.documentElement.style.removeProperty("--compare-tray-height"); };
+  }, [ids.length > 0]);
+  useEffect(() => {
+    if (!ids.length && modal.current?.open) { modal.current.close(); document.getElementById("main")?.focus(); }
+  }, [ids]);
+  function remove(id: string) {
+    const buttons = Array.from(modal.current?.querySelectorAll<HTMLButtonElement>(".selection-remove") ?? []);
+    const index = ids.indexOf(id);
+    (buttons[index + 1] ?? buttons[index - 1])?.focus();
+    toggle(id);
+  }
+  return <>{ids.length > 0 && <aside ref={tray} className="compare-tray" aria-label="已选对比产品"><div className="compare-tray-inner"><button className="tray-title" aria-label="管理已选对比产品" aria-haspopup="dialog" onClick={() => modal.current?.showModal()}><Scale size={18}/><b>{ids.length}</b> 款待对比<ChevronUp size={14}/></button><div className="tray-products">{chosen.map(p => <button key={p.id} className="tray-chip" onClick={() => toggle(p.id)} aria-label={`移除${p.name}`}>{p.name}<X size={13}/></button>)}</div><button className="text-button" onClick={() => { clear(); document.getElementById("main")?.focus(); }}>清空</button><Link href={`/compare?ids=${ids.join(",")}`} className="button button-dark">开始对比 <ArrowRight size={16}/></Link></div></aside>}
+    <dialog className="selection-dialog" ref={modal} aria-labelledby="selection-title" onClick={event => { if (event.target === modal.current) modal.current.close(); }}>
+      <div className="dialog-heading"><h2 id="selection-title">已选对比产品</h2><button className="icon-button" aria-label="关闭已选产品" onClick={() => modal.current?.close()}><X size={20}/></button></div>
+      <p className="muted">已选 {chosen.length} / 4 款，移除后可继续添加。</p>
+      <ul className="selection-list">{chosen.map(p => <li key={p.id}><span><strong>{p.name}</strong><small>{p.model || p.series}</small></span><button className="icon-button selection-remove" aria-label={`移除${p.name}`} onClick={() => remove(p.id)}><X size={18}/></button></li>)}</ul>
+      <div className="selection-actions"><button className="button" onClick={() => modal.current?.close()}>继续挑选</button>{ids.length > 0 && <Link className="button button-dark" href={`/compare?ids=${ids.join(",")}`}>开始对比<ArrowRight size={16}/></Link>}</div>
+    </dialog>
+  </>;
 }
 export function CompareButton({ product, compact = false }: { product: Product; compact?: boolean }) {
   const { ids, toggle } = useSelection(); const selected = ids.includes(product.id); const full = ids.length >= 4 && !selected;

@@ -1,0 +1,80 @@
+import { test, expect } from "@playwright/test";
+
+const base = (process.env.BASE_PATH || "/").replace(/\/$/, "");
+
+test("mobile selection manager removes a hidden selection and lets the user replace it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.goto(`${base}/products/`);
+  await page.locator("astro-island[component-export='ProductExplorer']:not([ssr])").waitFor();
+  await expect(page.locator(".product-card")).toHaveCount(75);
+  const names = await page.locator(".product-card h3").allTextContents();
+  for (let index = 0; index < 4; index++) await page.locator(".product-card").nth(index).getByRole("button", { name: "加入对比", exact: true }).click();
+  const search = page.getByRole("textbox", { name: "搜索产品名称或型号" });
+  await search.fill("AD653");
+  await expect(page.getByRole("button", { name: "对比已满" }).first()).toBeDisabled();
+  const manage = page.getByRole("button", { name: "管理已选对比产品" });
+  await manage.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: /已选对比产品/ });
+  await expect(dialog.locator("li")).toHaveCount(4);
+  await expect(dialog).toContainText(names[0]);
+  await expect(dialog).toContainText("PB060");
+  const remove = dialog.getByRole("button", { name: `移除${names[0]}` });
+  await remove.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator("li")).toHaveCount(3);
+  await expect(dialog.getByRole("button", { name: `移除${names[1]}` })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(manage).toBeFocused();
+  await expect(search).toHaveValue("AD653");
+  await page.getByRole("button", { name: "加入对比", exact: true }).first().click();
+  await expect(page.locator(".tray-title")).toContainText("4");
+  await manage.click();
+  await dialog.getByRole("link", { name: "开始对比" }).click();
+  await expect(page.locator(".compare-product-head")).toHaveCount(4);
+  await expect(page.locator(".comparison-table thead")).not.toContainText(names[0]);
+  await page.reload();
+  await expect(page.locator(".compare-product-head")).toHaveCount(4);
+});
+
+test("selection manager handles the last removal and external clear", async ({ page, context }) => {
+  await page.goto(`${base}/compare/?ids=15-ultra`);
+  const manage = page.getByRole("button", { name: "管理已选对比产品" });
+  await manage.click();
+  const dialog = page.getByRole("dialog", { name: /已选对比产品/ });
+  await dialog.getByRole("button", { name: "移除15号电能柱 Ultra" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(manage).toHaveCount(0);
+  await expect(page.locator("#main")).toBeFocused();
+  await page.getByRole("combobox", { name: "添加对比产品" }).selectOption("6-power");
+  await manage.click();
+  const other = await context.newPage();
+  await other.goto(`${base}/products/6-power/`);
+  await other.getByRole("button", { name: "已加入", exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(manage).toHaveCount(0);
+  await expect(page.locator("#main")).toBeFocused();
+  await other.close();
+});
+
+test("enlarged mobile selections remain scrollable and do not cover the footer", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${base}/compare/?ids=6-power,15-ultra,6-card-2026,cable-240`);
+  await expect(page.locator(".tray-title")).toContainText("4");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await page.getByRole("button", { name: "管理已选对比产品" }).click();
+  const dialog = page.getByRole("dialog", { name: "已选对比产品" });
+  expect((await dialog.locator(".selection-list").boundingBox())!.height).toBeGreaterThanOrEqual(80);
+  const last = dialog.getByRole("button", { name: /移除/ }).last();
+  await last.focus();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator("li")).toHaveCount(3);
+  await page.keyboard.press("Escape");
+  await expect.poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--compare-tray-height")))).toBeGreaterThan(100);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  const footer = (await page.locator(".footer-meta").boundingBox())!;
+  const tray = (await page.locator(".compare-tray").boundingBox())!;
+  expect(footer.y + footer.height).toBeLessThanOrEqual(tray.y);
+});
