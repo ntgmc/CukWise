@@ -51,7 +51,7 @@ test("selection manager handles the last removal and external clear", async ({ p
   await manage.click();
   const other = await context.newPage();
   await other.goto(`${base}/products/6-power/`);
-  await other.getByRole("button", { name: "已加入", exact: true }).click();
+  await other.locator(".detail-actions").getByRole("button", { name: "已加入", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(manage).toHaveCount(0);
   await expect(page.locator("#main")).toBeFocused();

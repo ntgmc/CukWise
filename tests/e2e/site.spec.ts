@@ -72,7 +72,7 @@ test("search, favorites and compare survive document navigation", async ({ page 
   await expect(page).toHaveURL(new RegExp(`${base}/products/15-ultra/`));
   await page.locator("astro-island[component-export='default']:not([ssr])").waitFor();
   await page.getByRole("button", { name: "收藏产品", exact: true }).click();
-  await page.getByRole("button", { name: "加入对比", exact: true }).click();
+  await page.locator(".detail-actions").getByRole("button", { name: "加入对比", exact: true }).click();
   await expect(page.getByRole("complementary", { name: "已选对比产品" })).toBeVisible();
   await page.getByRole("link", { name: "我的收藏" }).click();
   await expect(page.locator(".product-card")).toHaveCount(1);

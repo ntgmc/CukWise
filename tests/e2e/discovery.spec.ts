@@ -117,7 +117,7 @@ test("compare edits persist, keep the tray consistent and synchronize across tab
   await expect(page.locator(".compare-product-head").first()).toContainText("10号电能棒");
   const other = await context.newPage();
   await other.goto(route("products/10-power/"));
-  await other.getByRole("button", { name:"已加入", exact:true }).click();
+  await other.locator(".detail-actions").getByRole("button", { name:"已加入", exact:true }).click();
   await expect(page.locator(".compare-product-head")).toHaveCount(1);
   await expect(page).toHaveURL(/ids=15-ultra/);
   await other.close();
