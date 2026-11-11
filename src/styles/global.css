@@ -268,19 +268,20 @@ legend { margin-bottom: var(--space-sm); font-size: var(--text-sm); }
 .guide-heading h1 { margin-block: var(--space-md); font-size: clamp(1.7rem, 3.4vw, 2.6rem); text-wrap: balance; }
 .guide-heading > p { font-size: var(--text-base); color: var(--color-ink-2); }
 .guide-heading > small { display: block; margin-top: var(--space-md); color: var(--color-muted); }
-.guide-layout { display: grid; gap: var(--space-xl); align-items: start; }
-.guide-prose { padding-top: 0; font-size: var(--text-base); }
+.guide-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-xl); align-items: start; }
+.guide-prose { min-width: 0; overflow-wrap: anywhere; padding-top: 0; font-size: var(--text-base); }
 .guide-prose h2 { font-size: var(--text-lg); }
 .guide-prose section:first-child h2 { margin-top: var(--space-md); }
 .guide-prose p { margin-bottom: var(--space-md); }
-.guide-checklist { padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: var(--color-surface); }
+.guide-checklist { padding: clamp(16px, 1.5rem, 24px); border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: var(--color-surface); }
 .guide-checklist h2 { font-size: var(--text-md); }
 .guide-checklist ul { padding-inline-start: var(--space-md); margin-block: var(--space-md); }
 .guide-checklist li { margin-bottom: var(--space-sm); color: var(--color-ink-2); }
-.guide-checklist > a { display: flex; margin-top: var(--space-sm); }
-.guide-prose .guide-picks > a { display: flex; align-items: center; gap: var(--space-sm); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; }
+.guide-checklist > a { display: flex; max-width: 100%; white-space: normal; margin-top: var(--space-sm); }
+.guide-prose .guide-picks > a { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; }
 .guide-picks img { flex-shrink: 0; width: 80px; height: 70px; object-fit: contain; }
-.guide-picks > a > span:first-of-type { flex: 1; }
+.guide-picks > a > span:first-of-type { flex: 1 1 180px; min-width: 0; }
+.guide-picks > a > span:last-child { margin-inline-start: auto; }
 .guide-picks small { display: block; color: var(--color-muted); margin-top: var(--space-xs); line-height: 1.7; }
 .guide-sources { border-top: 1px solid var(--color-rule); margin-top: var(--space-xl); }
 .guide-sources a { display: inline-block; padding-block: var(--space-xs); }
