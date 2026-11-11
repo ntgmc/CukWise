@@ -53,17 +53,17 @@ export function SelectionTray({ products }: { products: Product[] }) {
   useEffect(() => {
     if (!ids.length && modal.current?.open) { modal.current.close(); document.getElementById("main")?.focus(); }
   }, [ids]);
-  function remove(id: string) {
-    const buttons = Array.from(modal.current?.querySelectorAll<HTMLButtonElement>(".selection-remove") ?? []);
+  function remove(id: string, container: HTMLElement | null) {
+    const buttons = Array.from(container?.querySelectorAll<HTMLButtonElement>(".selection-remove, .tray-chip") ?? []);
     const index = ids.indexOf(id);
-    (buttons[index + 1] ?? buttons[index - 1])?.focus();
+    (buttons[index + 1] ?? buttons[index - 1] ?? document.getElementById("main"))?.focus();
     toggle(id);
   }
-  return <>{ids.length > 0 && <aside ref={tray} className="compare-tray" aria-label="已选对比产品"><div className="compare-tray-inner"><button className="tray-title" aria-label="管理已选对比产品" aria-haspopup="dialog" onClick={() => modal.current?.showModal()}><Scale size={18}/><b>{ids.length}</b> 款待对比<ChevronUp size={14}/></button><div className="tray-products">{chosen.map(p => <button key={p.id} className="tray-chip" onClick={() => toggle(p.id)} aria-label={`移除${p.name}`}>{p.name}<X size={13}/></button>)}</div><button className="text-button" onClick={() => { clear(); document.getElementById("main")?.focus(); }}>清空</button><Link href={`/compare?ids=${ids.join(",")}`} className="button button-dark">开始对比 <ArrowRight size={16}/></Link></div></aside>}
+  return <>{ids.length > 0 && <aside ref={tray} className="compare-tray" aria-label="已选对比产品"><div className="compare-tray-inner"><button className="tray-title" aria-label="管理已选对比产品" aria-haspopup="dialog" onClick={() => modal.current?.showModal()}><Scale size={18}/><b>{ids.length}</b> 款待对比<ChevronUp size={14}/></button><div className="tray-products">{chosen.map(p => <button key={p.id} className="tray-chip" onClick={() => remove(p.id, tray.current)} aria-label={`移除${p.name}`}>{p.name}<X size={13}/></button>)}</div><button className="text-button" onClick={() => { clear(); document.getElementById("main")?.focus(); }}>清空</button><Link href={`/compare?ids=${ids.join(",")}`} className="button button-dark">开始对比 <ArrowRight size={16}/></Link></div></aside>}
     <dialog className="selection-dialog" ref={modal} aria-labelledby="selection-title" onClick={event => { if (event.target === modal.current) modal.current.close(); }}>
       <div className="dialog-heading"><h2 id="selection-title">已选对比产品</h2><button className="icon-button" aria-label="关闭已选产品" onClick={() => modal.current?.close()}><X size={20}/></button></div>
       <p className="muted">已选 {chosen.length} / 4 款，移除后可继续添加。</p>
-      <ul className="selection-list">{chosen.map(p => <li key={p.id}><span><strong>{p.name}</strong><small>{p.model || p.series}</small></span><button className="icon-button selection-remove" aria-label={`移除${p.name}`} onClick={() => remove(p.id)}><X size={18}/></button></li>)}</ul>
+      <ul className="selection-list">{chosen.map(p => <li key={p.id}><span><strong>{p.name}</strong><small>{p.model || p.series}</small></span><button className="icon-button selection-remove" aria-label={`移除${p.name}`} onClick={() => remove(p.id, modal.current)}><X size={18}/></button></li>)}</ul>
       <div className="selection-actions"><button className="button" onClick={() => modal.current?.close()}>继续挑选</button>{ids.length > 0 && <Link className="button button-dark" href={`/compare?ids=${ids.join(",")}`}>开始对比<ArrowRight size={16}/></Link>}</div>
     </dialog>
   </>;

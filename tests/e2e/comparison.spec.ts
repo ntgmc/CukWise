@@ -68,3 +68,77 @@ test("all hidden parameters can be restored without changing selected products",
   await expect(page.locator(".comparison-empty")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("cukwise:compare"))).toBe(ids);
 });
+
+test("removing products keeps keyboard focus on an adjacent product or the picker", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${base}/compare/?ids=10-plus,20-power,6-power`);
+  const remove = page.locator(".remove-compare");
+  await expect(remove).toHaveCount(3);
+  const nextName = await remove.nth(2).getAttribute("aria-label");
+  await remove.nth(1).focus();
+  await page.keyboard.press("Enter");
+  await expect(remove).toHaveCount(2);
+  await expect(remove.last()).toHaveAttribute("aria-label", nextName!);
+  await expect(remove.last()).toBeFocused();
+  await expect(remove.last()).toBeInViewport();
+  const focused = await remove.last().boundingBox();
+  const tray = await page.locator(".compare-tray").boundingBox();
+  expect(focused!.y + focused!.height).toBeLessThanOrEqual(tray!.y);
+  await page.keyboard.press("Enter");
+  await expect(remove).toHaveCount(1);
+  await expect(remove.first()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(remove).toHaveCount(0);
+  const picker = page.getByRole("combobox", { name: "添加对比产品" });
+  await expect(picker).toBeFocused();
+  await picker.selectOption("10-plus");
+  await expect(remove).toHaveCount(1);
+  await expect(page).toHaveURL(/ids=10-plus$/);
+});
+
+test("clearing a full comparison focuses the newly enabled product picker", async ({ page }) => {
+  await page.goto(`${base}/compare/?ids=10-plus,20-power,6-power,10-mini`);
+  const picker = page.getByRole("combobox", { name: "添加对比产品" });
+  await expect(picker).toBeDisabled();
+  await page.getByRole("button", { name: "清空对比", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(picker).toBeEnabled();
+  await expect(picker).toBeFocused();
+  await expect(page.locator(".comparison-table")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".comparison-table")).toHaveCount(0);
+});
+
+test("desktop tray removal keeps focus without reopening the selection dialog", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/compare/?ids=10-plus,20-power`);
+  const chips = page.locator(".tray-chip");
+  await expect(chips).toHaveCount(2);
+  await chips.first().focus();
+  await page.keyboard.press("Enter");
+  await expect(chips).toHaveCount(1);
+  await expect(chips.first()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(chips).toHaveCount(0);
+  await expect(page.locator("#main")).toBeFocused();
+});
+
+test("reordering keeps focus on an available direction for the same product", async ({ page }) => {
+  await page.goto(`${base}/compare/?ids=10-plus,20-power,6-power`);
+  await expect(page.locator(".compare-product-head")).toHaveCount(3);
+  const right = page.getByRole("button", { name: "10号电能棒 Plus向右移动", exact: true });
+  const left = page.getByRole("button", { name: "10号电能棒 Plus向左移动", exact: true });
+  await right.focus();
+  await page.keyboard.press("Enter");
+  await expect(right).toBeFocused();
+  await expect(page).toHaveURL(/ids=20-power%2C10-plus%2C6-power$/);
+  await page.keyboard.press("Enter");
+  await expect(right).toBeDisabled();
+  await expect(left).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(left).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(left).toBeDisabled();
+  await expect(right).toBeFocused();
+  await expect(page).toHaveURL(/ids=10-plus%2C20-power%2C6-power$/);
+});
