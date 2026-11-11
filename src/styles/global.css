@@ -424,10 +424,12 @@ legend { margin-bottom: var(--space-sm); font-size: var(--text-sm); }
 .selection-list small { display: block; color: var(--color-muted); }
 .selection-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
 .selection-actions .button { white-space: normal; }
-.search-dialog { position: fixed; inset: 0; margin: auto; width: min(620px, calc(100% - 2rem)); height: fit-content; max-height: min(80dvh, 700px); overflow: hidden; padding: var(--space-lg); background: var(--color-surface); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-md); z-index: var(--z-modal); }
+.search-dialog { position: fixed; inset: 0; margin: auto; width: min(620px, calc(100% - 2rem)); height: fit-content; max-height: min(80dvh, 700px); overflow-y: auto; padding: clamp(16px, 1.5rem, 24px); background: var(--color-surface); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-md); z-index: var(--z-modal); }
 .search-dialog[open] { display: flex; flex-direction: column; }
 .search-dialog > :not(.search-results) { flex-shrink: 0; }
-.search-results { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.search-dialog > .text-link { max-width: 100%; white-space: normal; }
+.search-dialog .icon-button { flex-shrink: 0; }
+.search-results { min-height: 80px; overflow-y: auto; overscroll-behavior: contain; }
 .search-dialog::backdrop { background: var(--color-overlay); }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-sm); }
 .search-field { display: flex; align-items: center; gap: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
