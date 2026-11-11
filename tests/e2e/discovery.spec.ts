@@ -3,6 +3,75 @@ import { test, expect } from "@playwright/test";
 const base = (process.env.BASE_PATH || "/").replace(/\/$/, "");
 const route = (value = "") => `${base}/${value}`;
 
+test("favorites show a first-use action and retain their scope when filters are cleared", async ({ page }) => {
+  await page.goto(route("products/?favorites=1"));
+  const favorites = page.getByRole("checkbox", { name: "只看收藏" });
+  await expect(favorites).toBeChecked();
+  await expect(page.locator(".empty-state")).toContainText("还没有收藏产品");
+  await page.locator(".empty-state").getByRole("link", { name: "浏览产品库" }).click();
+  await expect(favorites).not.toBeChecked();
+  const first = page.locator(".product-card").first();
+  const name = await first.getByRole("heading").innerText();
+  await first.getByRole("button", { name: "收藏产品", exact: true }).click();
+  await favorites.check();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await page.getByRole("button", { name: "数据线", exact: true }).click();
+  await expect(page.locator(".empty-state")).toContainText("没有符合条件的收藏");
+  await page.getByRole("button", { name: "清空条件，查看收藏" }).click();
+  await expect(favorites).toBeChecked();
+  await expect(page.getByRole("textbox", { name: "搜索产品名称或型号" })).toBeFocused();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(page.locator(".product-card")).toContainText(name);
+  await expect(page).toHaveURL(new RegExp(`\\?favorites=1$`));
+  await page.reload();
+  await expect(favorites).toBeChecked();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await page.getByRole("combobox", { name: "单口 PD 最低功率" }).selectOption("140");
+  await page.getByRole("button", { name: "清空筛选", exact: true }).click();
+  await expect(favorites).toBeChecked();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await favorites.uncheck();
+  await expect(page.locator(".product-card")).toHaveCount(75);
+  await expect(page.getByRole("button", { name: "取消收藏", exact: true })).toHaveCount(1);
+});
+
+for (const width of [320, 375]) {
+  test(`catalog search and empty-result recovery remain usable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(route("products/?category=cable&power=140&protocol=PD&budget=5000&sort=price&q=不存在的很长的产品型号ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"));
+    const search = page.getByRole("textbox", { name: "搜索产品名称或型号" });
+    await expect(search).toHaveValue(/^不存在/);
+    await expect(page.locator(".product-card")).toHaveCount(0);
+    expect((await page.locator(".input-search").boundingBox())!.width).toBeGreaterThanOrEqual(width - 34);
+    const clear = page.getByRole("button", { name: "清除搜索" });
+    expect((await clear.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    await search.focus();
+    await page.keyboard.press("Tab");
+    await expect(clear).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue("");
+    await expect(page.getByRole("combobox", { name: "单口 PD 最低功率" })).toHaveValue("140");
+    const reset = page.getByRole("button", { name: "清空条件，重新查找" });
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    const empty = await page.locator(".empty-state").boundingBox();
+    const action = await reset.boundingBox();
+    expect(action!.x).toBeGreaterThanOrEqual(empty!.x);
+    expect(action!.x + action!.width).toBeLessThanOrEqual(empty!.x + empty!.width);
+    await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    await reset.focus();
+    await page.keyboard.press("Enter");
+    await expect(search).toBeFocused();
+    await expect(page.locator(".product-card")).toHaveCount(75);
+    await expect(page).toHaveURL(new RegExp(`${base}/products/$`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator(".product-card").first().getByRole("button", { name: "加入对比" }).click();
+    await page.getByRole("link", { name: "开始对比" }).click();
+    await expect(page.locator(".compare-product-head")).toHaveCount(1);
+  });
+}
+
 test("search shows total matches, supports spaced models and opens the complete result list", async ({ page }) => {
   await page.goto(route("products/"));
   await page.getByRole("textbox", { name:"搜索产品名称或型号" }).fill("ＰＢ２００Ｕ");
