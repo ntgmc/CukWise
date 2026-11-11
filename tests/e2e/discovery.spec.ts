@@ -52,6 +52,7 @@ for (const width of [320, 375]) {
     await page.keyboard.press("Enter");
     await expect(search).toBeFocused();
     await expect(search).toHaveValue("");
+    await page.getByRole("button", { name: /筛选条件/ }).click();
     await expect(page.getByRole("combobox", { name: "单口 PD 最低功率" })).toHaveValue("140");
     const reset = page.getByRole("button", { name: "清空条件，重新查找" });
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
