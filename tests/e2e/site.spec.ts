@@ -35,7 +35,11 @@ test("all catalog photos decode locally and official specifications expand", asy
     const image = element as HTMLImageElement;
     image.loading = "eager";
     await image.decode();
-    return image.naturalWidth === 720 && image.naturalHeight === 520 && image.alt.length > 0;
+    const original = new Image();
+    original.src = image.src;
+    await original.decode();
+    return original.naturalWidth === 720 && original.naturalHeight === 520 && image.alt.length > 0 &&
+      image.naturalWidth === 360 && image.naturalHeight === 260;
   })));
   expect(decoded.every(Boolean)).toBe(true);
   for (const id of ["15-ultra", "cable-240", "fan-desk", "energy600", "6-card-2026"]) {
@@ -70,7 +74,7 @@ test("search, favorites and compare survive document navigation", async ({ page 
   await page.getByRole("combobox", { name: "搜索产品" }).fill("PB200U");
   await page.getByRole("option").first().click();
   await expect(page).toHaveURL(new RegExp(`${base}/products/15-ultra/`));
-  await page.locator("astro-island[component-export='default']:not([ssr])").waitFor();
+  await page.locator("astro-island[component-export='FavoriteButton']:not([ssr])").waitFor();
   await page.getByRole("button", { name: "收藏产品", exact: true }).click();
   await page.locator(".detail-actions").getByRole("button", { name: "加入对比", exact: true }).click();
   await expect(page.getByRole("complementary", { name: "已选对比产品" })).toBeVisible();
@@ -196,8 +200,9 @@ test("screenshot quotes preserve unmapped names, coupon terms and local sources"
   await expect(page.locator(".price-record").first()).not.toContainText("截至");
   await expect(page.locator(".price-record .badge").first()).toHaveText("好价");
   await expect(page.locator(".price-record").first()).toContainText("¥70");
-  await expect(page.locator(".price-chart circle")).toHaveCount(1);
-  await expect(page.locator(".price-chart circle title")).toHaveText("2026.10.31 · ¥70 · 普通用户");
+  await expect(page.locator(".price-chart")).toHaveCount(0);
+  await expect(page.locator("#prices .detail-callout")).toContainText("普通用户好价仅收录了 2026.10.31 一天");
+  await expect(page.locator(".price-record").first()).toContainText("普通用户");
   await expect(page.locator(".price-record").last()).toContainText("2026年双十一参考价");
   await expect(page.locator(".price-record").last()).toContainText("¥71");
   await expect(page.locator(".price-record a").first()).toHaveAttribute("href", `${base}/images/prices/1025-discount-guide.webp`);

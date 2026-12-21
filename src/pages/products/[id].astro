@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { CompareButton, FavoriteButton } from "../../components/selection";
 import ProductDetails from "../../components/product-details";
 import { getProducts } from "../../data/catalog";
 export function getStaticPaths() {
@@ -7,6 +8,11 @@ export function getStaticPaths() {
 }
 const { product } = Astro.props;
 ---
-<Layout title={product.name} description={product.summary}>
-  <ProductDetails product={product} client:load />
+<Layout title={`${product.name} ${product.model} 参数与价格`} description={`${product.name}（${product.model}）${product.summary} 查看详细规格、价格记录和资料来源。`} image={product.image}
+  schema={{ "@type": "Product", name: product.name, model: product.model, brand: { "@type": "Brand", name: "酷态科" } }}>
+  <ProductDetails product={product}>
+    <FavoriteButton slot="favorite" id={product.id} client:load />
+    <CompareButton slot="compare" product={{ id: product.id }} client:load />
+    <CompareButton slot="sidebar" product={{ id: product.id }} client:load />
+  </ProductDetails>
 </Layout>

@@ -4,7 +4,8 @@ import readingData from "./readings.json";
 import reviewData from "./reviews.json";
 import purchaseData from "./purchase-links.json";
 import type { PublicReview, Reading, PriceRecord } from "../lib/domain";
-import { readingKinds } from "../lib/domain";
+import { priceDay, readingKinds } from "../lib/domain";
+import { searchEntry } from "../lib/search";
 import { choice, day, object, safeUrl, text, validatePrice, validateProduct } from "../lib/validation";
 
 function uniqueIds<T extends { id: string }>(items: T[], label: string): T[] {
@@ -45,9 +46,25 @@ export function validatePublicReview(value: unknown): PublicReview {
     sourceUrl:safeUrl(v.sourceUrl),sourceLabel:text(v.sourceLabel,"评价来源",100) };
 }
 const reviews = uniqueIds((reviewData as unknown[]).map(validatePublicReview), "评价");
-export const getProducts = () => products.filter(p => p.status === "published");
-export const getProduct = (id: string) => getProducts().find(p => p.id === id);
-export const getPrices = (): PriceRecord[] => prices.filter(p => !p.archived && (p.productId === null || getProduct(p.productId))).sort((a,b) => b.recordedAt.localeCompare(a.recordedAt));
+const published = new Map(products.filter(p => p.status === "published").map(p => [p.id, p]));
+export const getProducts = () => [...published.values()];
+export const getProduct = (id: string) => published.get(id);
+export function getPrices(): PriceRecord[] {
+  const today = priceDay();
+  return prices.filter(p => !p.archived && p.recordedAt <= today && (p.productId === null || published.has(p.productId)))
+    .sort((a,b) => b.recordedAt.localeCompare(a.recordedAt));
+}
+
+export function getListings() {
+  const prices = getPrices().filter(price => price.eligibility === "public");
+  return getProducts().map(p => ({
+    ...searchEntry(p), category: p.category, image: p.image, tags: p.tags, protocols: p.protocols,
+    baseProductId: p.baseProductId, capacityMah: p.capacityMah, weightG: p.weightG,
+    pdOutputW: p.pdOutputW, maxOutputW: p.maxOutputW, summary: p.summary,
+    length: p.specs["线材长度"], prices: prices.filter(price => price.productId === p.id),
+  }));
+}
+export type Listing = ReturnType<typeof getListings>[number];
 export const getReadings = () => [...readings].sort((a, b) => b.date.localeCompare(a.date));
 export const getPurchaseUrl = (id: string) => purchaseLinks.get(id);
 export const getPublicReviews = (productId?: string) => reviews.filter(r => getProduct(r.productId) && (!productId || r.productId === productId));

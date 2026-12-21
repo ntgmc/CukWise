@@ -1,5 +1,32 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Insights from "../components/insights";
+import { getProduct, getReadings, getPublicReviews } from "../data/catalog";
+import { guides } from "../data/guides";
+import { withBase } from "../lib/paths";
+import { PageHeading, SectionHeading, GuideCard, ReviewCard } from "../components/ui";
+const readings = getReadings().map(r => {
+  const products = r.productIds.map(getProduct).filter(p => !!p);
+  return { ...r, categories: [...new Set(products.map(p => p.category))], models: products.map(p => `${p.name} ${p.model}`).join(" ") };
+});
+const reviews = getPublicReviews();
 ---
-<Layout title="选购指南与评测资料"><Insights client:load /></Layout>
+<Layout title="选购指南与评测资料" description="按用途阅读酷态科选购指南，按产品、作者或类型检索第三方实测、拆解、视频和评测摘要。">
+  <PageHeading title="选购指南与评测" description={`${guides.length} 篇站内指南、${readings.length} 篇外部资料、${reviews.length} 条评测摘要。`}>
+    <nav class="insights-links" aria-label="选购资料栏目">
+      <a class="text-link" href="#guides">选购指南</a><a class="text-link" href="#sources">外部资料</a><a class="text-link" href="#summaries">评测摘要</a>
+    </nav>
+  </PageHeading>
+  <section id="guides">
+    <SectionHeading title="按用途选购" />
+    <div class="reading-grid">{guides.map(guide => <GuideCard guide={guide} />)}</div>
+  </section>
+  <Insights readings={readings} client:load />
+  <section class="page-section" id="summaries">
+    <SectionHeading title="评测重点，先读几条" />
+    <div class="review-list">{reviews.map(r => <div>
+      <ReviewCard review={r}/>
+      <a class="text-link" href={withBase(`/products/${r.productId}#experiences`)}>{getProduct(r.productId)?.name} ↗</a>
+    </div>)}</div>
+  </section>
+</Layout>

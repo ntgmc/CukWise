@@ -1,9 +1,55 @@
+import { memo } from "react";
+import type { Listing } from "@/data/catalog";
+import { categories, dateLabel, money, publicQuote } from "@/lib/domain";
 import Link from "./link";
-import {ArrowUpRight} from "lucide-react";
-import {categories,currentPrice,lowestPrice,referencePrice,money,type Product,type PriceRecord} from "@/lib/domain";
-import {CompareButton,FavoriteButton} from "./selection";
-import {ProductArt} from "./product-art";
-export function ProductCard({product,prices}:{product:Product;prices:PriceRecord[]}) {
-  const current=currentPrice(prices,product.id);const low=lowestPrice(prices,product.id);const reference=referencePrice(prices,product.id);
-  return <article className="product-card"><div className="product-image"><Link href={`/products/${product.id}`} aria-label={`查看${product.name}`}><ProductArt product={product}/></Link><span className="category-label">{product.baseProductId?"限定产品":categories[product.category]}</span><FavoriteButton id={product.id}/></div><div className="product-card-body"><div className="product-model">{product.model||product.series}</div><h3><Link href={`/products/${product.id}`}>{product.name}<ArrowUpRight size={16}/></Link></h3><p className="product-summary">{product.summary}</p><div className="product-tags">{product.tags.slice(0,2).map(tag=><span key={tag}>{tag}</span>)}</div><div className="product-card-bottom"><div>{current?<><strong className="price">¥{money(current.amountCents)}</strong><small>当前到手价</small></>:low?<><strong className="price">¥{money(low.amountCents)}</strong><small>已收录普通用户最低价</small></>:reference?<><strong className="price">¥{money(reference.amountCents)}</strong><small>参考报价</small></>:<><strong className="price-missing">暂无报价</strong><small>查看规格与购买入口</small></>}</div><CompareButton product={product} compact/></div></div></article>;
+import { CompareButton, FavoriteButton } from "./selection";
+import { ProductArt } from "./product-art";
+
+function keyFacts(p: Listing) {
+  const facts = [
+    p.capacityMah && `${p.capacityMah.toLocaleString("zh-CN")} mAh`,
+    p.length,
+    p.pdOutputW ? `单口 PD ${p.pdOutputW} W` : p.maxOutputW && `标称 ${p.maxOutputW} W`,
+    p.weightG && `${p.weightG} g`,
+  ].filter(Boolean);
+  return facts.length >= 2 ? facts.join(" · ") : p.summary;
 }
+
+export const ProductCard = memo(function ProductCard({ product: p }: { product: Listing }) {
+  const quote = publicQuote(p.prices, p.id);
+  const href = `/products/${p.id}`;
+  return (
+    <article className="product-card">
+      <div className="product-image">
+        <Link href={href} aria-label={`查看${p.name}`}>
+          <ProductArt product={p} />
+        </Link>
+        <span className="category-label">{p.baseProductId ? "限定版" : categories[p.category]}</span>
+        <FavoriteButton id={p.id} />
+      </div>
+      <div className="product-card-body">
+        <span className="product-model">
+          {p.model || p.series}
+          {p.alias && ` · 目录 ${p.alias}`}
+        </span>
+        <h3>
+          <Link href={href}>{p.name}</Link>
+        </h3>
+        <p className="product-summary">{keyFacts(p)}</p>
+        <div className="product-card-bottom">
+          {quote ? (
+            <Link href={`${href}#prices`}>
+              <strong className="price">¥{money(quote.record.amountCents)}</strong>
+              <small>
+                {quote.label} · {dateLabel(quote.record.recordedAt)}
+              </small>
+            </Link>
+          ) : (
+            <span className="price-missing">暂无公开报价</span>
+          )}
+          <CompareButton product={p} compact />
+        </div>
+      </div>
+    </article>
+  );
+});

@@ -131,7 +131,8 @@ test("detail pages group specifications and link sibling editions without inheri
   await page.goto(route("products/6-card-2026/"));
   await expect(page.locator(".detail-glance")).toContainText("未公开");
   await page.getByText(/同系列版本 · 共/).click();
-  await expect(page.locator(".related-editions a")).toHaveCount(4);
+  await expect(page.locator('.related-editions a[href*="/products/"]')).toHaveCount(4);
+  await expect(page.locator('.related-editions a[href*="/compare/"]')).toHaveCount(4);
   await expect(page.locator(".related-editions a[href$='/6-card-2025/']")).toBeVisible();
   await expect(page.locator(".spec-groups h3")).toContainText(["基本信息", "容量与功率", "接口与协议", "输入与输出", "尺寸与线材", "使用与资料"]);
   await page.goto(route("products/cable-100-15/"));

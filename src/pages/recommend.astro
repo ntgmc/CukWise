@@ -4,8 +4,8 @@ import { PageHeading } from "../components/ui";
 import { RecommendationForm } from "../components/recommendation-form";
 import { getProducts, getPrices } from "../data/catalog";
 ---
-<Layout title="帮我选">
-  <PageHeading title="从你的设备开始选" description="告诉我们平时怎么用，一起缩小选择范围。" />
-  <RecommendationForm products={getProducts()} prices={getPrices()} client:load />
+<Layout title="帮我选充电器与移动电源" description="根据手机或笔记本的充电协议、单口 PD 功率、预算和重量，核对酷态科候选型号。">
+  <PageHeading title="按设备选产品" description="选择设备和场景，查看最多三款建议。预算和重量可以留空。" />
+  <RecommendationForm products={getProducts().filter(p => ["charger", "powerbank"].includes(p.category))} prices={getPrices().filter(p => p.kind === "deal" && p.eligibility === "public")} client:load />
   <noscript><p class="inline-note">启用 JavaScript 后，可根据设备和用途匹配产品。</p></noscript>
 </Layout>

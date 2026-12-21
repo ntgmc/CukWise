@@ -1,10 +1,87 @@
-import {ArrowUpRight} from "lucide-react";
-import {dateLabel,eligibilityLabels,isCurrentDeal,money,type PriceRecord} from "@/lib/domain";
-import {sourceHref} from "@/lib/paths";
+import { ArrowUpRight } from "lucide-react";
+import { dateLabel, eligibilityLabels, isCurrentDeal, money, type PriceRecord } from "@/lib/domain";
+import { sourceHref } from "@/lib/paths";
 
-export function PriceHistory({prices}:{prices:PriceRecord[]}) {
-  const deals=prices.filter(p=>p.kind==="deal").sort((a,b)=>a.recordedAt.localeCompare(b.recordedAt));
-  const amounts=deals.map(p=>p.amountCents);const min=Math.min(...amounts);const max=Math.max(...amounts);
-  return <>{deals.length>0&&<figure className="price-chart"><figcaption>已收录好价 <span>按记录日期展示</span></figcaption><svg viewBox="0 0 720 180" role="img" aria-label="历史好价记录散点图"><line x1="55" y1="140" x2="695" y2="140"/><line x1="55" y1="40" x2="695" y2="40"/><text x="4" y="44">¥{money(max)}</text><text x="4" y="144">¥{money(min)}</text>{deals.map((p,index)=>{const date=Date.parse(p.recordedAt);const first=Date.parse(deals[0].recordedAt);const last=Date.parse(deals[deals.length-1].recordedAt);const x=last===first?375:75+(date-first)/(last-first)*590;const y=max===min?90:130-(p.amountCents-min)/(max-min)*80;return <g key={p.id}><circle cx={x} cy={y} r="5"><title>{`${dateLabel(p.recordedAt)} · ¥${money(p.amountCents)} · ${eligibilityLabels[p.eligibility]}`}</title></circle>{(index===0||index===deals.length-1)&&<text x={x} y="170" textAnchor="middle">{p.recordedAt.slice(2)}</text>}</g>;})}</svg></figure>}
-  <div className="record-list">{prices.map(p=><article className="price-record" key={p.id}><div className="record-amount"><strong>¥{money(p.amountCents)}</strong><span className={`badge ${isCurrentDeal(p)?"badge-green":""}`}>{p.kind==="reference"?"参考报价":isCurrentDeal(p)?"好价":"历史好价"}</span></div><div className="record-body"><h3>{p.platform} · {p.store}</h3><p>{p.conditions}</p><div className="record-meta"><span>收录于 {dateLabel(p.recordedAt)}</span><span>{eligibilityLabels[p.eligibility]}</span>{p.expiresAt&&<span>截至 {dateLabel(p.expiresAt)}</span>}</div></div><a className="text-link" href={sourceHref(p.sourceUrl)} target="_blank" rel="noreferrer">查看来源<ArrowUpRight size={15}/></a></article>)}</div></>;
+function PublicHistory({ prices }: { prices: PriceRecord[] }) {
+  const deals = prices
+    .filter((p) => p.kind === "deal" && p.eligibility === "public")
+    .sort((a, b) => a.recordedAt.localeCompare(b.recordedAt));
+  if (!deals.length) return null;
+  const first = deals[0].recordedAt;
+  const last = deals[deals.length - 1].recordedAt;
+  if (first === last)
+    return <p className="detail-callout">普通用户好价仅收录了 {dateLabel(first)} 一天，暂时无法判断走势。</p>;
+  const amounts = deals.map((p) => p.amountCents);
+  const min = Math.min(...amounts);
+  const max = Math.max(...amounts);
+  return (
+    <figure className="price-chart">
+      <figcaption>
+        普通用户好价 · 最低 ¥{money(min)}{" "}
+        <span>
+          {dateLabel(first)} 至 {dateLabel(last)}
+        </span>
+      </figcaption>
+      <svg viewBox="0 0 480 124" role="img" aria-label="普通用户好价按收录日分布，逐条报价见下方">
+        <line x1="80" y1="104" x2="460" y2="104" />
+        <text x="0" y="108">
+          ¥{money(min)}
+        </text>
+        {max !== min && (
+          <>
+            <line x1="80" y1="20" x2="460" y2="20" />
+            <text x="0" y="24">
+              ¥{money(max)}
+            </text>
+          </>
+        )}
+        {deals.map((p) => {
+          const x =
+            80 +
+            ((Date.parse(p.recordedAt) - Date.parse(first)) / (Date.parse(last) - Date.parse(first))) * 380;
+          const y = 104 - ((p.amountCents - min) / (max - min || 1)) * 84;
+          return (
+            <circle key={p.id} cx={x} cy={y} r="5">
+              <title>{`${dateLabel(p.recordedAt)} · ¥${money(p.amountCents)} · 普通用户`}</title>
+            </circle>
+          );
+        })}
+      </svg>
+    </figure>
+  );
+}
+
+export function PriceHistory({ prices }: { prices: PriceRecord[] }) {
+  return (
+    <>
+      <PublicHistory prices={prices} />
+      <div className="record-list">
+        {prices.map((p) => (
+          <article className="price-record" key={p.id}>
+            <div className="record-amount">
+              <strong>¥{money(p.amountCents)}</strong>
+              <span className={`badge ${isCurrentDeal(p) ? "badge-green" : ""}`}>
+                {p.kind === "reference" ? "参考报价" : isCurrentDeal(p) ? "好价" : "历史好价"}
+              </span>
+            </div>
+            <div className="record-body">
+              <h3>
+                {p.platform} · {p.store}
+              </h3>
+              <p>{p.conditions}</p>
+              <div className="record-meta">
+                <span>收录于 {dateLabel(p.recordedAt)}</span>
+                <span>{eligibilityLabels[p.eligibility]}</span>
+                {p.expiresAt && <span>截至 {dateLabel(p.expiresAt)}</span>}
+              </div>
+            </div>
+            <a className="text-link" href={sourceHref(p.sourceUrl)} target="_blank" rel="noreferrer">
+              查看来源
+              <ArrowUpRight size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </>
+  );
 }

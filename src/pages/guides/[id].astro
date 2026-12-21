@@ -10,7 +10,8 @@ export function getStaticPaths() {
 const { guide } = Astro.props;
 const picks = guide.picks.map(pick => ({ ...pick, product: getProduct(pick.productId)! }));
 ---
-<Layout title={guide.title} description={guide.summary}>
+<Layout title={guide.title} description={guide.summary} image={picks[0]?.product.image}
+  schema={{ "@type": "Article", headline: guide.title, dateModified: guide.updatedAt, inLanguage: "zh-CN", author: { "@type": "Organization", name: "CukWise" } }}>
   <a class="back-link" href={withBase("/insights")}>← 返回选购指南</a>
   <article class="guide-article">
     <header class="guide-heading"><span class="badge badge-green">站内选购指南</span><h1>{guide.title}</h1><p>{guide.summary}</p><small>更新于 {dateLabel(guide.updatedAt)}</small></header>

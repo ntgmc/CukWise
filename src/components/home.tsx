@@ -1,29 +1,139 @@
+import type { ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, BatteryCharging, PlugZap, Cable, Car } from "lucide-react";
+import { getProducts, getPrices, getReadings, getProduct } from "@/data/catalog";
+import { guides } from "@/data/guides";
+import { categories, currentPrice, dateLabel, money, specValue } from "@/lib/domain";
 import Link from "./link";
-import {ArrowRight,ArrowUpRight,BatteryCharging,PlugZap,Cable,Car,MoveRight,Scale,BookOpen} from "lucide-react";
-import {getProducts,getPrices,getReadings,getPublicReviews} from "@/data/catalog";
-import {guides} from "@/data/guides";
-import {ProductCard} from "@/components/product-card";
-import {ProductArt} from "@/components/product-art";
-import {SectionHeading,ReadingCard,GuideCard} from "@/components/ui";
-import {currentPrice,dateLabel,eligibilityLabels,money} from "@/lib/domain";
+import { ProductArt } from "./product-art";
+import { SectionHeading, ReadingCard, GuideCard } from "./ui";
 
-export default function Home() {
-  const products=getProducts();const prices=getPrices();const readings=getReadings();const reviews=getPublicReviews();
-  const picks=["6-power","10-plus","15-ultra","6-card"].map(id=>products.find(p=>p.id===id)!).filter(Boolean);
-  const featured=products.find(p=>p.id==="15-ultra")??products[0];
-  const featuredPrices=products.filter(p=>!p.baseProductId&&["powerbank","charger"].includes(p.category)).flatMap(p=>{const price=currentPrice(prices,p.id);return price?[price]:[];}).slice(0,3);
-  const left=products.find(p=>p.id==="6-power");const right=products.find(p=>p.id==="15-ultra");
-  const count=(category:string)=>products.filter(p=>p.category===category&&!p.baseProductId).length;
-  return <>
-    <div className="home-intro"><span className="intro-label">给每一台设备，找到合适的电量</span><Link href="/about" className="intro-about">关于这份选购指南 <ArrowUpRight size={14}/></Link></div>
-    <section className="home-hero"><div className="hero-copy"><h1>充电装备，<br/>选适合自己的。</h1><p>查参数、看价格、读评测，<br className="desktop-break"/>按设备和用途挑选。</p><div className="hero-actions"><Link className="button button-dark" href="/recommend">帮我选一款 <ArrowUpRight size={17}/></Link><Link className="text-link" href="/products">先逛产品库 <ArrowRight size={17}/></Link></div><div className="hero-footnote"><span>{products.length} 款产品已整理</span><span className="separator"/><span>参数 · 价格 · 评测</span></div></div>
-      {featured&&<Link href={`/products/${featured.id}`} className="hero-product"><div className="hero-product-top"><span>产品档案</span><ArrowUpRight size={20}/></div><ProductArt product={featured}/><div className="hero-product-info"><div><span className="hero-product-model">{featured.model||featured.series}</span><h2>{featured.name}</h2></div><div className="hero-product-spec"><strong>{featured.pdOutputW??featured.maxOutputW??"—"}<small> W</small></strong><span>{featured.pdOutputW?"单口 PD 输出":"标称最大输出"}</span></div></div></Link>}
-    </section>
-    <nav className="category-rail" aria-label="按品类查看">{[["powerbank","移动电源",BatteryCharging],["charger","充电器",PlugZap],["cable","数据线",Cable],["car","车载充电",Car]].map(([id,label,Icon])=>{const I=Icon as typeof BatteryCharging;return <Link href={`/products?category=${id}`} key={String(id)}><I size={23}/><span>{String(label)}<small>{count(String(id))} 款标准产品</small></span><ArrowUpRight size={16}/></Link>;})}</nav>
-    <section className="page-section"><SectionHeading title="从这几款开始看" description="小巧随身，或是给笔记本补能，各有合适的选择。" href="/products" label="浏览产品库"/><div className="product-grid">{picks.map(p=><ProductCard key={p.id} product={p} prices={prices}/>)}</div></section>
-    <section className="decision-band"><div className="decision-copy"><Scale size={27}/><h2>看着差不多，<br/>用起来差在哪？</h2><p>把备选放在一起，从协议、接口到体积重量，逐项比较。</p><Link href="/compare" className="text-link">打开参数对比 <ArrowRight size={17}/></Link></div><div className="decision-preview"><div className="preview-head"><span>随身补能</span><span>小容量</span><span>大容量</span></div><div className="preview-products"><div>{left&&<ProductArt product={left} small/>}<strong>{left?.name}</strong></div><span className="versus">vs</span><div>{right&&<ProductArt product={right} small/>}<strong>{right?.name}</strong></div></div><dl className="preview-values"><div><dt>电池容量</dt><dd>{left?.capacityMah?.toLocaleString("zh-CN")??"—"} mAh</dd><dd>{right?.capacityMah?.toLocaleString("zh-CN")??"—"} mAh</dd></div><div><dt>标称最大输出</dt><dd>{left?.maxOutputW??"—"} W</dd><dd>{right?.maxOutputW??"—"} W</dd></div></dl><Link href="/compare?ids=6-power,15-ultra" className="preview-link">比较这两款 <MoveRight size={18}/></Link></div></section>
-    <section className="page-section"><SectionHeading title="价格有记录，入手有参考" description="每条报价保留日期、来源和购买条件。" href="/deals" label="查看价格记录"/><div className="home-price-layout"><div className="price-list">{featuredPrices.length===0&&<p className="inline-note">暂无当前好价，可查看历史记录。</p>}{featuredPrices.map(price=>{const p=products.find(p=>p.id===price.productId);if(!p)return null;return <Link href={`/products/${p.id}#prices`} className="price-list-row" key={price.id}><div className="price-thumb"><ProductArt product={p} small/></div><div className="price-list-main"><h3>{p.name}</h3><span>{price.kind==="reference"?"参考报价":eligibilityLabels[price.eligibility]} · {dateLabel(price.recordedAt)}</span></div><div className="price-list-value"><strong>¥{money(price.amountCents)}</strong><span>{price.platform}</span></div><ArrowUpRight size={16}/></Link>;})}</div><aside className="price-explainer"><BookOpen size={23}/><h3>同一个价格，<br/>先看看条件。</h3><p>按普通用户、会员、新客和地区补贴，查找自己能用的优惠。</p><Link href="/deals" className="text-link">查看价格记录 <ArrowUpRight size={16}/></Link></aside></div></section>
-    <section className="page-section"><SectionHeading title="先按用途，把范围缩小" description="手机、笔记本、桌面同充，需要留意的参数各不相同。" href="/insights" label={`全部 ${guides.length} 篇指南`}/><div className="reading-grid">{guides.slice(0,4).map(guide=><GuideCard key={guide.id} guide={guide}/>)}</div></section>
-    <section className="page-section"><SectionHeading title="看看评测，再做决定" description={`${readings.length} 篇外部资料、${reviews.length} 条评测摘要。`} href="/insights#sources" label="查看评测资料"/><div className="reading-grid">{readings.filter(r=>r.kind==="review").slice(0,2).map(reading=><ReadingCard key={reading.id} reading={reading}/>)}</div></section>
-  </>;
+const departments = { powerbank: BatteryCharging, charger: PlugZap, cable: Cable, car: Car };
+
+export default function Home({ children }: { children: ReactNode }) {
+  const products = getProducts();
+  const prices = getPrices();
+  const readings = getReadings()
+    .filter((r) => r.kind === "review")
+    .slice(0, 2);
+  const pair = [getProduct("10-mini"), getProduct("10-power")].filter((p) => !!p);
+  const offers = products
+    .flatMap((product) => {
+      const price = currentPrice(prices, product.id);
+      return price ? [{ product, price }] : [];
+    })
+    .sort((a, b) => b.price.recordedAt.localeCompare(a.price.recordedAt))
+    .slice(0, 4);
+
+  return (
+    <>
+      <section className="home-hero">
+        <div className="hero-copy">
+          <Link className="intro-label" href="/about">
+            独立选购指南 · 收录 {products.length} 款产品 <ArrowUpRight size={14} />
+          </Link>
+          <h1>
+            酷态科充电装备
+            <br />
+            怎么选？
+          </h1>
+          <p>从手机或笔记本出发，核对充电功率、重量和预算。</p>
+          <div className="hero-actions">
+            <Link className="button button-dark" href="/recommend">
+              按设备帮我选 <ArrowRight size={17} />
+            </Link>
+            <Link className="text-link" href="/products">
+              浏览产品库 <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+        {pair.length === 2 && (
+          <section className="decision-preview hero-product">
+            <h2>同为 10 号，差在哪？</h2>
+            <div className="preview-products hero-product-spec">
+              {pair.map((p) => (
+                <div key={p.id}>
+                  <Link href={`/products/${p.id}`}>
+                    <ProductArt product={p} priority />
+                    <strong>{p.name}</strong>
+                  </Link>
+                  <span>
+                    单口 PD <b>{specValue(p, "pdOutputW")}</b> · {specValue(p, "weightG")}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <Link href={`/compare?ids=${pair.map((p) => p.id).join(",")}`} className="preview-link">
+              比较这两款 <ArrowRight size={16} />
+            </Link>
+          </section>
+        )}
+      </section>
+      <nav className="category-rail" aria-label="按品类查看">
+        {Object.entries(departments).map(([id, Icon]) => (
+          <Link href={`/products?category=${id}`} key={id}>
+            <Icon size={24} />
+            <span>
+              {categories[id as keyof typeof departments]}
+              <small>{products.filter((p) => p.category === id && !p.baseProductId).length} 款标准产品</small>
+            </span>
+            <ArrowUpRight size={16} />
+          </Link>
+        ))}
+      </nav>
+      <section className="page-section">
+        <SectionHeading
+          title="随身充电"
+          description="从轻便应急到笔记本供电，先看单口功率和重量。"
+          href="/products?category=powerbank"
+          label="全部移动电源"
+        />
+        <div className="product-grid">{children}</div>
+      </section>
+      <section className="page-section">
+        <SectionHeading
+          title="普通用户好价记录"
+          description="按收录日展示。活动及优惠券可能已失效，点开查看用券条件和来源。"
+          href="/deals"
+          label="查找优惠"
+        />
+        <div className="price-list">
+          {offers.length === 0 && <p className="inline-note">暂未收录普通用户好价，可查看其他价格记录。</p>}
+          {offers.map(({ product, price }) => (
+            <Link href={`/products/${product.id}#prices`} className="price-list-row" key={price.id}>
+              <div className="price-thumb">
+                <ProductArt product={product} />
+              </div>
+              <div className="price-list-main">
+                <h3>{product.name}</h3>
+                <span>
+                  {price.platform} · {price.store}
+                </span>
+              </div>
+              <div className="price-list-value">
+                <strong>¥{money(price.amountCents)}</strong>
+                <span>{dateLabel(price.recordedAt)}</span>
+              </div>
+              <ArrowUpRight size={16} />
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="page-section">
+        <SectionHeading title="按用途读指南" href="/insights" label={`全部 ${guides.length} 篇指南`} />
+        <div className="reading-grid">
+          {guides.slice(0, 4).map((guide) => (
+            <GuideCard key={guide.id} guide={guide} />
+          ))}
+        </div>
+      </section>
+      <section className="page-section">
+        <SectionHeading title="第三方评测" href="/insights#sources" label="评测与拆解" />
+        <div className="reading-grid">
+          {readings.map((reading) => (
+            <ReadingCard key={reading.id} reading={reading} />
+          ))}
+        </div>
+      </section>
+    </>
+  );
 }

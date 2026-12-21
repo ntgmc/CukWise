@@ -30,21 +30,35 @@ export const eligibilityLabels: Record<PriceRecord["eligibility"], string> = {
 };
 export const money = (cents: number) => new Intl.NumberFormat("zh-CN", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
 export const dateLabel = (date: string) => date.slice(0, 10).replaceAll("-", ".");
-export function isCurrentDeal(price: PriceRecord, today = new Date().toISOString().slice(0, 10)) {
+// These offers use calendar dates in mainland China, including the entire expiry day.
+export const priceDay = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
+export function isCurrentDeal(price: PriceRecord, today = priceDay()) {
   return price.kind === "deal" && !price.archived && price.recordedAt <= today && (price.expiresAt === null || price.expiresAt >= today);
 }
 export function lowestPrice(prices: PriceRecord[], productId: string, eligibility: PriceRecord["eligibility"] = "public") {
-  return prices.filter(p => p.productId === productId && p.kind === "deal" && !p.archived && p.eligibility === eligibility && p.recordedAt <= new Date().toISOString().slice(0, 10))
+  const today = priceDay();
+  return prices.filter(p => p.productId === productId && p.kind === "deal" && !p.archived && p.eligibility === eligibility && p.recordedAt <= today)
     .sort((a, b) => a.amountCents - b.amountCents || b.recordedAt.localeCompare(a.recordedAt))[0];
 }
 export function currentPrice(prices: PriceRecord[], productId: string) {
-  return prices.filter(p => p.productId === productId && p.eligibility === "public" && isCurrentDeal(p)).sort((a, b) => a.amountCents - b.amountCents)[0];
+  const today = priceDay();
+  return prices.filter(p => p.productId === productId && p.eligibility === "public" && isCurrentDeal(p, today))
+    .sort((a, b) => a.amountCents - b.amountCents || b.recordedAt.localeCompare(a.recordedAt))[0];
 }
 export function referencePrice(prices: PriceRecord[], productId: string) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = priceDay();
   return prices.filter(p => p.productId === productId && p.kind === "reference" && p.eligibility === "public" && !p.archived && p.recordedAt <= today)
     .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || a.amountCents - b.amountCents)[0];
 }
+export function publicQuote(prices: PriceRecord[], id: string) {
+  const current = currentPrice(prices, id);
+  if (current) return { record: current, label: "普通好价" };
+  const lowest = lowestPrice(prices, id);
+  if (lowest) return { record: lowest, label: "历史低价" };
+  const reference = referencePrice(prices, id);
+  if (reference) return { record: reference, label: "参考报价" };
+}
+
 export const baseSpecs = [
   ["model", "产品型号"], ["category", "产品分类"], ["series", "产品系列"],
   ["capacityMah", "电池容量"], ["maxOutputW", "标称最大输出"],

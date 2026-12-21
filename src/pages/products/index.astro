@@ -2,10 +2,16 @@
 import Layout from "../../layouts/Layout.astro";
 import { PageHeading } from "../../components/ui";
 import { ProductExplorer } from "../../components/product-explorer";
-import { getProducts, getPrices } from "../../data/catalog";
+import { getListings } from "../../data/catalog";
 ---
-<Layout title="产品库">
-  <PageHeading title="找到适合你的那一款" description="按品类、用途和参数查找，Mini、SE、Ultra 和限定版本都各有档案。" />
-  <ProductExplorer products={getProducts()} prices={getPrices()} client:load />
+<Layout title="酷态科产品库" description="按设备功率、快充协议、电池容量和预算筛选酷态科产品，查看型号、限定版本及价格记录。">
+  <PageHeading title="产品库" description="按型号搜索时自动包含限定版。笔记本充电请看单口 PD。" />
+  <script is:inline>
+    if (location.search) {
+      document.documentElement.classList.add("filtered-entry");
+      setTimeout(() => document.documentElement.classList.remove("filtered-entry"), 2500);
+    }
+  </script>
+  <ProductExplorer products={getListings()} client:load />
   <noscript><p class="inline-note">启用 JavaScript 后，可筛选产品、收藏和加入对比。</p></noscript>
 </Layout>

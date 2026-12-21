@@ -1,5 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Home from "../components/home";
+import { ProductCard } from "../components/product-card";
+import { getListings } from "../data/catalog";
+const listings = getListings();
+const picks = ["6-power", "10-mini", "10-plus", "15-ultra"].map(id => listings.find(p => p.id === id)).filter(p => !!p);
 ---
-<Layout><Home client:load /></Layout>
+<Layout>
+  <Home>
+    {picks.map(product => <ProductCard product={product} client:load />)}
+  </Home>
+</Layout>
