@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { getProducts } from "../../data/catalog";
 
 export function getStaticPaths() {
-  return getProducts().map(({ id, image }) => ({ params: { id }, props: { image } }));
+  return getProducts().filter(p=>p.image).map(({ id, image }) => ({ params: { id }, props: { image } }));
 }
 
 export const GET: APIRoute = async ({ props }) => {

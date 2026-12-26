@@ -1,20 +1,25 @@
 {
-  "name": "cukwise",
+  "name": "wattpick",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "npm run data:check && astro build",
+    "build": "npm run data:check && astro build && node scripts/check-static.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "typecheck": "astro check",
     "data:check": "tsx scripts/check-data.ts",
+    "assistant": "tsx server/main.ts legacy",
+    "build:server": "esbuild server/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=runtime/server.mjs && esbuild server/admin.tsx --bundle --minify --outfile=runtime/admin.js && node -e \"require('node:fs').copyFileSync('public/icon.svg', 'runtime/icon.svg')\"",
+    "admin:init": "node runtime/server.mjs init",
+    "start": "node runtime/server.mjs",
     "data:audit": "tsx scripts/audit-data.ts",
     "sources:check": "tsx scripts/check-sources.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run typecheck && npm test && npm run build:server && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.2",
@@ -30,6 +35,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
     "sharp": "^0.35.5",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0"

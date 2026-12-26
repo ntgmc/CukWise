@@ -1,295 +1,687 @@
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import Link from "./link";
-import { ArrowRight, ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ppsSource } from "@/data/devices";
+import { categories, money, type Product, type PriceRecord, type PublicReview } from "@/lib/domain";
+import { sourceHref } from "@/lib/paths";
+import { defaultRules, rulesFor, initialNeed, parseRequest, type Need } from "@/lib/request";
+import { alternatives, recommend, type Candidate } from "@/lib/recommend";
 import {
-  deviceProfiles,
-  scenarios,
-  validateRecommendation,
-  recommend,
-  type RecommendationInput,
-} from "@/lib/recommend";
-import { money, dateLabel } from "@/lib/domain";
-import { centsFromInput } from "@/lib/validation";
-import { CompareButton } from "./selection";
+  bindExplanation,
+  evidence,
+  followup,
+  role,
+  suggestedChange,
+  tradeoff,
+  type Explanation,
+} from "@/lib/evidence";
+import { conditions, context, fields, focuses, turnRequest, type Focus, type Turn } from "@/lib/turn";
+import { choice } from "@/lib/validation";
+import { Feedback, RegularDevices } from "./advisor-tools";
 import { ProductArt } from "./product-art";
-import { EmptyState } from "./ui";
-import type { Product, PriceRecord } from "@/lib/domain";
-type Result = ReturnType<typeof recommend>;
-export function RecommendationForm({ products, prices }: { products: Product[]; prices: PriceRecord[] }) {
-  const [category, setCategory] = useState("powerbank");
+import { CompareButton } from "./selection";
+import Link from "./link";
+import { apiOrigin, usePrices } from "./feed";
+
+const api = apiOrigin ? `${apiOrigin}/explain` : import.meta.env.PUBLIC_ASSISTANT_URL;
+const examples = [
+  "iPhone 16，通勤，100 元以内的充电器",
+  "65W 笔记本和 iPhone 15 同充，选充电宝",
+  "三星 S24 Ultra，想要轻便的充电头",
+];
+const followups = ["再加 iPad 10", "预算改为 150 元", "优先轻便", "预算不限"];
+const replies: Record<Focus, string[]> = {
+  device: ["65W PD 笔记本", "MacBook Air M3", "iPhone 16", "iPad 10"],
+  budget: ["预算 100 元", "预算 150 元", "预算不限"],
+  category: ["改查充电器", "改查充电宝"],
+  cable: ["只有 3A 线", "有 5A 线", "按建议配线"],
+  preference: ["优先轻便", "优先便宜", "自带线", "均衡"],
+};
+type Props = { products: Product[]; prices: PriceRecord[]; reviews: PublicReview[] };
+export function RecommendationForm({ products: builtin, prices: seed, reviews }: Props) {
+  const { prices, tag, status, library, message: priceMessage } = usePrices(seed);
+  const products = useMemo(
+    () => library?.products.filter((p) => p.category === "charger" || p.category === "powerbank") ?? builtin,
+    [library, builtin],
+  );
+  const rules = useMemo(
+    () =>
+      library
+        ? rulesFor(
+            library.devices,
+            library.outputs,
+            library.products.map((p) => p.brand),
+          )
+        : defaultRules,
+    [library],
+  );
+  const { devices, deviceById } = rules;
   const [ready, setReady] = useState(false);
+  const [input, setInput] = useState("");
+  const [need, setNeed] = useState(initialNeed);
   const [target, setTarget] = useState<Product>();
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState("");
-  const form = useRef<HTMLFormElement>(null);
-  const resultTitle = useRef<HTMLHeadingElement>(null);
-  const errorMessage = useRef<HTMLParagraphElement>(null);
+  const [question, setQuestion] = useState("");
+  const [inputError, setInputError] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof recommend>>();
+  const [ai, setAi] = useState<Explanation>();
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [focus, setFocus] = useState<Focus>();
+  const [optIn, setOptIn] = useState(false);
+  const [history, setHistory] = useState<{ need: Need; target?: Product; question: string; focus?: Focus }[]>(
+    [],
+  );
+  const field = useRef<HTMLTextAreaElement>(null),
+    heading = useRef<HTMLHeadingElement>(null);
+  const request = useRef<AbortController | null>(null);
   useEffect(() => {
-    if (result) {
-      resultTitle.current?.focus();
-      resultTitle.current?.scrollIntoView({ block: "start" });
-    }
-  }, [result]);
-  useEffect(() => {
-    if (error) errorMessage.current?.focus();
-  }, [error]);
-  function edit() {
-    setResult(null);
-    setError("");
-    form.current?.querySelector<HTMLInputElement>('input[name="category"]:checked')?.focus();
-    form.current?.scrollIntoView({ block: "start" });
-  }
-  useEffect(() => {
+    if (status === "loading") return;
     const params = new URLSearchParams(location.search);
     const product = products.find((p) => p.id === params.get("product"));
     setTarget(product);
     setReady(true);
-    setCategory(product?.category ?? (params.get("category") === "charger" ? "charger" : "powerbank"));
-  }, [products]);
-  function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-    const f = new FormData(event.currentTarget);
+    if ((product?.category ?? params.get("category")) === "powerbank")
+      setNeed({ ...initialNeed, category: "powerbank" });
+    return () => request.current?.abort();
+  }, [products, status]);
+  function cancel() {
+    request.current?.abort();
+    setMessage("");
+    setInputError("");
+    setAi(undefined);
+    setBusy(false);
+  }
+  function reset() {
+    cancel();
+    setHistory([]);
+    setOptIn(false);
+    setFocus(undefined);
+    setTarget(undefined);
+    setInput("");
+    setQuestion("");
+    setNeed(initialNeed);
+    setResult(undefined);
+    field.current?.focus();
+  }
+  function undo() {
+    const last = history.at(-1);
+    if (!last) return;
+    cancel();
+    setHistory(history.slice(0, -1));
+    setFocus(last.focus);
+    setTarget(last.target);
+    show(last.need, last.question, true, last.target?.id);
+  }
+  function show(current: Need, query = "", restoring = false, targetId?: string) {
+    if (!restoring) setHistory([...history.slice(-19), { need, target, question, focus }]);
+    setNeed(current);
+    setInput("");
+    setQuestion(query);
+    if (!restoring && target && current.category !== target.category) setTarget(undefined);
+    if (query || !current.devices.length) {
+      setResult(undefined);
+      requestAnimationFrame(() => {
+        field.current?.focus();
+        field.current?.scrollIntoView({ block: "center" });
+      });
+      return;
+    }
+    setResult(recommend(products, prices, current, restoring ? targetId : target?.id, rules));
+    requestAnimationFrame(() => {
+      heading.current?.focus();
+      heading.current?.scrollIntoView({ block: "start" });
+    });
+  }
+  function correct(next: Need) {
+    cancel();
+    const pending = question && next.devices.length && next.devices === need.devices;
+    if (!pending) setFocus(undefined);
+    show(next, pending ? question : next.devices.length ? "" : "请补充要充电的设备型号。");
+  }
+  function applyParsed(text: string, fallback = false) {
+    const parsed = parseRequest(text, need, rules);
+    if (
+      fallback &&
+      parsed.question &&
+      !parsed.need.devices.length &&
+      !Object.keys(context(parsed.need)).length
+    )
+      throw new Error();
+    const pending =
+      question && parsed.need.devices.join() === need.devices.join() && !/只留|只带|只充/.test(text);
+    const ask = parsed.question || (pending ? question : "");
+    setFocus(ask && parsed.need.devices.length ? "device" : undefined);
+    show(parsed.need, ask);
+  }
+  function local(text: string) {
+    cancel();
+    setFocus(undefined);
     try {
-      const payload: RecommendationInput = {
-        category: category as RecommendationInput["category"],
-        device: String(f.get("device")),
-        model: String(f.get("model")),
-        scenario: String(f.get("scenario")) as RecommendationInput["scenario"],
-        budgetCents: f.get("budget") ? centsFromInput(String(f.get("budget"))) : null,
-        maxWeight: f.get("weight") ? Number(f.get("weight")) : null,
-        preferCable: f.get("cable") === "on",
-        multipleDevices: f.get("multiple") === "on",
-      };
-      setResult(recommend(products, prices, validateRecommendation(payload), target?.id));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "推荐生成失败，请重试。");
+      applyParsed(text);
+    } catch (error) {
+      setInputError(error instanceof Error ? error.message : "请核对输入。");
+      field.current?.focus();
     }
   }
-  return (
-    <div className="recommend-layout">
-      <form
-        ref={form}
-        className="recommend-form"
-        onSubmit={submit}
-        onChange={() => {
-          setResult(null);
-          setError("");
-        }}
-      >
-        <h2>先说说你的需求</h2>
-        {target?.category === category && (
-          <p className="detail-callout">同时核对「{target.name}」是否符合要求</p>
-        )}
-        <fieldset>
-          <legend>想找哪类产品</legend>
-          <div className="segmented-control">
-            {[
-              ["powerbank", "移动电源"],
-              ["charger", "充电器"],
-            ].map(([value, label]) => (
-              <label key={value} className={category === value ? "selected" : ""}>
-                <input
-                  type="radio"
-                  name="category"
-                  value={value}
-                  checked={category === value}
-                  onChange={() => {
-                    setCategory(value);
-                    setResult(null);
-                  }}
-                />
-                {label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <label>
-          主要充电设备
-          <select name="device" defaultValue="iphone">
-            {deviceProfiles.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          具体机型 <span className="optional">选填，仅作备注，不影响匹配</span>
-          <input name="model" placeholder="例如 iPhone 16、MacBook Air" maxLength={100} />
-        </label>
-        <label>
-          主要使用场景
-          <select name="scenario" defaultValue="commute">
-            {Object.entries(scenarios).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="form-two">
-          <label>
-            预算上限 <span className="optional">元</span>
-            <input name="budget" inputMode="decimal" placeholder="不限" pattern="[0-9]+([.][0-9]{1,2})?" />
-          </label>
-          <label>
-            重量上限 <span className="optional">g</span>
-            <input name="weight" type="number" min="1" max="100000" placeholder="不限" />
-          </label>
-        </div>
-        <fieldset>
-          <legend>使用偏好</legend>
-          <label className="checkbox-label">
-            <input type="checkbox" name="cable" />
-            优先选择自带线
-          </label>
-          <label className="checkbox-label">
-            <input type="checkbox" name="multiple" />
-            经常同时给多台设备充电
-          </label>
-        </fieldset>
-        {error && (
-          <p ref={errorMessage} tabIndex={-1} className="form-error" role="alert">
-            {error}
+  async function explain(payload: Turn | { need: Need }) {
+    cancel();
+    setBusy(true);
+    const controller = new AbortController();
+    request.current = controller;
+    try {
+      const response = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(tag && { "If-Match": tag }) },
+        body: JSON.stringify(payload),
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        redirect: "error",
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(28000)]),
+      });
+      if (response.status === 412) {
+        setInputError("资料或好价已更新，请保留输入并刷新页面后重试。");
+        return;
+      }
+      if (!response.ok) throw new Error(response.status === 503 ? "未配置模型" : "服务不可用");
+      const output = fields(await response.json(), [
+        "need",
+        "focus",
+        "question",
+        "explanation",
+        "citations",
+        "error",
+      ]);
+      if (controller.signal.aborted) return;
+      const current = conditions(output.need, rules);
+      if ("need" in payload && JSON.stringify(payload.need) !== JSON.stringify(current)) throw new Error();
+      if ("focus" in output && "turn" in payload) {
+        fields(output, ["need", "focus", "question"]);
+        const next = choice(output.focus, focuses, "待补充项");
+        show(current, followup(output.question, next));
+        setFocus(next);
+        return;
+      }
+      if (!current.devices.length) throw new Error();
+      const ranking = recommend(products, prices, current, target?.id, rules);
+      if ("turn" in payload) show(current);
+      else heading.current?.focus();
+      setFocus(undefined);
+      try {
+        fields(output, ["need", "explanation", "citations"]);
+        const bound = bindExplanation(output.explanation, evidence(current, ranking, reviews, rules));
+        if (JSON.stringify(bound.citations) !== JSON.stringify(output.citations)) throw new Error();
+        setAi(bound.explanation);
+        setFocus(bound.explanation.focus ?? undefined);
+      } catch {
+        setMessage("AI 解读失败或证据不符，已按当前条件显示本地结果。");
+      }
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      const unavailable =
+        error instanceof Error && error.message === "未配置模型" ? "服务端未配置模型。" : "AI 请求失败。";
+      if ("turn" in payload) {
+        try {
+          applyParsed(payload.turn, true);
+          setMessage(unavailable + "已尝试本地识别，请核对条件。");
+        } catch {
+          setInputError(unavailable + "本地也无法确认本轮需求。请修改后重试，或按支持列表填写型号和功率。");
+          field.current?.focus();
+        }
+      } else setMessage(unavailable + "已保留本地结果。");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  function submit() {
+    if (busy || !ready || status === "loading") return;
+    if (/^(?:撤销|撤回|回到上一步|退一步)(?:上一步|上轮|刚才的修改)?$/.test(input.trim()) && history.length)
+      return undo();
+    if (ai?.question && /^(?:好|可以|行|可以的|同意|是的|没问题)[。！!]*$/.test(input.trim())) {
+      if (proposal) return correct(proposal.next);
+    }
+    if (ai?.question && /^(?:不行|不可以|不同意|不用|算了|否)[。！!]*$/.test(input.trim())) {
+      setInput("");
+      setFocus(undefined);
+      setAi({ ...ai, question: null, focus: null });
+      setMessage("已保留原条件，仍无确认满足项。");
+      heading.current?.focus();
+      return;
+    }
+    if (!api || !optIn) return local(input);
+    try {
+      void explain(turnRequest({ turn: input, context: context(need), focus }, rules));
+    } catch (error) {
+      setInputError(error instanceof Error ? error.message : "请核对输入。");
+      field.current?.focus();
+    }
+  }
+  const suggestions = useMemo(
+    () => (result?.matched === 0 ? alternatives(products, prices, need, rules) : []),
+    [products, prices, need, result, rules],
+  );
+  const proposal = suggestedChange(suggestions, need);
+  const alert = inputError || question;
+  const data = result && evidence(need, result, reviews, rules);
+  const active = need.devices.length > 0;
+  const prompts = focus ? replies[focus] : question ? replies.device : active ? followups : examples;
+  const settings = [
+    categories[need.category],
+    need.brand,
+    need.scene,
+    need.category === "charger" && `${need.voltage} V`,
+    need.budget ? `预算 ¥${money(need.budget)}` : "预算不限",
+    need.preference,
+    need.cable,
+    need.maxWeight && `≤ ${need.maxWeight} g`,
+    need.capacity && `≥ ${need.capacity} mAh`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const changes: [string, Partial<Need>][] = [];
+  if (need.category === "powerbank") changes.push(["充电宝", { category: "charger", capacity: null }]);
+  if (need.budget) changes.push([`预算 ¥${money(need.budget)}`, { budget: null }]);
+  if (need.brand) changes.push([need.brand, { brand: "" }]);
+  if (need.scene !== "日常") changes.push([need.scene, { scene: "日常" }]);
+  if (need.preference !== "均衡") changes.push([need.preference, { preference: "均衡" }]);
+  if (need.cable !== "按建议配线") changes.push([need.cable, { cable: "按建议配线" }]);
+  if (need.capacity) changes.push([`≥ ${need.capacity} mAh`, { capacity: null }]);
+  if (need.maxWeight) changes.push([`≤ ${need.maxWeight} g`, { maxWeight: null }]);
+  if (need.voltage !== 220) changes.push([`${need.voltage} V`, { voltage: 220 }]);
+  function card(c: Candidate, label: string) {
+    const p = c.product;
+    const row = data?.candidates.find((x) => x.id === p.id),
+      point = ai?.points.find((x) => x.id === p.id);
+    const review = reviews.find((x) => x.productId === p.id);
+    const comparison = result && tradeoff(c, result, need);
+    return (
+      <article className={`match-row ${c.status === "满足" ? "confirmed" : ""}`} key={p.id}>
+        <Link className="match-image" href={`/products/${p.id}`}>
+          <ProductArt product={p} />
+        </Link>
+        <div>
+          <span className="match-label">{label}</span>
+          <h3>
+            <Link href={`/products/${p.id}`}>
+              {p.brand} {p.name}
+              {!p.name.includes(p.model) && ` · ${p.model}`}
+            </Link>
+          </h3>
+          <p className="muted">
+            {p.capacityMah && `${p.capacityMah.toLocaleString("zh-CN")} mAh · `}
+            {p.weightG ? `${p.weightG} g` : "重量未核实"} · {p.ports}
           </p>
-        )}
-        {/* Native GET submission would put the device note in the URL before hydration. */}
-        <button type="submit" disabled={!ready} className="button button-dark">
-          看看适合哪款
-          <ArrowRight size={17} />
-        </button>
-      </form>
-      <div className="recommend-results">
-        {result ? (
-          <>
-            <div className="section-heading">
-              <div>
-                <h2 ref={resultTitle} tabIndex={-1}>
-                  推荐结果
-                </h2>
-                <p>
-                  {result.profile} · {result.considered} 款标准产品中有 {result.matched}{" "}
-                  款候选，按条件完整度和场景排序
-                </p>
+          <ul>
+            {c.checks.map((check, i) => (
+              <li key={i}>{check.reason}</li>
+            ))}
+          </ul>
+          {comparison && <p className="muted">{comparison}</p>}
+          {row && point && (
+            <p className="ai-note">
+              <b>AI 解读</b>　{point.reason}。{row.facts[point.fact]}
+              <br />
+              {point.caution}。{row.tradeoffs[point.tradeoff]}
+            </p>
+          )}
+          <div className="match-links">
+            <a href={p.sourceUrl} target="_blank" rel="noreferrer">
+              {review?.sourceUrl === p.sourceUrl ? "规格与评测原文 ↗" : "规格来源 ↗"}
+            </a>
+            {rules.outputs[p.id]?.readings?.map((r, i) => (
+              <a key={i} href={r.source} target="_blank" rel="noreferrer">
+                {r.port} {r.volts} V 证据 ↗
+              </a>
+            ))}
+            {rules.outputs[p.id]?.source && rules.outputs[p.id].source !== p.sourceUrl && (
+              <a href={rules.outputs[p.id].source} target="_blank" rel="noreferrer">
+                端口依据 ↗
+              </a>
+            )}
+            {review && review.sourceUrl !== p.sourceUrl && (
+              <a href={review.sourceUrl} target="_blank" rel="noreferrer">
+                评测原文 ↗
+              </a>
+            )}
+            <Link href={`/products/${p.id}`}>详细参数</Link>
+          </div>
+        </div>
+        <div className="match-cost">
+          {c.price ? (
+            <a href={sourceHref(c.price.sourceUrl)} target="_blank" rel="noreferrer">
+              建议好价 <strong>¥{money(c.price.amountCents)}</strong>
+              <small>{c.price.recordedAt} · 依据 ↗</small>
+            </a>
+          ) : (
+            <span>{priceMessage ? "好价暂不可用" : "暂无建议好价"}</span>
+          )}
+          <CompareButton product={p} compact />
+        </div>
+      </article>
+    );
+  }
+  return (
+    <section className="advisor">
+      <div className="advisor-top">
+        <div className="advisor-intro">
+          <Link href="/products" className="intro-label">
+            {new Set(products.map((p) => p.brand)).size} 个品牌 · {products.length} 款充电器与充电宝{" "}
+            <ArrowUpRight size={15} />
+          </Link>
+          <h1>告诉我你用什么设备，我来帮你选充电器。</h1>
+          <p>也可以选充电宝。输入型号、用途和预算，核对每个接口的功率和线材。</p>
+          {!active && (
+            <div className="hero-pair" aria-hidden="true">
+              {["6-mini", "10-power"].map((id) => {
+                const p = products.find((x) => x.id === id);
+                return p && <ProductArt key={id} product={p} priority />;
+              })}
+            </div>
+          )}
+        </div>
+        <div className="advisor-form">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            {target && (
+              <p>
+                单独核对 {target.brand} {target.name} · {target.model}
+              </p>
+            )}
+            {(active || changes.length > 0) && (
+              <div className="need-list">
+                {need.devices.map((id, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    onClick={() => correct({ ...need, devices: need.devices.filter((_, j) => j !== i) })}
+                    aria-label={`移除${deviceById.get(id)!.name}`}
+                  >
+                    {deviceById.get(id)!.name}
+                    <X size={14} />
+                  </button>
+                ))}
               </div>
-              <button className="text-button" onClick={edit}>
-                <RotateCcw size={15} />
-                调整条件
+            )}
+            {changes.length > 0 && (
+              <div className="need-list conditions">
+                {changes.map(([label, change]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-label={`取消${label}`}
+                    onClick={() => correct({ ...need, ...change })}
+                  >
+                    {label}
+                    <X size={14} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <label htmlFor="need">{active || focus ? "继续补充或修改需求" : "你的充电需求"}</label>
+            {alert && (
+              <p className="question" id="need-question" role="alert">
+                {alert}
+              </p>
+            )}
+            <textarea
+              ref={field}
+              id="need"
+              aria-describedby={
+                [alert ? "need-question" : "", optIn ? "ai-disclosure" : ""].join(" ").trim() || undefined
+              }
+              rows={3}
+              maxLength={400}
+              placeholder={
+                focus || question
+                  ? `例如，${prompts.slice(0, 2).join(" 或 ")}`
+                  : active
+                    ? "例如，去掉 iPhone 16，预算改为 200 元"
+                    : "例如，出差带 65W 笔记本和 iPhone 16，想一起充，预算 150 元"
+              }
+              value={input}
+              readOnly={busy}
+              onChange={(e) => {
+                setInput(e.target.value);
+                setInputError("");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  submit();
+                }
+              }}
+            />
+            {priceMessage && <p role="status">{priceMessage}</p>}
+            {api && status !== "failed" && (
+              <div className="model-opt">
+                <label>
+                  <input
+                    type="checkbox"
+                    disabled={status === "loading"}
+                    checked={optIn}
+                    onChange={(e) => {
+                      cancel();
+                      setOptIn(e.target.checked);
+                      if (!question) setFocus(undefined);
+                    }}
+                  />{" "}
+                  启用 AI，允许发送本轮文字和已有选购条件给服务及模型提供方
+                </label>
+                {optIn && (
+                  <p id="ai-disclosure">
+                    请删去私人信息。点击发送或按 Enter 会提交本轮文字和已选条件{focus ? "，以及待补充项" : ""}
+                    。历史原文、收藏和对比清单留在本地。每轮最多调用两次模型，可能产生费用。
+                  </p>
+                )}
+                <Link href="/privacy">查看隐私说明</Link>
+              </div>
+            )}
+            <div className="submit-line">
+              <span role="status">
+                {busy
+                  ? "正在理解需求并核对证据…"
+                  : !result && message
+                    ? message
+                    : api
+                      ? optIn
+                        ? "AI 模式"
+                        : "仅本地核对"
+                      : "本地规则 · 未配置模型"}
+              </span>
+              <button
+                type="submit"
+                disabled={!ready || busy || status === "loading"}
+                className="button button-dark"
+              >
+                {optIn ? "发送本轮给 AI" : active ? "更新结果" : "帮我选"} <ArrowRight size={17} />
               </button>
             </div>
-            {result.checked && (
-              <section
-                className={`target-check${result.checked.issues || !result.checked.constraintsConfirmed ? " needs-review" : ""}`}
-              >
-                <h3>{result.checked.product.name} · 适配核对</h3>
-                {result.checked.issues ? (
-                  <p>{result.checked.issues.join("。")}</p>
-                ) : (
-                  <>
-                    <p>{result.checked.reasons.join("。")}</p>
-                    <p>{result.checked.notes.join("。")}</p>
-                  </>
-                )}
-                <Link className="text-link" href={`/products/${result.checked.product.id}#specs`}>
-                  核对原始参数 <ArrowUpRight size={15} />
-                </Link>
-              </section>
-            )}
-            {result.results.length > 1 && (
-              <Link
+            <div className="prompt-list">
+              {prompts.map((ex) => (
+                <button
+                  type="button"
+                  disabled={busy || status === "loading"}
+                  key={ex}
+                  onClick={() => {
+                    if (optIn) {
+                      setInputError("");
+                      setInput(ex);
+                      field.current?.focus();
+                    } else local(ex);
+                  }}
+                >
+                  {ex}
+                </button>
+              ))}
+            </div>
+            <div className="advisor-tools">
+              <details>
+                <summary>支持的设备与写法</summary>
+                <p>
+                  默认选 220 V 充电器，可写“充电宝”“日本 100 V”“仅用 3A 线”“重量 200 克以内”“预算不限”。按
+                  Enter 提交，Shift + Enter 换行。
+                </p>
+                <p>{devices.map((d) => d.name).join("、")}</p>
+              </details>
+              {history.length > 0 && (
+                <button className="text-button" type="button" onClick={undo}>
+                  撤回上一步
+                </button>
+              )}
+              {(active || target || alert || optIn || changes.length > 0) && (
+                <button type="button" className="text-button" onClick={reset}>
+                  重新开始
+                </button>
+              )}
+            </div>
+            {question && active && (
+              <button
+                type="button"
                 className="text-link"
-                href={`/compare?ids=${result.results.map((r) => r.product.id).join(",")}`}
+                onClick={() => correct({ ...need, devices: [...need.devices] })}
               >
-                对比这 {result.results.length} 款候选 <ArrowRight size={16} />
-              </Link>
+                仅核对已识别设备
+              </button>
             )}
-            {result.results.length ? (
-              result.results.map((r, index) => (
-                <article className="recommend-result" key={r.product.id}>
-                  <div className="recommend-result-top">
-                    <span className={`badge ${r.constraintsConfirmed ? "badge-green" : ""}`}>
-                      {!r.constraintsConfirmed
-                        ? "预算或重量待核对"
-                        : index === 0
-                          ? "优先考虑"
-                          : `备选 ${index}`}
-                    </span>
-                    <span className="muted">{r.match}</span>
-                  </div>
-                  <div className="recommend-product">
-                    <div className="recommend-art">
-                      <ProductArt product={r.product} />
-                    </div>
-                    <div>
-                      <span className="product-model">{r.product.model || r.product.series}</span>
-                      <h3>
-                        <Link href={`/products/${r.product.id}`}>{r.product.name}</Link>
-                      </h3>
-                      <p>{r.product.summary}</p>
-                      {r.price && (
-                        <Link className="text-link" href={`/products/${r.product.id}#prices`}>
-                          好价 ¥{money(r.price.amountCents)} · {dateLabel(r.price.recordedAt)} 收录
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                  <ul className="recommend-reasons">
-                    {r.reasons.map((reason) => (
-                      <li key={reason}>
-                        <Check size={16} />
-                        {reason}
-                      </li>
-                    ))}
-                  </ul>
-                  {r.notes.length > 0 && (
-                    <div className="recommend-notes">
-                      <strong>适用条件</strong>
-                      <ul>
-                        {r.notes.map((note) => (
-                          <li key={note}>{note}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <div className="recommend-actions">
-                    <Link className="text-link" href={`/products/${r.product.id}`}>
-                      查看产品档案 <ArrowUpRight size={16} />
-                    </Link>
-                    <CompareButton product={r.product} compact />
-                  </div>
-                </article>
-              ))
-            ) : (
-              <EmptyState title="暂时没有匹配的产品" description="可以调整预算、功率或重量要求，再找找看。" />
+            {ready && (
+              <RegularDevices
+                selected={need.devices}
+                directory={devices}
+                apply={(ids) => correct({ ...need, devices: ids })}
+              />
             )}
-          </>
-        ) : (
-          <section className="recommend-welcome">
-            <h2>怎么确定设备功率？</h2>
-            <dl>
-              <div>
-                <dt>笔记本</dt>
-                <dd>
-                  先确认支持 USB-C PD 输入。原装电源标注 20 V / 3.25 A 时，选 65 W
-                  档。多口同时使用要再看功率分配。
-                </dd>
-              </div>
-              <div>
-                <dt>手机和平板</dt>
-                <dd>按设备支持的协议选。三星 PPS、小米私有快充还要核对具体机型和线材。</dd>
-              </div>
-              <div>
-                <dt>预算和重量</dt>
-                <dd>优先展示有价格、重量依据的产品。好价按普通用户收录记录计算，活动可能已结束。</dd>
-              </div>
-            </dl>
-            <Link className="text-link" href="/guides/laptop-pd">
-              查看笔记本选购指南 <ArrowRight size={16} />
-            </Link>
-          </section>
-        )}
+            <noscript>请启用 JavaScript 进行本地匹配，或直接查看产品参数。</noscript>
+          </form>
+          {apiOrigin && <Feedback origin={apiOrigin} missing />}
+        </div>
       </div>
-    </div>
+      {result && data && (
+        <section className="advisor-results">
+          <div className="submit-line">
+            <h2 tabIndex={-1} ref={heading}>
+              推荐结果
+            </h2>
+            <button type="button" className="text-button" onClick={() => field.current?.focus()}>
+              修改需求 ↑
+            </button>
+          </div>
+          <p>
+            {data.devices.map((d) => d.name).join(" + ")} · {settings}
+          </p>
+          <details>
+            <summary>设备要求和资料来源</summary>
+            {data.devices.map((d, i) => (
+              <p key={i}>
+                <a href={d.source} target="_blank" rel="noreferrer">
+                  {d.name} ↗
+                </a>{" "}
+                · {d.protocol} {d.watts} W · {d.note} · {d.cable}
+                {d.id === "s24" && (
+                  <a href={ppsSource} target="_blank" rel="noreferrer">
+                    {" "}
+                    · 适配器档位 ↗
+                  </a>
+                )}
+              </p>
+            ))}
+          </details>
+          <p className="muted">
+            按所列接法与线材核对供电能力，实际功率会随电量和温度变化。建议好价仅作入手参考。
+          </p>
+          <div role="status">
+            {priceMessage && <p>{priceMessage}</p>}
+            {busy
+              ? "正在根据证据生成解读…"
+              : message || (ai ? "AI 根据本次证据撰写建议，请核对识别条件。" : "由本地规则核对。")}
+            {api && optIn && !busy && !ai && !question && (
+              <button type="button" className="text-button" onClick={() => void explain({ need })}>
+                {message ? "重试解读" : "解读本次结果"}
+              </button>
+            )}
+            {ai?.question && proposal && (
+              <p>
+                {ai.question}回答“可以”将在本地应用“{proposal.label}”。{" "}
+                <button type="button" className="text-link" onClick={() => field.current?.focus()}>
+                  补充回答 ↑
+                </button>
+              </p>
+            )}
+          </div>
+          {result.checked && card(result.checked, `指定型号 · ${result.checked.status}`)}
+          {result.matched === 0 && (
+            <div className="question">
+              没有能确认满足全部要求的型号。
+              {suggestions.length
+                ? suggestions.slice(0, 3).map((suggestion) => (
+                    <div key={suggestion.label}>
+                      <p>
+                        {suggestion.label}后，有 {suggestion.matched} 款符合调整后的条件。首选{" "}
+                        <Link href={`/products/${suggestion.first.product.id}`}>
+                          {suggestion.first.product.model}
+                        </Link>
+                        {suggestion.first.price
+                          ? ` · 建议好价 ¥${money(suggestion.first.price.amountCents)}`
+                          : " · 仍需另行核价"}
+                        。
+                      </p>
+                      <button type="button" className="text-link" onClick={() => correct(suggestion.next)}>
+                        {suggestion.label}，本地重查
+                      </button>
+                    </div>
+                  ))
+                : result.pending.length
+                  ? "请先核对下方缺项，确认对应版本的供电档位和价格。"
+                  : need.devices.length > 1
+                    ? "若可以分开充电，移除一台设备后分别核对。"
+                    : "请检查排除原因，调整品牌、线材或预算。"}
+            </div>
+          )}
+          {result.results
+            .filter((c) => c.product.id !== result.checked?.product.id)
+            .map((c) => card(c, role(c, result)))}
+          {result.results.length > 1 && (
+            <Link
+              className="button"
+              href={`/compare?ids=${result.results.map((c) => c.product.id).join(",")}`}
+            >
+              对比这 {result.results.length} 款候选
+            </Link>
+          )}
+          {result.pending.length > 0 && (
+            <>
+              <h3>待核实 · {result.pending.length} 款</h3>
+              {result.pending
+                .filter((c) => c.product.id !== result.checked?.product.id)
+                .slice(0, 2)
+                .map((c) => card(c, "待核实"))}
+            </>
+          )}
+          {[result.pending, result.excluded].map(
+            (group, i) =>
+              group.length > (i ? 0 : 2) && (
+                <details key={i}>
+                  <summary>
+                    {i ? "排除原因" : "所有待核实项"} · {group.length} 款
+                  </summary>
+                  {group.map((c) => (
+                    <p key={c.product.id}>
+                      <Link href={`/products/${c.product.id}`}>
+                        {c.product.brand} {c.product.model}
+                      </Link>
+                      　{c.checks.map((x) => x.reason).join("。")}
+                    </p>
+                  ))}
+                </details>
+              ),
+          )}
+          {apiOrigin && <Feedback key={JSON.stringify(need)} origin={apiOrigin} />}
+          <button type="button" className="text-link" onClick={() => field.current?.focus()}>
+            继续调整需求 ↑
+          </button>
+        </section>
+      )}
+    </section>
   );
 }

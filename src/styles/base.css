@@ -56,7 +56,6 @@ legend { margin-bottom: var(--space-sm); font-size: var(--text-sm); }
 .checkbox-label { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: var(--text-xs); }
 .optional { color: var(--color-muted); font-size: var(--text-xs); margin-inline-start: var(--space-xs); font-weight: 400; }
 .form-error { background: var(--color-error-soft); color: var(--color-error); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-error); border-radius: var(--radius-sm); font-size: var(--text-sm); }
-.form-two { display: grid; gap: var(--space-lg); }
 .catalog-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-xs); }
 @container (max-width: 34rem) {
   .catalog-toolbar .input-search { flex-basis: 100%; max-width: none; }
@@ -97,7 +96,7 @@ legend { margin-bottom: var(--space-sm); font-size: var(--text-sm); }
   .button:not(.button-dark):not(:disabled):hover, .icon-button:hover { background: var(--color-paper-2); color: var(--color-ink); }
   .button-dark:not(:disabled):hover { background: var(--color-ink); color: var(--color-accent-ink); border-color: var(--color-ink); }
   .text-link:hover, .text-button:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .category-rail a:hover, .price-list-row:hover { background: var(--color-paper-2); color: var(--color-ink); }
+  .category-rail a:hover { background: var(--color-paper-2); color: var(--color-ink); }
   .mobile-menu nav a:hover { background: var(--color-accent-soft); color: var(--color-accent); }
   input:not([type=checkbox]):not([type=radio]):hover, textarea:hover, select:hover { background: var(--color-paper-2); color: var(--color-ink); }
 }

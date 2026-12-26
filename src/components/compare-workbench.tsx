@@ -1,24 +1,33 @@
 import { useEffect, useRef, useState } from "react";
-import { useSelection } from "./selection";
+import { useLiveSelection, useSelection } from "./selection";
 import { ProductArt } from "./product-art";
-import { compareRows, publicQuote, dateLabel, money, type PriceRecord, type Product } from "@/lib/domain";
+import { compareRows, dateLabel, money, type PriceRecord, type Product } from "@/lib/domain";
 import { ArrowLeft, ArrowRight, Link2, SlidersHorizontal, X } from "lucide-react";
 import Link from "./link";
 import { withBase } from "@/lib/paths";
 import { EmptyState } from "./ui";
+
 function PriceLink({ prices, id }: { prices: PriceRecord[]; id: string }) {
-  const quote = publicQuote(prices, id);
+  const quote = prices.find((p) => p.productId === id);
   return quote ? (
     <Link className="compare-quote" href={`/products/${id}#prices`}>
-      {quote.label} ¥{money(quote.record.amountCents)}
-      <small>{dateLabel(quote.record.recordedAt)} 收录</small>
+      建议好价 ¥{money(quote.amountCents)}
+      <small>{dateLabel(quote.recordedAt)} 收录</small>
     </Link>
   ) : (
-    <span className="compare-quote">暂无普通用户报价</span>
+    <span className="compare-quote">暂无建议好价</span>
   );
 }
 
-export function CompareWorkbench({ products, prices }: { products: Product[]; prices: PriceRecord[] }) {
+export function CompareWorkbench({
+  products: builtin,
+  prices: seed,
+}: {
+  products: Product[];
+  prices: PriceRecord[];
+}) {
+  const { prices, message, library, status } = useLiveSelection(seed);
+  const products = library?.products ?? builtin;
   const selection = useSelection();
   const ids = selection.ids;
   const [differences, setDifferences] = useState(false);
@@ -33,6 +42,7 @@ export function CompareWorkbench({ products, prices }: { products: Product[]; pr
     focusAfterUpdate.current = null;
   }, [ids]);
   useEffect(() => {
+    if (status === "loading") return;
     if (!initialized.current) {
       initialized.current = true;
       const params = new URLSearchParams(location.search);
@@ -50,7 +60,7 @@ export function CompareWorkbench({ products, prices }: { products: Product[]; pr
     if (ids.length) url.searchParams.set("ids", ids.join(","));
     else url.searchParams.delete("ids");
     history.replaceState(null, "", url);
-  }, [products, ids]);
+  }, [products, ids, status]);
   const chosen = ids.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
   const rows = compareRows(chosen);
   const highlights = rows.filter(
@@ -97,6 +107,7 @@ export function CompareWorkbench({ products, prices }: { products: Product[]; pr
   }
   return (
     <>
+      {message && <p role="status">{message}</p>}
       <div className="comparison-picker">
         <label>
           添加产品
@@ -114,7 +125,7 @@ export function CompareWorkbench({ products, prices }: { products: Product[]; pr
               .filter((p) => !ids.includes(p.id))
               .map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.name}
+                  {p.brand} {p.name}
                   {p.model ? ` · ${p.model}` : ""}
                 </option>
               ))}
@@ -229,8 +240,10 @@ export function CompareWorkbench({ products, prices }: { products: Product[]; pr
                         <Link href={`/products/${p.id}`}>
                           <h2>{p.name}</h2>
                         </Link>
-                        <span className="muted">{p.model || p.series}</span>
-                        <PriceLink id={p.id} prices={prices} />
+                        <span className="muted">
+                          {p.brand} · {p.model || p.series}
+                        </span>
+                        {!message && <PriceLink id={p.id} prices={prices} />}
                         <div className="reorder-buttons">
                           <button
                             className="icon-button"

@@ -1,0 +1,6 @@
+---
+import { getProducts, getPrices, getPublicReviews } from '../data/catalog';
+import { RecommendationForm } from './recommendation-form';
+const products=getProducts().filter(p=>p.category==='charger'||p.category==='powerbank');
+---
+<RecommendationForm products={products} prices={getPrices()} reviews={getPublicReviews()} client:load />

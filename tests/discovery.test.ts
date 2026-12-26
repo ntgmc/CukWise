@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { getProducts, getPrices, getReadings } from "../src/data/catalog";
 import { catalogCoverage } from "../src/lib/coverage";
 import { matchesProduct, matchesQuery } from "../src/lib/search";
-import { recommend, validateRecommendation } from "../src/lib/recommend";
+import { recommend } from "../src/lib/recommend";
+import { initialNeed } from "../src/lib/request";
 
 const products = getProducts();
 const product = (id: string) => products.find(item => item.id === id)!;
@@ -51,14 +52,11 @@ test("new source data preserves weight provenance and leaves unpublished variant
 });
 
 test("recommendations rank confirmed budget and weight matches before unconfirmed candidates", () => {
-  const input = validateRecommendation({ category:"powerbank", device:"iphone", model:"", scenario:"commute", budgetCents:20000, maxWeight:300, preferCable:true, multipleDevices:false });
-  const unknown = { ...product("6-power"), id:"unknown", weightG:null, tags:["自带线", "轻便"] };
-  const known = { ...product("10-power"), id:"known" };
-  const price = { ...getPrices().find(item => item.kind === "deal")!, productId:"known", amountCents:10000 };
-  const result = recommend([unknown,known], [price], input).results;
-  assert.deepEqual(result.map(item => item.product.id), ["known", "unknown"]);
-  assert.equal(result[0].constraintsConfirmed, true);
-  assert.equal(result[1].constraintsConfirmed, false);
-  assert(result[1].notes.some(note => note.includes("300 g")));
-  assert(result[1].notes.some(note => note.includes("预算")));
+  const unknown = { ...product("6-power"), weightG:null };
+  const known = product("10-power");
+  const result = recommend([unknown,known], getPrices(), {...initialNeed, category:'powerbank',devices:['iphone16'],budget:20000,maxWeight:300});
+  assert.deepEqual(result.results.map(item => item.product.id), ["10-power"]);
+  assert.equal(result.pending[0].product.id, '6-power');
+  assert(result.pending[0].checks.some(check=>check.reason.includes('重量')));
+  assert(result.pending[0].checks.some(check=>check.reason.includes('预算')));
 });

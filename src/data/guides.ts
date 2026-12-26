@@ -54,19 +54,23 @@ export const guides: Guide[] = [
   {
     id: "desk-charging", title: "桌面多设备，按同时使用的接口选",
     summary: "手机、笔记本、耳机一起充时，功率分配、线长与整套占地，比单口峰值更重要。",
-    categoryIds: ["charger"], updatedAt: "2026-10-31",
+    categoryIds: ["charger", "powerbank"], updatedAt: "2026-12-25",
     picks: [
-      { productId: "10-charger-se", reason: "2C1A 适合常见桌面组合；第三口加入后笔记本功率会降低。" },
+      { productId: "10-charger-se", reason: "酷态科 AD1003 双口分配为 67 + 33 W，双口同时协商的固定档仍待核实。" },
+      { productId: "cd289", reason: "绿联 CD289 两台笔记本同充实测约 64 W 和 63 W，换成手机时仍需核对握手。" },
+      { productId: "qb826", reason: "紫米 QB826 双口同充实测档位可供 65 W 笔记本和 20 W 手机使用。" },
       { productId: "15-station", reason: "伸缩线与双无线充适合固定桌面，先核对手机无线档位。" },
-      { productId: "30-desktop", reason: "多台高功率设备或 DC 笔记本供电；注意整套重量和转接头。" },
     ],
     sections: [
       { title: "写下真正同时充电的设备", paragraphs: ["先列出笔记本、手机、平板和小配件各自的接口与功率需求。再找到产品对应的双口或三口分配表，确认主设备在其他设备接入后仍有足够输出。", "10 号充电器 SE 的评测给出 C1 + C2 约 67 W + 33 W，三口时约 45 W + 33 W + 18 W。需要笔记本持续 65 W 以上时，这种变化会直接影响使用。"] },
+      { title: "怎样查同充的固定档", paragraphs: ["以紫米 QB826 为例，测试仪同时读取两只 USB-C 口时，C1 仍有 20 V / 3.25 A，C2 有 9 V / 3 A。把 65 W 笔记本接到 C1，用 5 A 电子标记线，手机接到 C2。第三口接入后需重新核对。"] },
       { title: "区分插座、USB 与无线充功率", paragraphs: ["10 号电能基站的 2500 W 是交流插座额定负载，USB 快充另有总输出上限。摆放时也要算上可拆万象屏、底座和电源线的占地。", "无线位的标称上限不一定适用于 iPhone，耳机位通常另有功率限制。对充电速度要求高时，优先核对有线输出。"] },
       { title: "二合一与 DC 电源的特殊条件", paragraphs: ["二合一产品在插电、移动电源和 Turbo 模式下可能有不同功率；需要长期桌面使用，应先理解模式切换与电池工作方式。", "DC 供电需确认笔记本所需电压、极性、接口和识别方式。功率足够只是条件之一，应按厂家对应机型选择转接头。"] },
     ],
     checklist: ["实际口数组合下的主口功率", "线长、插座方向与桌面占地", "无线档位和手机壳兼容性", "是否包含电源线、底座与转接头"],
     sources: [
+      { label: "充电头网 · 紫米 QB826 双口 PDO 实测", url: "https://www.chongdiantou.com/archives/64061.html" },
+      { label: "充电头网 · 绿联 CD289 双笔记本测试", url: "https://www.chongdiantou.com/archives/383627.html" },
       { label: "充电头网：AD1003 多口测试", url: "https://www.chongdiantou.com/archives/362857.html" },
       { label: "充电头网：TA3005U 桌面充评测", url: "https://www.chongdiantou.com/archives/1750756730516.html" },
       { label: "酷态科：TA1208 电能基站", url: "https://www.cuktech.com.cn/products/ta1208.html" },

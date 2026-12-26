@@ -1,0 +1,25 @@
+(wattpick_api) {
+	reverse_proxy 127.0.0.1:8787 {
+		header_up X-WattPick-Client-IP {http.request.remote.host}
+	}
+}
+
+wattpick-api.example.com {
+	@public path /prices /explain /feedback
+	handle @public {
+		import wattpick_api
+	}
+
+	# Add the administrator's fixed public IP/CIDR here if needed.
+	@admin {
+		path /admin /admin/*
+		remote_ip 127.0.0.1 ::1
+	}
+	handle @admin {
+		import wattpick_api
+	}
+
+	handle {
+		respond 404
+	}
+}

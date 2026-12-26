@@ -1,5 +1,5 @@
 export const specificationGroups: { label: string; keys: string[] }[] = [
-  { label: "基本信息", keys: ["model", "category", "series", "版本", "产品颜色", "型号说明", "官网目录标识"] },
+  { label: "基本信息", keys: ["brand", "model", "category", "series", "版本", "产品颜色", "型号说明", "官网目录标识"] },
   { label: "容量与功率", keys: ["capacityMah", "电池能量", "电池组容量", "额定容量", "电池种类", "电池技术", "maxOutputW", "单口最大输出", "pdOutputW", "inputW", "单口最大输入", "双口总输入", "额定功率", "额定电压"] },
   { label: "接口与协议", keys: ["ports", "protocols", "扩展接口", "快充技术", "技术特点", "协议转换", "数据传输", "车机互联", "认证信息"] },
   { label: "输入与输出", keys: ["输入规格", "BOOST 供电要求", "USB-C1 输出", "USB-C2 输出", "USB-C3 输出", "自带 USB-C 线输出", "自带 Lightning 线输出", "USB-A1 输出", "USB-A2 输出", "无线输出", "Power-Pin 输出", "POGO PIN 输出", "DC 输出", "交流输出", "交流额定参数", "车充口输出", "多口输出", "低压输入输出上限", "工作模式", "充电器模式输出", "充电宝模式输出", "Turbo 模式输出", "PD 输出核对"] },

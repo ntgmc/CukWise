@@ -2,17 +2,22 @@
 import Layout from "../../layouts/Layout.astro";
 import { CompareButton, FavoriteButton } from "../../components/selection";
 import ProductDetails from "../../components/product-details";
-import { getProducts } from "../../data/catalog";
+import { LiveDetail } from "../../components/live-detail";
+import { outputs } from "../../data/outputs";
+import { getPrice, getProducts } from "../../data/catalog";
+import { DetailPrice } from "../../components/price-feed";
 export function getStaticPaths() {
   return getProducts().map(product => ({ params: { id: product.id }, props: { product } }));
 }
 const { product } = Astro.props;
 ---
-<Layout title={`${product.name} ${product.model} 参数与价格`} description={`${product.name}（${product.model}）${product.summary} 查看详细规格、价格记录和资料来源。`} image={product.image}
-  schema={{ "@type": "Product", name: product.name, model: product.model, brand: { "@type": "Brand", name: "酷态科" } }}>
-  <ProductDetails product={product}>
+<Layout title={`${product.brand} ${product.name} ${product.model} 参数与好价`} description={`${product.name}（${product.model}）${product.summary} 查看详细规格、建议好价和资料来源。`} image={product.image}
+  schema={{ "@type": "Product", name: product.name, model: product.model, brand: { "@type": "Brand", name: product.brand } }}>
+  {import.meta.env.PUBLIC_API_URL ? <LiveDetail seed={product} client:load/> : <ProductDetails product={product} output={outputs[product.id]}>
+    <DetailPrice slot="quote" id={product.id} seed={getPrice(product.id)} client:load />
+    <DetailPrice slot="basis" id={product.id} seed={getPrice(product.id)} detail client:load />
     <FavoriteButton slot="favorite" id={product.id} client:load />
     <CompareButton slot="compare" product={{ id: product.id }} client:load />
     <CompareButton slot="sidebar" product={{ id: product.id }} client:load />
-  </ProductDetails>
+  </ProductDetails>}
 </Layout>

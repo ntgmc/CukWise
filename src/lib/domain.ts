@@ -5,7 +5,7 @@ export const categories = {
 } as const;
 export type Category = keyof typeof categories;
 export type Product = {
-  id: string; name: string; model: string; category: Category; series: string;
+  id: string; name: string; brand: string; model: string; category: Category; series: string;
   summary: string; tags: string[]; protocols: string[];
   capacityMah: number | null; maxOutputW: number | null; pdOutputW: number | null;
   inputW: number | null; weightG: number | null; ports: string;
@@ -13,10 +13,8 @@ export type Product = {
   baseProductId: string | null; status: "published" | "archived"; updatedAt: string;
 };
 export type PriceRecord = {
-  id: string; productId: string | null; productName?: string; amountCents: number; platform: string; store: string;
-  kind: "deal" | "reference"; eligibility: "public" | "member" | "new" | "region" | "other";
-  conditions: string; recordedAt: string; expiresAt: string | null;
-  sourceUrl: string; sourceLabel: string; archived: boolean;
+  productId: string; amountCents: number; recordedAt: string;
+  sourceUrl: string; sourceLabel: string;
 };
 export const readingKinds = { review: "深度评测", teardown: "拆解核对", video: "视频资料", guide: "横向选购", news: "新品资料" } as const;
 export type Reading = { id: string; productIds: string[]; title: string; description: string; author: string; date: string; url: string; kind: keyof typeof readingKinds };
@@ -25,42 +23,11 @@ export type PublicReview = {
   title: string; content: string; createdAt: string;
   sourceUrl: string; sourceLabel: string;
 };
-export const eligibilityLabels: Record<PriceRecord["eligibility"], string> = {
-  public: "普通用户", member: "会员优惠", new: "新客优惠", region: "地区补贴", other: "其他条件"
-};
 export const money = (cents: number) => new Intl.NumberFormat("zh-CN", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
 export const dateLabel = (date: string) => date.slice(0, 10).replaceAll("-", ".");
-// These offers use calendar dates in mainland China, including the entire expiry day.
-export const priceDay = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
-export function isCurrentDeal(price: PriceRecord, today = priceDay()) {
-  return price.kind === "deal" && !price.archived && price.recordedAt <= today && (price.expiresAt === null || price.expiresAt >= today);
-}
-export function lowestPrice(prices: PriceRecord[], productId: string, eligibility: PriceRecord["eligibility"] = "public") {
-  const today = priceDay();
-  return prices.filter(p => p.productId === productId && p.kind === "deal" && !p.archived && p.eligibility === eligibility && p.recordedAt <= today)
-    .sort((a, b) => a.amountCents - b.amountCents || b.recordedAt.localeCompare(a.recordedAt))[0];
-}
-export function currentPrice(prices: PriceRecord[], productId: string) {
-  const today = priceDay();
-  return prices.filter(p => p.productId === productId && p.eligibility === "public" && isCurrentDeal(p, today))
-    .sort((a, b) => a.amountCents - b.amountCents || b.recordedAt.localeCompare(a.recordedAt))[0];
-}
-export function referencePrice(prices: PriceRecord[], productId: string) {
-  const today = priceDay();
-  return prices.filter(p => p.productId === productId && p.kind === "reference" && p.eligibility === "public" && !p.archived && p.recordedAt <= today)
-    .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || a.amountCents - b.amountCents)[0];
-}
-export function publicQuote(prices: PriceRecord[], id: string) {
-  const current = currentPrice(prices, id);
-  if (current) return { record: current, label: "普通好价" };
-  const lowest = lowestPrice(prices, id);
-  if (lowest) return { record: lowest, label: "历史低价" };
-  const reference = referencePrice(prices, id);
-  if (reference) return { record: reference, label: "参考报价" };
-}
 
 export const baseSpecs = [
-  ["model", "产品型号"], ["category", "产品分类"], ["series", "产品系列"],
+  ["brand", "品牌"], ["model", "产品型号"], ["category", "产品分类"], ["series", "产品系列"],
   ["capacityMah", "电池容量"], ["maxOutputW", "标称最大输出"],
   ["pdOutputW", "单口 PD 固定档输出"], ["inputW", "标称最大输入"],
   ["ports", "接口配置"], ["protocols", "快充协议"], ["weightG", "产品重量"]

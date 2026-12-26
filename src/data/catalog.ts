@@ -1,11 +1,10 @@
-import productData from "./products.json";
-import priceData from "./prices.json";
-import readingData from "./readings.json";
-import reviewData from "./reviews.json";
-import purchaseData from "./purchase-links.json";
+import productData from "./products.json" with { type: "json" };
+import priceData from "./prices.json" with { type: "json" };
+import readingData from "./readings.json" with { type: "json" };
+import reviewData from "./reviews.json" with { type: "json" };
 import type { PublicReview, Reading, PriceRecord } from "../lib/domain";
-import { priceDay, readingKinds } from "../lib/domain";
-import { searchEntry } from "../lib/search";
+import { readingKinds } from "../lib/domain";
+import { listing } from "../lib/search";
 import { choice, day, object, safeUrl, text, validatePrice, validateProduct } from "../lib/validation";
 
 function uniqueIds<T extends { id: string }>(items: T[], label: string): T[] {
@@ -24,12 +23,13 @@ for (const p of products) {
     if (p.baseProductId === p.id || products.find(base => base.id === p.baseProductId)?.baseProductId) throw new Error(`产品版本关联无效：${p.id}`);
   }
 }
-const purchaseLinks = new Map(Object.entries(purchaseData).map(([id, url]) => [requireProduct(id), safeUrl(url)]));
-const prices = uniqueIds(priceData.map(value => {
-  const price = { ...validatePrice(value), id: text(value.id, "价格标识", 80) };
-  if (price.productId !== null) requireProduct(price.productId);
-  return price;
-}), "价格");
+const prices = new Map<string, PriceRecord>();
+// Only the standalone static site and the Node initializer consume seed prices.
+const seed = import.meta.env?.PUBLIC_API_URL ? [] : priceData;
+for (const price of seed.map(validatePrice)) {
+  if (prices.has(price.productId)) throw new Error(`同一版本只能收录一个建议好价：${price.productId}`);
+  prices.set(requireProduct(price.productId), price);
+}
 const readings: Reading[] = uniqueIds(readingData.map(value => {
   const v = object(value);
   if (!Array.isArray(v.productIds)) throw new Error("文章关联产品必须为数组。");
@@ -49,22 +49,16 @@ const reviews = uniqueIds((reviewData as unknown[]).map(validatePublicReview), "
 const published = new Map(products.filter(p => p.status === "published").map(p => [p.id, p]));
 export const getProducts = () => [...published.values()];
 export const getProduct = (id: string) => published.get(id);
-export function getPrices(): PriceRecord[] {
-  const today = priceDay();
-  return prices.filter(p => !p.archived && p.recordedAt <= today && (p.productId === null || published.has(p.productId)))
-    .sort((a,b) => b.recordedAt.localeCompare(a.recordedAt));
-}
+export const getPrices = () => [...prices.values()].filter(p => published.has(p.productId));
+export const getPrice = (id: string) => prices.get(id);
 
 export function getListings() {
-  const prices = getPrices().filter(price => price.eligibility === "public");
-  return getProducts().map(p => ({
-    ...searchEntry(p), category: p.category, image: p.image, tags: p.tags, protocols: p.protocols,
-    baseProductId: p.baseProductId, capacityMah: p.capacityMah, weightG: p.weightG,
-    pdOutputW: p.pdOutputW, maxOutputW: p.maxOutputW, summary: p.summary,
-    length: p.specs["线材长度"], prices: prices.filter(price => price.productId === p.id),
-  }));
+  return getProducts().map(p => listing(p,getPrice(p.id)));
 }
 export type Listing = ReturnType<typeof getListings>[number];
+export function getDealListings() {
+  // Deals never search the full specification index.
+  return getListings().filter(p => import.meta.env?.PUBLIC_API_URL || p.price).map(p => ({ ...p, text: "" }));
+}
 export const getReadings = () => [...readings].sort((a, b) => b.date.localeCompare(a.date));
-export const getPurchaseUrl = (id: string) => purchaseLinks.get(id);
 export const getPublicReviews = (productId?: string) => reviews.filter(r => getProduct(r.productId) && (!productId || r.productId === productId));

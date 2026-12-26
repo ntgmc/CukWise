@@ -31,7 +31,7 @@ test("favorites show a first-use action and retain their scope when filters are 
   await expect(favorites).toBeChecked();
   await expect(page.locator(".product-card")).toHaveCount(1);
   await favorites.uncheck();
-  await expect(page.locator(".product-card")).toHaveCount(75);
+  await expect(page.locator(".product-card")).toHaveCount(96);
   await expect(page.getByRole("button", { name: "取消收藏", exact: true })).toHaveCount(1);
 });
 
@@ -64,7 +64,7 @@ for (const width of [320, 375]) {
     await reset.focus();
     await page.keyboard.press("Enter");
     await expect(search).toBeFocused();
-    await expect(page.locator(".product-card")).toHaveCount(75);
+    await expect(page.locator(".product-card")).toHaveCount(96);
     await expect(page).toHaveURL(new RegExp(`${base}/products/$`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator(".product-card").first().getByRole("button", { name: "加入对比" }).click();
@@ -146,17 +146,15 @@ test("detail pages group specifications and link sibling editions without inheri
   await expect(page.locator(".spec-groups")).toContainText("距出风口 60 cm");
 });
 
-test("recommendations distinguish unconfirmed limits and clear results after inputs change", async ({ page }) => {
-  await page.goto(route("recommend/"));
-  await page.locator("input[name=budget]").fill("1");
-  await page.getByRole("button", { name:"看看适合哪款" }).click();
-  await expect(page.locator(".recommend-result")).not.toHaveCount(0);
-  await expect(page.locator(".recommend-result-top .badge").first()).toHaveText("预算或重量待核对");
-  await expect(page.locator(".recommend-notes").first()).toContainText("预算");
-  await page.locator("input[name=budget]").fill("500");
-  await expect(page.locator(".recommend-result")).toHaveCount(0);
-  await page.getByRole("button", { name:"看看适合哪款" }).click();
-  await expect(page.locator(".recommend-result-top .badge").first()).toHaveText("优先考虑");
-  await page.locator("select[name=device]").selectOption("laptop140");
-  await expect(page.locator(".recommend-result")).toHaveCount(0);
+test('unconfirmed limits stay separate after follow-ups',async ({page})=>{
+  await page.goto(route('recommend/'));
+  const field=page.locator('textarea');
+  await field.fill('iPhone 16，预算1元');await field.press('Enter');
+  await expect(page.locator('.match-row.confirmed')).toHaveCount(0);
+  await expect(page.locator('.match-row').first()).toContainText('预算');
+  await page.getByText('预算改为 150 元',{exact:true}).click();
+  await expect(page.locator('.match-row.confirmed')).toHaveCount(3);
+  await field.fill('再加一台未知笔记本');await field.press('Enter');
+  await expect(page.locator('.match-row')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toContainText('请补充');
 });

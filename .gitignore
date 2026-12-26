@@ -8,3 +8,7 @@ dist/
 /playwright-report/
 /.playwright-mcp/
 /artifacts/
+/runtime/
+/var/
+*.sqlite*
+*.key

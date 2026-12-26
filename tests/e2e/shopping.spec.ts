@@ -6,10 +6,10 @@ test("verify the current product independently, then compare the proposed altern
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/products/6-mini/`);
   await page.getByRole("link", { name: "适合我的设备吗" }).click();
-  await expect(page.locator(".recommend-form")).toContainText("6号充电器 Mini");
-  await page.selectOption('[name="device"]', "laptop100");
-  await page.getByRole("button", { name: "看看适合哪款" }).click();
-  await expect(page.locator(".target-check")).toContainText("单口 PD 65 W，低于所需的 100 W");
+  await expect(page.locator('.advisor-form')).toContainText('6号充电器 Mini');
+  await page.locator('textarea').fill('100W 笔记本');
+  await page.locator('textarea').press('Enter');
+  await expect(page.locator('.match-row').first()).toContainText('指定型号 · 排除');
   await page.getByRole("link", { name: "对比这 3 款候选" }).click();
   await expect(page.locator(".compare-product-head")).toHaveCount(3);
   await expect(page.locator(".comparison-table")).not.toContainText("6号充电器 Mini");
@@ -21,9 +21,7 @@ test("sibling editions with the same model remain distinguishable", async ({ pag
   await page.getByRole("link", { name: /与.*2025 新年版对比/ }).click();
   await expect(page.locator(".compare-summary")).toContainText("2025 新年版 · 未公开");
   await expect(page.locator(".compare-summary")).toContainText("Ultra · 590 g");
-  await expect(page.locator(".compare-quote").first()).toContainText("参考报价");
-  await page.locator(".compare-quote").first().click();
-  await expect(page.locator("#prices h2")).toBeInViewport();
+  await expect(page.locator('.compare-quote').first()).toContainText('暂无建议好价');
 });
 
 test("catalog filters survive a reload and keep the live tab subscription after cards unmount", async ({
@@ -45,18 +43,13 @@ test("catalog filters survive a reload and keep the live tab subscription after 
   await other.close();
 });
 
-test("price filters keep unmatched records and distinguish reference quotes", async ({ page }) => {
-  await page.goto(`${base}/deals/`);
-  await page.getByLabel("查找报价").fill("AD1003");
-  await expect(page.locator(".deal-card")).toHaveCount(2);
-  await page.getByLabel("报价上限").selectOption("5000");
-  await expect(page.locator(".empty-state")).toBeVisible();
-  await page.getByLabel("报价上限").selectOption("10000");
-  await page.getByRole("button", { name: "参考报价" }).click();
-  await expect(page.locator(".deal-card")).toHaveCount(1);
-  await expect(page.locator(".deal-card")).toContainText("¥71");
-  await page.getByRole("button", { name: "清空条件", exact: true }).click();
-  await expect(page.locator(".deal-card").filter({ hasText: "型号待确认" }).first()).toBeVisible();
+test('brand filters persist and unpriced products never pass the budget',async ({page})=>{
+  await page.goto(`${base}/products/`);
+  await page.getByRole('combobox',{name:'品牌'}).selectOption('绿联');
+  await page.reload();
+  await expect(page.locator('.product-card')).toHaveCount(2);
+  await page.getByLabel('建议好价预算').selectOption('20000');
+  await expect(page.locator('.empty-state')).toContainText('暂无建议好价');
 });
 
 test("invalid comparison links preserve existing selections and blocked storage reports temporary changes", async ({
@@ -83,10 +76,10 @@ test("without JavaScript the site serves details and never submits private devic
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(`${base}/products/15-ultra/`);
   await expect(page.locator(".detail-glance")).toContainText("140 W");
-  await expect(page.locator("#prices")).toContainText("参考报价");
+  await expect(page.locator("#prices")).toContainText("尚无可靠好价");
   await page.goto(`${base}/recommend/`);
   await expect(page.locator("button[type=submit]")).toBeDisabled();
-  await page.locator("input[name=model]").fill("个人备注");
+  await page.locator("textarea").fill("个人备注");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/recommend\/$/);
   await page.close();

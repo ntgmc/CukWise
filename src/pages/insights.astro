@@ -11,7 +11,7 @@ const readings = getReadings().map(r => {
 });
 const reviews = getPublicReviews();
 ---
-<Layout title="选购指南与评测资料" description="按用途阅读酷态科选购指南，按产品、作者或类型检索第三方实测、拆解、视频和评测摘要。">
+<Layout title="选购指南与评测资料" description="按用途阅读充电选购指南，按产品、作者或类型检索第三方实测、拆解、视频和评测摘要。">
   <PageHeading title="选购指南与评测" description={`${guides.length} 篇站内指南、${readings.length} 篇外部资料、${reviews.length} 条评测摘要。`}>
     <nav class="insights-links" aria-label="选购资料栏目">
       <a class="text-link" href="#guides">选购指南</a><a class="text-link" href="#sources">外部资料</a><a class="text-link" href="#summaries">评测摘要</a>

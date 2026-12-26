@@ -1,4 +1,4 @@
-import { categories, currentPrice, type Category, type PriceRecord, type Product, type Reading } from "./domain";
+import { categories, type Category, type PriceRecord, type Product, type Reading } from "./domain";
 
 const requiredFields: Record<Category, string[]> = {
   powerbank: ["capacityMah", "maxOutputW", "pdOutputW", "inputW", "weightG", "电池能量", "产品尺寸"],
@@ -13,14 +13,14 @@ const requiredFields: Record<Category, string[]> = {
 export function catalogCoverage(products: Product[], prices: PriceRecord[], readings: Reading[]) {
   const published = products.filter(product => product.status === "published");
   const standard = published.filter(product => !product.baseProductId);
-  const publicPrices = new Set(prices.filter(price => !price.archived && price.eligibility === "public" && price.recordedAt <= new Date().toISOString().slice(0, 10)).map(price => price.productId));
+  const publicPrices = new Set(prices.map(price => price.productId));
   const researched = new Set(readings.flatMap(reading => reading.productIds));
   return {
     categories: (Object.keys(categories) as Category[]).map(category => {
       const items = standard.filter(product => product.category === category);
       return { category, total: items.length, editions: published.filter(product => product.category === category && product.baseProductId).length,
         priced: items.filter(product => publicPrices.has(product.id)).length,
-        deals: items.filter(product => currentPrice(prices, product.id)).length,
+        brands: new Set(items.map(p => p.brand)).size,
         researched: items.filter(product => researched.has(product.id)).length };
     }),
     gaps: standard.flatMap(product => {
@@ -30,6 +30,6 @@ export function catalogCoverage(products: Product[], prices: PriceRecord[], read
       });
       return missing.length ? [{ product, missing }] : [];
     }),
-    ambiguousPrices: prices.filter(price => !price.archived && price.productId === null),
+    missingPrices: standard.filter(p => ["charger", "powerbank"].includes(p.category) && !publicPrices.has(p.id)),
   };
 }

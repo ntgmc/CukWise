@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily verified WattPick backup
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+Unit=wattpick-ops@backup.service
+
+[Install]
+WantedBy=timers.target

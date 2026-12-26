@@ -218,5 +218,181 @@
     "createdAt": "2026-08-02",
     "sourceUrl": "https://www.chongdiantou.com/archives/1785494605155.html",
     "sourceLabel": "充电头网原文"
+  },
+  {
+    "id": "lab-mdy-17-ep",
+    "productId": "mdy-17-ep",
+    "nickname": "充电头网 · 五姐",
+    "device": "MDY-17-EP / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "两只 C 口单独使用均测得 20 V / 3.25 A 固定档。90 W 为小米私有档。 C1 + C2：高压 67 + 18 W，低压 45 + 18 W。",
+    "createdAt": "2024-11-29",
+    "sourceUrl": "https://www.chongdiantou.com/archives/396194.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-p03mi",
+    "productId": "p03mi",
+    "nickname": "充电头网 · 五姐",
+    "device": "P03MI / USB-C × 2 / USB-A × 1",
+    "title": "充电表现与适用条件",
+    "content": "测试仪读得 C1 有 28 V / 5 A、C2 有 20 V / 2.25 A 固定档。 总功率 212 W，双口测试录得约 43 W 和 84 W，未据此推定固定分配。",
+    "createdAt": "2024-10-22",
+    "sourceUrl": "https://www.chongdiantou.com/archives/383483.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-a2697",
+    "productId": "a2697",
+    "nickname": "充电头网 · 五姐",
+    "device": "A2697 / USB-C × 3 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "C1、C2 均可单口输出 28 V / 5 A，C3 最高 40 W。 C1 + C2 为 70 + 70 W，C1 或 C2 搭配 C3 为 100 + 40 W；三 C 为 65 + 45 + 30 W。",
+    "createdAt": "2024-10-17",
+    "sourceUrl": "https://www.chongdiantou.com/archives/382659.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-a1289",
+    "productId": "a1289",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "A1289 / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "两只 C 口都测得 28 V / 5 A 档，C1 可回充。 总功率 140 W，双口逐口档位待核。",
+    "createdAt": "2024-12-03",
+    "sourceUrl": "https://www.chongdiantou.com/archives/397442.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-cd289",
+    "productId": "cd289",
+    "nickname": "充电头网 · 刘",
+    "device": "CD289 / USB-C × 2 / USB-A × 1",
+    "title": "充电表现与适用条件",
+    "content": "C1 支持 28 V / 5 A，C2 最高 20 V / 5 A。双笔记本实测约 64.18 W 与 62.52 W。 双 C 测试为 PD 65 + 65 W，三口 100 + 30 + 10 W。",
+    "createdAt": "2024-10-22",
+    "sourceUrl": "https://www.chongdiantou.com/archives/383627.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-pb720",
+    "productId": "pb720",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "PB720 / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "C1 有 20 V / 5 A 固定档，C2 测得最高 12 V / 2.5 A。 铭牌总输出 5 V / 6 A，分配待核。",
+    "createdAt": "2024-11-29",
+    "sourceUrl": "https://www.chongdiantou.com/archives/395631.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-ccgan45cc",
+    "productId": "ccgan45cc",
+    "nickname": "充电头网 · 五姐",
+    "device": "CCGAN45CC / USB-C × 1",
+    "title": "充电表现与适用条件",
+    "content": "实测单口固定档含 20 V / 2.25 A，PPS 有 3.3–11 V / 5 A 和 3.3–16 V / 3 A。 ",
+    "createdAt": "2024-10-08",
+    "sourceUrl": "https://www.chongdiantou.com/archives/379243.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-ppcxz1030",
+    "productId": "ppcxz1030",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "PPCXZ1030 / USB-C × 1 / 磁吸无线充 × 1",
+    "title": "接口与档位核对",
+    "content": "USB-C 实测有 15 V / 2 A 固定档，PPS 范围 3.3–11 V / 3 A。 总输出 5 V / 3 A。",
+    "createdAt": "2024-11-29",
+    "sourceUrl": "https://www.chongdiantou.com/archives/395780.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-a15zm",
+    "productId": "a15zm",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "A15ZM / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "双 C 单口均有 20 V / 3.25 A 固定档，仅标注高压输入。 双 C 为 45 + 18 W 或 18 + 45 W。",
+    "createdAt": "2023-07-11",
+    "sourceUrl": "https://www.chongdiantou.com/archives/243381.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-qb826",
+    "productId": "qb826",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "QB826 / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "双口同时读取 PDO 的照片中，C1 有 20 V / 3.25 A，C2 有 9 V / 3 A 与 20 V / 2.25 A。 双 C 同充 65 + 45 W，第三口加入后的固定档待核。",
+    "createdAt": "2021-02-01",
+    "sourceUrl": "https://www.chongdiantou.com/archives/64061.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-sp170",
+    "productId": "sp170",
+    "nickname": "充电头网 · 捣蛋猫",
+    "device": "SP170 / USB-C × 2 / USB-A × 1",
+    "title": "接口与档位核对",
+    "content": "两只 C 口单用均标有 28 V / 5 A，双 C 分配与 C 加 A 不同。 双 C 为 100 + 65 W，C + A 为 140 + 30 W，三口为 65 + 65 + 18 W。",
+    "createdAt": "2024-08-19",
+    "sourceUrl": "https://www.chongdiantou.com/archives/365976.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-p0018",
+    "productId": "p0018",
+    "nickname": "充电头网 · 五姐",
+    "device": "P0018 / USB-C × 2 / USB-A × 1（上方 A/C 互斥）",
+    "title": "充电表现与适用条件",
+    "content": "两个 C 口固定 PD 均测得 20 V / 3.25 A，华为快充另有 11 V / 6 A 档。 仅两路，88 + 18 W 或 66 + 40 W，具体协议需核实。",
+    "createdAt": "2024-08-29",
+    "sourceUrl": "https://www.chongdiantou.com/archives/369452.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-osa00cb9bc",
+    "productId": "osa00cb9bc",
+    "nickname": "充电头网 · 刘",
+    "device": "OSA00CB9BC / USB-C × 1",
+    "title": "充电表现与适用条件",
+    "content": "高压输入固定档达 20 V / 5 A，低压仅 20 V / 2.25 A。超级闪充需对应设备与线材。 ",
+    "createdAt": "2026-02-13",
+    "sourceUrl": "https://www.chongdiantou.com/archives/1770290267611.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-pbsv06",
+    "productId": "pbsv06",
+    "nickname": "充电头网 · CYX",
+    "device": "PBSV06 / USB-C × 1 / USB-A × 1",
+    "title": "充电表现与适用条件",
+    "content": "USB-C 固定 PD 档为 20 V / 2.25 A。内置三颗 4100 mAh 电芯，80 W 需匹配超级闪充。 双口共享 5 V / 5 A。",
+    "createdAt": "2024-12-02",
+    "sourceUrl": "https://www.chongdiantou.com/archives/396666.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-v12060l1h0-cn",
+    "productId": "v12060l1h0-cn",
+    "nickname": "充电头网 · 五姐",
+    "device": "V12060L1H0-CN / USB-C × 1",
+    "title": "接口与档位核对",
+    "content": "单口实测 PD 固定档 20 V / 5 A，PPS 5–20 V / 5 A，私有闪充最高 20 V / 6 A。 ",
+    "createdAt": "2024-09-24",
+    "sourceUrl": "https://www.chongdiantou.com/archives/376493.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
+  },
+  {
+    "id": "lab-pb2451",
+    "productId": "pb2451",
+    "nickname": "充电头网 · CYX",
+    "device": "PB2451 / USB-C × 1 / USB-A × 1 / 自带 USB-C 线 × 1",
+    "title": "充电表现与适用条件",
+    "content": "自带线 PDO 有 9 V / 2.5 A，接 vivo X100 Pro 实测约 16 W。 多口共享 5 V / 3 A。",
+    "createdAt": "2024-12-02",
+    "sourceUrl": "https://www.chongdiantou.com/archives/396727.html",
+    "sourceLabel": "查看充电头网原文与测试条件"
   }
 ]

@@ -1,36 +1,97 @@
 import Link from "./link";
 import type { Product } from "@/lib/domain";
+import type { Output, Port } from "@/data/outputs";
 import { ArrowUpRight, ArrowLeft, Check, CalendarDays, BookOpen } from "lucide-react";
-import { getProducts, getPrices, getReadings, getPublicReviews, getPurchaseUrl } from "@/data/catalog";
+import { getProducts, getReadings, getPublicReviews } from "@/data/catalog";
 import { guidesForCategory } from "@/data/guides";
-import { categories, compareRows, publicQuote, lowestPrice, dateLabel, money, specValue } from "@/lib/domain";
+import { categories, compareRows, dateLabel, specValue } from "@/lib/domain";
 import { ProductArt } from "./product-art";
 import type { ReactNode } from "react";
 import { SectionHeading, ReadingCard, GuideCard, ReviewCard } from "./ui";
-import { PriceHistory } from "./price-history";
 
+function portLabel(port: Port) {
+  const { pd, pps, privateMode } = port;
+  return [
+    port.name,
+    pd
+      ? `PD ${Object.entries(pd)
+          .map(([v, a]) => `${v} V / ${a} A`)
+          .join("、")}`
+      : `分配 ${port.limit} W`,
+    pps && `PPS ${pps[0]}–${pps[1]} V / ${pps[2]} A`,
+    privateMode && `${privateMode[0]} ${privateMode[1]} V / ${privateMode[2]} A`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+function PortEvidence({ output, source }: { output: Output; source: string }) {
+  function plans(ports: Port[][], prefix = "") {
+    return ports.map((plan, i) => (
+      <p key={i}>
+        {prefix}
+        {plan.length > 1 ? "同充" : "单口"} · {plan.map(portLabel).join(" + ")}
+      </p>
+    ));
+  }
+  return (
+    <details className="port-evidence">
+      <summary>已核对的端口与同充档位</summary>
+      {plans([...output.single.map((port) => [port]), ...(output.simultaneous ?? [])])}
+      {output.sharedLimit && <p>共享总上限 {output.sharedLimit} W</p>}
+      {output.minInput && <p>最低输入 {output.minInput} V</p>}
+      {output.low === false ? (
+        <p>不支持低压输入</p>
+      ) : output.low && !output.low.length ? (
+        <p>低压单口档未核实</p>
+      ) : null}
+      {output.lowPairs?.length === 0 && <p>低压同充档未核实</p>}
+      {plans(
+        [...(output.low || []).map((port) => [port]), ...(output.lowPairs ?? [])],
+        `低压（≤ ${output.lowMax ?? 130} V）`,
+      )}
+      {output.readings?.map((r, i) => (
+        <p key={i}>
+          {r.port} · {r.volts} V / {r.amps} A ·{" "}
+          <a href={r.source} target="_blank" rel="noreferrer">
+            {r.note} ↗
+          </a>
+        </p>
+      ))}
+      <p>
+        {output.note || "仅列已核实档位，其他工作模式请查原文。"}{" "}
+        <a href={output.source ?? source} target="_blank" rel="noreferrer">
+          端口来源 ↗
+        </a>
+      </p>
+    </details>
+  );
+}
 export default function ProductDetails({
   product: p,
+  products = getProducts(),
+  output,
   favorite,
   compare,
   sidebar,
+  quote,
+  basis,
 }: {
   product: Product;
+  products?: Product[];
+  output?: Output;
+  quote?: ReactNode;
+  basis?: ReactNode;
   favorite?: ReactNode;
   compare?: ReactNode;
   sidebar?: ReactNode;
 }) {
-  const prices = getPrices().filter((price) => price.productId === p.id);
   const readings = getReadings().filter((r) => r.productIds.includes(p.id));
   const reviews = getPublicReviews(p.id);
-  const low = lowestPrice(prices, p.id);
-  const quote = publicQuote(prices, p.id);
-  const purchase = getPurchaseUrl(p.id);
   const familyId = p.baseProductId ?? p.id;
-  const related = getProducts().filter(
+  const related = products.filter(
     (x) => x.id !== p.id && (x.id === familyId || x.baseProductId === familyId),
   );
-  const alternatives = getProducts()
+  const alternatives = products
     .filter(
       (x) =>
         x.category === p.category &&
@@ -64,14 +125,14 @@ export default function ProductDetails({
         <div className="detail-visual">
           <ProductArt product={p} priority />
           <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-            图片与资料：{p.sourceLabel}
+            资料来源 · {p.sourceLabel}
             <ArrowUpRight size={12} />
           </a>
         </div>
         <div className="detail-info">
           <div className="detail-eyeline">
             <span>
-              {categories[p.category]} / {p.series}
+              {p.brand} / {categories[p.category]}
             </span>
             {favorite}
           </div>
@@ -99,42 +160,7 @@ export default function ProductDetails({
                 </div>
               ))}
           </dl>
-          <div className="detail-price">
-            <div>
-              {quote ? (
-                <>
-                  <span>
-                    {quote.label} · {dateLabel(quote.record.recordedAt)} 收录
-                  </span>
-                  <strong>¥{money(quote.record.amountCents)}</strong>
-                </>
-              ) : (
-                <span>暂无普通用户报价</span>
-              )}
-            </div>
-            {low && quote && low.amountCents < quote.record.amountCents && (
-              <div>
-                <span>已收录普通用户最低价</span>
-                <strong>¥{money(low.amountCents)}</strong>
-              </div>
-            )}
-            {prices.length > 0 && (
-              <a className="text-link" href="#prices">
-                核对条件与来源 ↓
-              </a>
-            )}
-          </div>
-          {quote && (
-            <p className="detail-price-note">
-              {quote.record.platform} ·{" "}
-              {quote.record.kind === "reference"
-                ? "仅供参考"
-                : quote.record.expiresAt
-                  ? `活动截至 ${dateLabel(quote.record.expiresAt)}`
-                  : "未注明截止日期，活动可能已结束"}
-              。{purchase && "官网入口与报价渠道可能不同。"}
-            </p>
-          )}
+          {quote}
           <div className="detail-actions">
             {compare}
             {["charger", "powerbank"].includes(p.category) ? (
@@ -146,12 +172,6 @@ export default function ProductDetails({
                 查看选购要点
                 <ArrowUpRight size={16} />
               </Link>
-            )}
-            {purchase && (
-              <a className="button" href={purchase} target="_blank" rel="noreferrer">
-                官网购买入口
-                <ArrowUpRight size={16} />
-              </a>
             )}
           </div>
           <p className="source-line">
@@ -182,9 +202,7 @@ export default function ProductDetails({
       </section>
       <nav className="detail-tabs" aria-label="产品内容">
         <a href="#specs">详细参数</a>
-        <a href="#prices">
-          价格记录 <span>{prices.length}</span>
-        </a>
+        <a href="#prices">建议好价</a>
         {reviews.length > 0 && (
           <a href="#experiences">
             评测摘要 <span>{reviews.length}</span>
@@ -214,6 +232,7 @@ export default function ProductDetails({
                 </section>
               ))}
             </div>
+            {output && <PortEvidence output={output} source={p.sourceUrl} />}
             {p.specImages.length > 0 && (
               <details className="official-specs">
                 <summary>查看官方规格图</summary>
@@ -245,23 +264,8 @@ export default function ProductDetails({
             )}
           </section>
           <section id="prices" className="page-section">
-            <SectionHeading title="价格记录" />
-            {prices.length ? (
-              <PriceHistory prices={prices} />
-            ) : (
-              <p className="detail-callout">
-                暂无报价。
-                {purchase ? (
-                  <a href={purchase} target="_blank" rel="noreferrer">
-                    查看官网价格 ↗
-                  </a>
-                ) : (
-                  <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-                    查看产品来源 ↗
-                  </a>
-                )}
-              </p>
-            )}
+            <SectionHeading title="建议好价" />
+            {basis}
           </section>
           {reviews.length > 0 && (
             <section id="experiences" className="page-section">

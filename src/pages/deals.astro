@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { PageHeading } from "../components/ui";
-import { DealExplorer } from "../components/deal-explorer";
-import { getProducts, getPrices } from "../data/catalog";
+import { Deals } from "../components/price-feed";
+import { getDealListings } from "../data/catalog";
 ---
-<Layout title="酷态科好价记录" description="查询酷态科历史活动价格、券组和店铺，区分普通用户、会员、新客、地区补贴与参考报价。">
-  <PageHeading title="好价记录" description="当前好价包含未注明截止日期的活动，优惠可能已结束。参考报价仅供比价，下单前请核对店铺和券。" />
-  <DealExplorer products={getProducts().map(({ id, name, model, category, image }) => ({ id, name, model, category, image }))} prices={getPrices()} client:load />
+<Layout title="建议好价" description="按具体版本比较建议入手价，查看依据和日期。">
+  <PageHeading title="建议好价" description="每款只选一个值得考虑的入手价，按金额从低到高排列。点价格查看依据，实际售价可能不同。" />
+  <Deals listings={getDealListings()} client:load />
 </Layout>

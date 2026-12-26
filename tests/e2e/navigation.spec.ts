@@ -67,7 +67,7 @@ for (const width of [320, 375, 768, 1440]) {
       const box = (await navigation.boundingBox())!;
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
-      await navigation.getByRole("link", { name: "好价记录", exact: true }).click();
+      await navigation.getByRole("link", { name: "建议好价", exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${base}/deals/$`));
     }
     await page.getByRole("link", { name: "我的收藏", exact: true }).click();

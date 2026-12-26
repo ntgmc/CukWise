@@ -1,0 +1,25 @@
+[Unit]
+Description=WattPick API and administration
+After=network.target
+
+[Service]
+User=wattpick
+Group=wattpick
+WorkingDirectory=/srv/wattpick
+EnvironmentFile=/etc/wattpick/server.env
+ExecStart=/usr/bin/node /srv/wattpick/runtime/server.mjs
+StateDirectory=wattpick
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

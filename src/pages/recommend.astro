@@ -1,11 +1,7 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { PageHeading } from "../components/ui";
-import { RecommendationForm } from "../components/recommendation-form";
-import { getProducts, getPrices } from "../data/catalog";
+import Layout from '../layouts/Layout.astro';
+import Assistant from '../components/Assistant.astro';
 ---
-<Layout title="帮我选充电器与移动电源" description="根据手机或笔记本的充电协议、单口 PD 功率、预算和重量，核对酷态科候选型号。">
-  <PageHeading title="按设备选产品" description="选择设备和场景，查看最多三款建议。预算和重量可以留空。" />
-  <RecommendationForm products={getProducts().filter(p => ["charger", "powerbank"].includes(p.category))} prices={getPrices().filter(p => p.kind === "deal" && p.eligibility === "public")} client:load />
-  <noscript><p class="inline-note">启用 JavaScript 后，可根据设备和用途匹配产品。</p></noscript>
+<Layout title="帮我选充电器与充电宝" description="输入设备型号、场景和预算，逐口核对充电协议、线材与同充功率。">
+  <Assistant />
 </Layout>

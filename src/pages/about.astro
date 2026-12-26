@@ -1,25 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { withBase } from "../lib/paths";
-import { getProducts, getReadings, getPublicReviews } from "../data/catalog";
-import { guides } from "../data/guides";
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/paths';
+import { repositoryUrl } from '../lib/repository';
+import { getProducts, getReadings, getPublicReviews } from '../data/catalog';
+import { guides } from '../data/guides';
 ---
-<Layout title="关于本站" description="了解 CukWise 的独立运营方式、产品资料和价格来源、推荐范围及纠错渠道。">
+<Layout title="关于本站" description="了解产品和设备资料的来源、建议好价与匹配规则。">
   <article class="prose">
-    <h1>关于 CukWise</h1>
-    <p>CukWise 整理酷态科产品参数、价格和评测，方便你按设备和用途比较型号。网站独立运营，与酷态科品牌方无隶属关系。</p>
-    <p>目前收录 {getProducts().length} 款产品、{guides.length} 篇站内指南、{getReadings().length} 篇外部资料和 {getPublicReviews().length} 条评测摘要。你可以从<a href={withBase("/insights")}>选购指南</a>开始，也可以直接搜索型号。</p>
+    <h1>关于 WattPick 瓦选</h1>
+    <p>瓦选独立整理多个品牌的充电产品、设备要求与第三方评测，方便你按使用场景选择型号。</p>
+    <p>已收录 {getProducts().length} 款产品、{guides.length} 篇站内指南、{getReadings().length} 篇外部资料和 {getPublicReviews().length} 条评测摘要。你可以从<a href={withBase('/insights')}>选购指南</a>开始，也可以直接搜索型号。</p>
     <h2>资料怎样整理</h2>
-    <p>产品资料由人工维护，图片和参数优先采用官网规格，实测、汇总表和发布报道会分别注明来源。产品页附更新日期和官方规格图，资料有差异时写在备注中。</p>
-    <p>标准款和限定款分别建档，型号按规格图记录，官网目录标识也会保留。缺少可靠资料的参数标为“未公开”，跨品类对比中另标“不适用”。</p>
-    <p>外部资料按评测、拆解、视频、横向选购和新品分类，附作者、日期与原文。评测摘要摘录具体设备、接口和测试条件，表列值与实测值分开标注；单口固定 PD、私有快充和 PPS 档位分别记录。</p>
-    <h2>价格怎样比较</h2>
-    <p>每条报价附日期、平台、店铺和用券条件，普通用户、会员、新客和地区补贴分别标注。产品页的最低价取自已收录的普通用户好价，文章报价和活动预期价标为“参考报价”。</p>
-    <p>无截止日期的好价持续展示，优惠可能已结束。明确填写截止日期的记录到期后转为历史好价。官网购买入口的店铺、套餐和价格可能与报价记录不同，链接无联盟返佣参数。</p>
+    <p>产品参数优先采用官网规格或相同版本的实测。标准款和限定款分别建档。产品页附日期和来源，未收录实物图时显示标有型号的示意图。缺少可靠依据的参数标为“未公开”。</p>
+    <h2>怎样看建议好价</h2>
+    <p>每款最多列一个人工选定的入手价，附收录日期和出处。它反映过去有据可查的好价，不能保证今天买得到。有预算时，缺价型号只列在待核实项中，产品库的预算筛选会跳过它们。</p>
     <h2>推荐怎样使用</h2>
-    <p>按设备、用途、预算和重量填写需求，再把候选加入<a href={withBase("/compare")}>参数对比</a>。候选来自标准款，优先显示已知符合上限的产品。缺少价格或重量时会提示待核对。具体机型仅作备注，实际功率、多口分配和线材要求请查看产品规格与实测。</p>
-    <p>产品库的预算筛选按当前普通用户好价计算，参考价和未知价格不参与筛选。</p>
+    <p>输入机型、场景和预算，按结果中的接口与线材核对。多台设备按同时充电处理。证据只覆盖单口时，不能据此确认同充。需要不同功率或机型没收录时，可以输入明确的通用 PD 需求。</p>
+    <p>推荐从标准款中选取，详情页可单独核对具体版本。若缺少档位、线材或分配依据，会标为待核实。启用 AI 后，模型可以理解口语需求、追问缺失条件并撰写建议。程序按资料核对接法与预算，填入具体参数和价格。请检查识别出的机型和条件，发现偏差可移除或继续修改。你也可以把候选加入<a href={withBase('/compare')}>参数对比</a>。</p>
     <h2>更新与纠错</h2>
-    <p>网站定期检查来源链接并更新新品、活动价和认证信息。发现错误可通过<a href="https://github.com/ntgmc/CukWise/issues" target="_blank" rel="noreferrer">GitHub 提交问题</a>，附产品型号、错误位置和来源。</p>
+    <p>发现错误可通过<a href={`${repositoryUrl}/issues`} target="_blank" rel="noreferrer">GitHub 提交问题</a>，附产品型号、错误位置和公开来源。</p>
   </article>
 </Layout>

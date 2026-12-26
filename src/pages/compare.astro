@@ -5,10 +5,10 @@ import { CompareWorkbench } from "../components/compare-workbench";
 import { getProducts, getPrices } from "../data/catalog";
 import { withBase } from "../lib/paths";
 ---
-<Layout title="酷态科产品参数对比" description="同时核对最多四款产品的容量、固定 PD 功率、接口、重量和价格记录，可隐藏相同参数。">
+<Layout title="产品参数对比" description="同时核对最多四款产品的容量、固定 PD 功率、接口、重量和建议好价，可隐藏相同参数。">
   <PageHeading title="参数对比" description="最多对比 4 款。打开对比链接会替换当前清单。" />
   <div class="comparison-workspace">
-    <CompareWorkbench products={getProducts()} prices={getPrices().filter(p => p.productId && p.eligibility === "public")} client:load />
+    <CompareWorkbench products={getProducts()} prices={getPrices()} client:load />
     <nav class="compare-presets" aria-label="常见型号对比">
       <span>常见选择</span>
       <a class="text-link" href={withBase("/compare?ids=10-power,10-mini")}>10号与 Mini ↗</a>

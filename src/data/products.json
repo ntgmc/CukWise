@@ -43,7 +43,8 @@
     "specImages": [
       "images/products/specs/832b294d5c1d3701903e.webp",
       "images/products/specs/022e1650f43808203244.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-magnetic",
@@ -93,7 +94,8 @@
     "specImages": [
       "images/products/specs/1266eecc9eeb10fe6a6c.webp",
       "images/products/specs/c72a33cf40c6307ea6d7.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-power",
@@ -143,7 +145,8 @@
       "images/products/specs/934684d46f81800ecaa3.webp",
       "images/products/specs/a48ccb1f3217e8b6ba71.webp",
       "images/products/specs/69fa52a8c80ed318e197.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-mini",
@@ -194,7 +197,8 @@
     "specImages": [
       "images/products/specs/2e243207d80875811a3d.webp",
       "images/products/specs/a9b328bafefa1b44fed3.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-air",
@@ -247,7 +251,8 @@
     "specImages": [
       "images/products/specs/262994a000164d71ff58.webp",
       "images/products/specs/932e02cfc8f8ceee1be2.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-plus",
@@ -297,7 +302,8 @@
     "image": "images/products/pb150p.webp",
     "specImages": [
       "images/products/specs/388f0c0534790f88f048.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-power",
@@ -346,7 +352,8 @@
       "images/products/specs/a7ab5b49af6c29189d19.webp",
       "images/products/specs/77690d4059298dbaa297.webp",
       "images/products/specs/1afda7efd0c093d4c28a.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-se",
@@ -399,7 +406,8 @@
       "images/products/specs/18b6d3aa3007438ff211.webp",
       "images/products/specs/cc58c1a2e089660c0730.webp",
       "images/products/specs/2deceb05215fdfa600a5.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-ultra",
@@ -455,7 +463,8 @@
       "images/products/specs/657dc6cb03a10e26dbd8.webp",
       "images/products/specs/39189d51f8c7fc59d3cb.webp",
       "images/products/specs/a18187bc8ef872da9a18.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "20-power",
@@ -505,7 +514,8 @@
       "images/products/specs/b00b7efb45eaa4fdaefd.webp",
       "images/products/specs/ecd84420f8e6ea0756f5.webp",
       "images/products/specs/a567b1c2e98c4bb3573b.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "25-se",
@@ -552,7 +562,8 @@
     "image": "images/products/lpb252n.webp",
     "specImages": [
       "images/products/specs/c43e471c3fd4eb6cf31c.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "30-power",
@@ -607,7 +618,8 @@
       "images/products/specs/8d3b472bcedd5b7b12f5.webp",
       "images/products/specs/7ef68602aafe6da551fd.webp",
       "images/products/specs/5cb8c7f9bd0c103236aa.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "energy600",
@@ -656,7 +668,8 @@
       "images/products/specs/9ba7dbf40b08c11d5abf.webp",
       "images/products/specs/c0da391aaca1d7e06e0f.webp",
       "images/products/specs/115ec980552f9d0649a6.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp12-cable",
@@ -705,7 +718,8 @@
     "specImages": [
       "images/products/specs/86462b01b439a484b5bb.webp",
       "images/products/specs/b013b241de3402bcd789.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp13-pocket",
@@ -755,7 +769,8 @@
     "specImages": [
       "images/products/specs/45433966da814d8dc0a6.webp",
       "images/products/specs/ad45e2c8f9029143f5c9.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp12-stand",
@@ -804,7 +819,8 @@
     "specImages": [
       "images/products/specs/94bf7cfc70ee70e59d84.webp",
       "images/products/specs/d264e488e304b3795ba0.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp13-pin",
@@ -847,7 +863,8 @@
     "image": "images/products/bp01.webp",
     "specImages": [
       "images/products/specs/19f11280474b35ea14ae.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp13-cable",
@@ -897,7 +914,8 @@
       "images/products/specs/5bc5f11fdb7d3879a10f.webp",
       "images/products/specs/792eaa43f4051fbe1e62.webp",
       "images/products/specs/3afcfd1258305fb302e4.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp24-cable",
@@ -947,7 +965,8 @@
     "specImages": [
       "images/products/specs/0d29c616329dcf476a79.webp",
       "images/products/specs/7b37d8088044df88fc8d.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp24-dual",
@@ -1001,7 +1020,8 @@
       "images/products/specs/7289c75cb4e42052eb01.webp",
       "images/products/specs/201ca18013f564199137.webp",
       "images/products/specs/849ec53d74c948085aef.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp25-cable",
@@ -1051,7 +1071,8 @@
     "specImages": [
       "images/products/specs/e3896fbb241b40336012.webp",
       "images/products/specs/62abddff5caec98f457e.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp25-dual",
@@ -1102,7 +1123,8 @@
     "specImages": [
       "images/products/specs/402950d0a66b3483279b.webp",
       "images/products/specs/f705781b1520018358db.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "charger-65",
@@ -1149,7 +1171,8 @@
     "specImages": [
       "images/products/specs/d27987c4f46e264126c6.webp",
       "images/products/specs/5ed2c4d086acba7cd2dd.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card-air",
@@ -1197,7 +1220,8 @@
     "specImages": [
       "images/products/specs/b6b52c33565824553e20.webp",
       "images/products/specs/89b42c419eca7bff9b7c.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-screen",
@@ -1249,7 +1273,8 @@
       "images/products/specs/c3d23b5b45f948111876.webp",
       "images/products/specs/b976f788097a1a2701cf.webp",
       "images/products/specs/b73c9bca763e8939f62c.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card",
@@ -1296,7 +1321,8 @@
     "specImages": [
       "images/products/specs/ec4c75d0732befe560d9.webp",
       "images/products/specs/6c5b30bff3b8eca4abb3.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-mini",
@@ -1346,7 +1372,8 @@
     "specImages": [
       "images/products/specs/013768359594033cd226.webp",
       "images/products/specs/de0c03d732332c4208fc.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-mini",
@@ -1396,7 +1423,8 @@
       "images/products/specs/61f5aa4a5c6bbe8838c3.webp",
       "images/products/specs/8612b34d66f01659bbbb.webp",
       "images/products/specs/139d44ef4619eae49990.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-se",
@@ -1444,7 +1472,8 @@
     "specImages": [
       "images/products/specs/778939e5a4e112fd8adb.webp",
       "images/products/specs/fc720fabbd92976d2bee.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-ultra",
@@ -1494,7 +1523,8 @@
     "specImages": [
       "images/products/specs/67539671dbe7727b890c.webp",
       "images/products/specs/1626c8fab80b4695877b.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-charger",
@@ -1542,7 +1572,8 @@
     "specImages": [
       "images/products/specs/784f0de46b0840a25d5c.webp",
       "images/products/specs/edbe6c4e9a36744927ae.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "30-desktop",
@@ -1589,7 +1620,8 @@
     "specImages": [
       "images/products/specs/c6b160190184c84c792b.webp",
       "images/products/specs/f73f5aaa5299eeec6354.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-station",
@@ -1638,7 +1670,8 @@
       "images/products/specs/55959672bf030ce1cee0.webp",
       "images/products/specs/d23cd7726b7974f7c5df.webp",
       "images/products/specs/6479f64b6e8d46032e58.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-base",
@@ -1687,7 +1720,8 @@
     "specImages": [
       "images/products/specs/416f0347320bf50c7e53.webp",
       "images/products/specs/c616419ab9940857a629.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "car10",
@@ -1736,7 +1770,8 @@
     "specImages": [
       "images/products/specs/c8801094fb02a47843ad.webp",
       "images/products/specs/c6ef7a16c83eceb1c842.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "car10-magnetic",
@@ -1780,7 +1815,8 @@
     "image": "images/products/wcj153.webp",
     "specImages": [
       "images/products/specs/6bc219623d10e5eb188d.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "car6",
@@ -1830,7 +1866,8 @@
     "image": "images/products/cc652.webp",
     "specImages": [
       "images/products/specs/d07c28d1dc8afb08a59a.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-fusion",
@@ -1883,7 +1920,8 @@
     "specImages": [
       "images/products/specs/0ff7f47ed8650de060ce.webp",
       "images/products/specs/b8b660ddd38498b35316.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "charger-30-ac",
@@ -1921,13 +1959,14 @@
     },
     "baseProductId": null,
     "status": "published",
-    "updatedAt": "2026-11-05",
+    "updatedAt": "2026-12-26",
     "sourceUrl": "https://www.cuktech.com.cn/products/ac30s.html",
     "sourceLabel": "酷态科官网产品页及规格图",
     "image": "images/products/ac30s.webp",
     "specImages": [
       "images/products/specs/979c632f7e5b0c2f5f7b.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "charger-30-a18",
@@ -1971,7 +2010,8 @@
     "image": "images/products/a18c.webp",
     "specImages": [
       "images/products/specs/e9c197b43048d3ce2d58.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp3",
@@ -2007,14 +2047,15 @@
     },
     "baseProductId": null,
     "status": "published",
-    "updatedAt": "2026-11-05",
+    "updatedAt": "2026-12-26",
     "sourceUrl": "https://www.cuktech.com.cn/products/ac301.html",
     "sourceLabel": "酷态科官网产品页及规格图",
     "image": "images/products/ac301.webp",
     "specImages": [
       "images/products/specs/2a533049c539d5afc8be.webp",
       "images/products/specs/da007e5ef0ab71c86b26.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp6-retract",
@@ -2060,7 +2101,8 @@
     "image": "images/products/ad653w.webp",
     "specImages": [
       "images/products/specs/0f286e911483518fbdaa.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp6-mini",
@@ -2104,7 +2146,8 @@
     "specImages": [
       "images/products/specs/d2fcb097142e39d9cd46.webp",
       "images/products/specs/5b6dee7c4fe495626ad6.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp16",
@@ -2155,7 +2198,8 @@
       "images/products/specs/a3b87598154f8da472ac.webp",
       "images/products/specs/194fcad5dce112044499.webp",
       "images/products/specs/5d06c931fd106d047023.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "fan-outdoor",
@@ -2190,7 +2234,8 @@
     "image": "images/products/bf01.webp",
     "specImages": [
       "images/products/specs/9808af0dc60d572560e7.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "fan-desk",
@@ -2231,7 +2276,8 @@
     "image": "images/products/bf03.webp",
     "specImages": [
       "images/products/specs/861011484f9a049534c5.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "fan-plus-clip",
@@ -2270,7 +2316,8 @@
     "image": "images/products/bf02-2-1.webp",
     "specImages": [
       "images/products/specs/138f44fae48e94391a1d.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "fan-plus-power",
@@ -2307,7 +2354,8 @@
     "image": "images/products/bf02.webp",
     "specImages": [
       "images/products/specs/34ff4f195ea9f65c2daa.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-ultra",
@@ -2345,7 +2393,8 @@
     "specImages": [
       "images/products/specs/4b835b441c107db1e591.webp",
       "images/products/specs/fc4dd180eff79927b114.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-plus",
@@ -2381,7 +2430,8 @@
     "specImages": [
       "images/products/specs/27cece006e3ce5d36783.webp",
       "images/products/specs/bad50aa0c7a875a965c8.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-dual",
@@ -2415,7 +2465,8 @@
     "specImages": [
       "images/products/specs/5b7dd0a6e71e5c29186f.webp",
       "images/products/specs/bd05ea0d35c625623a0c.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-oled",
@@ -2448,7 +2499,8 @@
     "image": "images/products/ctc615p-620p.webp",
     "specImages": [
       "images/products/specs/ef85a839cf85fce8c0af.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-100",
@@ -2480,7 +2532,8 @@
     "specImages": [
       "images/products/specs/3e3455487c5a4df50e23.webp",
       "images/products/specs/8088be5a48d74fc5f068.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-mag15",
@@ -2513,7 +2566,8 @@
     "image": "images/products/cmc615.webp",
     "specImages": [
       "images/products/specs/154e50ebeb233e7c0377.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-mag10",
@@ -2546,7 +2600,8 @@
     "image": "images/products/cmc610.webp",
     "specImages": [
       "images/products/specs/154e50ebeb233e7c0377.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-3a05",
@@ -2578,7 +2633,8 @@
     "image": "images/products/ctc305n.webp",
     "specImages": [
       "images/products/specs/1d8b122429ec94785318.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-3a15",
@@ -2610,7 +2666,8 @@
     "image": "images/products/ctc315n.webp",
     "specImages": [
       "images/products/specs/1d8b122429ec94785318.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-3a-braid",
@@ -2641,7 +2698,8 @@
     "image": "images/products/ctc315p.webp",
     "specImages": [
       "images/products/specs/6ee9fb4518faf0ac5bfd.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-6a",
@@ -2673,7 +2731,8 @@
     "image": "images/products/ctc615s.webp",
     "specImages": [
       "images/products/specs/6963e837c7ed922d0345.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-6a-lanyard",
@@ -2705,7 +2764,8 @@
     "image": "images/products/ctc620s.webp",
     "specImages": [
       "images/products/specs/faec6ec0cfb0e3ea6523.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-silicone",
@@ -2737,7 +2797,8 @@
     "image": "images/products/ctc615u.webp",
     "specImages": [
       "images/products/specs/8ca142d3602fd8a7fc9b.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-rainbow",
@@ -2767,7 +2828,8 @@
     "image": "images/products/ctc615w.webp",
     "specImages": [
       "images/products/specs/211813170b39f96161ad.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-oled-mag",
@@ -2802,7 +2864,8 @@
     "image": "images/products/cmc615p.webp",
     "specImages": [
       "images/products/specs/bad056a63fdfe930768f.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-240",
@@ -2841,7 +2904,8 @@
     "image": "images/products/ctc615n.webp",
     "specImages": [
       "images/products/specs/12b275ea7d0a355f00c6.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-240-braid",
@@ -2880,7 +2944,8 @@
     "specImages": [
       "images/products/specs/89ffceb035641473fb5a.webp",
       "images/products/specs/7dad389712e9f2f33035.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-100-15",
@@ -2917,7 +2982,8 @@
     "image": "images/products/ctc515n.webp",
     "specImages": [
       "images/products/specs/8ed385a8c79bb2f485c1.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-lightning",
@@ -2949,7 +3015,8 @@
     "image": "images/products/klc-5497-al870.webp",
     "specImages": [
       "images/products/specs/042d8cfa32140bcba50d.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "lightning-adapter",
@@ -2979,7 +3046,8 @@
     "image": "images/products/ctl301.webp",
     "specImages": [
       "images/products/specs/c348700d3e0790c4e1f7.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "rainbow-kit",
@@ -3010,7 +3078,8 @@
     "image": "images/products/ctc615w-ctl301.webp",
     "specImages": [
       "images/products/specs/5a8be0620264020531ae.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cable-atoc",
@@ -3045,7 +3114,8 @@
     "image": "images/products/ctc310n.webp",
     "specImages": [
       "images/products/specs/1d8b122429ec94785318.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "lamp",
@@ -3079,7 +3149,8 @@
     "specImages": [
       "images/products/specs/6afa6d733bcde969697b.webp",
       "images/products/specs/84c9aecc54fab9677f81.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "battery-button",
@@ -3112,7 +3183,8 @@
     "specImages": [
       "images/products/specs/7097bdd5e7ad716e2331.webp",
       "images/products/specs/2f0bdf112c79b2094679.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "battery-aa",
@@ -3146,7 +3218,8 @@
     "image": "images/products/b06.webp",
     "specImages": [
       "images/products/specs/e023f2ba67ff2c41994c.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "battery-aaa",
@@ -3180,7 +3253,8 @@
     "image": "images/products/b07.webp",
     "specImages": [
       "images/products/specs/5b90701a3567211b7171.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-mini-2026",
@@ -3229,7 +3303,8 @@
       "images/products/specs/c2d5879d555c0240a738.webp",
       "images/products/specs/60ce6890baff9709bdc2.webp",
       "images/products/specs/6a0604ae30795985d058.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-ultra-2026",
@@ -3279,7 +3354,8 @@
     "specImages": [
       "images/products/specs/0f769e24b9baaf10233d.webp",
       "images/products/specs/8a79f267609c9350348f.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card-2026",
@@ -3328,7 +3404,8 @@
       "images/products/specs/b6392ee65c8c23980651.webp",
       "images/products/specs/83e939faa06052afa171.webp",
       "images/products/specs/7cc85bd7eac83f7f3f5a.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card-2025",
@@ -3375,7 +3452,8 @@
     "image": "images/products/ad652sny-2025.webp",
     "specImages": [
       "images/products/specs/8b17a9607bc85a49dab8.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-plus-2025",
@@ -3427,7 +3505,8 @@
     "specImages": [
       "images/products/specs/094a1bee6ce16212d0fa.webp",
       "images/products/specs/4dccbff14e39967650f8.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "15-ultra-2025",
@@ -3481,7 +3560,8 @@
     "specImages": [
       "images/products/specs/822d9246ce43251ec20c.webp",
       "images/products/specs/35f37ffa9d49a013c4b7.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-power-2024",
@@ -3532,7 +3612,8 @@
       "images/products/specs/934684d46f81800ecaa3.webp",
       "images/products/specs/a48ccb1f3217e8b6ba71.webp",
       "images/products/specs/69fa52a8c80ed318e197.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card-2024",
@@ -3572,7 +3653,8 @@
     "specImages": [
       "images/products/specs/b87a7d9283497b9ff3f2.webp",
       "images/products/specs/23be02414033de837a29.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-mini-threebody",
@@ -3624,7 +3706,8 @@
     "specImages": [
       "images/products/specs/6b38ce1b83303c339378.webp",
       "images/products/specs/83e7c89d221b22e776bf.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-charger-threebody",
@@ -3673,7 +3756,8 @@
       "images/products/specs/17bc8a99eaaa22357e92.webp",
       "images/products/specs/bd97ea1218bdd67f6809.webp",
       "images/products/specs/1d092229ef398d7270c1.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-card-threebody",
@@ -3720,7 +3804,8 @@
     "specImages": [
       "images/products/specs/96fe720d7a5ecc92f079.webp",
       "images/products/specs/9591c74841b29afc04ef.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "6-power-threebody",
@@ -3767,7 +3852,8 @@
     "specImages": [
       "images/products/specs/e17a74db48490c3b5f2f.webp",
       "images/products/specs/4709fee91bc2acad62ea.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "10-power-threebody",
@@ -3819,7 +3905,8 @@
       "images/products/specs/71067155a2c31b9795dc.webp",
       "images/products/specs/ea050525441e21c02e13.webp",
       "images/products/specs/3e1287a1e496f803f7ca.webp"
-    ]
+    ],
+    "brand": "酷态科"
   },
   {
     "id": "cp26-cable",
@@ -3865,6 +3952,734 @@
     "sourceUrl": "https://www.chongdiantou.com/archives/1792650420663.html",
     "sourceLabel": "充电头网 · CP26 发布报道",
     "image": "images/products/lpb150n.webp",
-    "specImages": []
+    "specImages": [],
+    "brand": "酷态科"
+  },
+  {
+    "id": "sp012",
+    "brand": "闪极",
+    "name": "随行 Mini 应急胶囊 5000",
+    "model": "SP012",
+    "category": "powerbank",
+    "series": "随行 Mini",
+    "summary": "自带线和可更换直插头共用 12 W，适合低功率应急补电。",
+    "tags": ["自带线", "轻便"],
+    "protocols": ["DCP", "Apple 2.4A"],
+    "capacityMah": 5000,
+    "maxOutputW": 12,
+    "pdOutputW": null,
+    "inputW": 12,
+    "weightG": 99,
+    "ports": "自带 USB-C 线 × 1 / 可换直插头 × 1",
+    "specs": {
+      "产品尺寸": "77.46 × 33.29 × 25.32 mm",
+      "重量口径": "充电头网样品实测",
+      "电池能量": "18.25 Wh（典型）",
+      "自带 USB-C 线输出": "5 V / 2.4 A",
+      "多口输出": "总功率 12 W",
+      "PD 输出核对": "两个输出实测均未列 PD。"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/293953.html",
+    "sourceLabel": "充电头网 · SP012 拆解",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "mdy-17-ep",
+    "name": "90W 氮化镓 2C1A",
+    "model": "MDY-17-EP",
+    "brand": "小米",
+    "category": "charger",
+    "series": "小米 MDY-17-EP",
+    "summary": "两只 C 口单独使用均测得 20 V / 3.25 A 固定档。90 W 为小米私有档。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD",
+      "小米澎湃秒充"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 90,
+    "pdOutputW": 65,
+    "inputW": null,
+    "weightG": 130,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "56.53 × 55.56 × 29.99 mm",
+      "输入规格": "100–130 V / 200–240 V",
+      "多口输出": "C1 + C2：高压 67 + 18 W，低压 45 + 18 W。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/396194.html",
+    "sourceLabel": "充电头网 · MDY-17-EP 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "a07zmeu",
+    "name": "67W GaN 2C1A 欧版",
+    "model": "A07ZMEU",
+    "brand": "小米",
+    "category": "charger",
+    "series": "小米 A07ZMEU",
+    "summary": "欧版仅标注 200–240 V。单口 20 V / 3.25 A，双 C 的分配随插入顺序和需求变化。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 67,
+    "pdOutputW": 65,
+    "inputW": null,
+    "weightG": null,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "53 × 28 × 53.9 mm",
+      "输入规格": "200–240 V",
+      "多口输出": "双 C 最高分别 20 V / 2.25 A 与 9 V / 2 A。"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.mi.com/global/product/xiaomi-67w-gan-charger-2c1a/specs/",
+    "sourceLabel": "小米国际版官方规格",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "p03mi",
+    "name": "充电宝 25000 212W",
+    "model": "P03MI",
+    "brand": "小米",
+    "category": "powerbank",
+    "series": "小米 P03MI",
+    "summary": "测试仪读得 C1 有 28 V / 5 A、C2 有 20 V / 2.25 A 固定档。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD 3.1",
+      "PPS"
+    ],
+    "capacityMah": 25000,
+    "maxOutputW": 212,
+    "pdOutputW": 140,
+    "inputW": 100,
+    "weightG": 627.3,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "159.8 × 55.3 × 55.3 mm",
+      "电池能量": "90.8 Wh",
+      "多口输出": "总功率 212 W，双口测试录得约 43 W 和 84 W，未据此推定固定分配。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/383483.html",
+    "sourceLabel": "充电头网 · P03MI 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "a2697",
+    "name": "140W 四口屏显氮化镓",
+    "model": "A2697",
+    "brand": "安克",
+    "category": "charger",
+    "series": "安克 A2697",
+    "summary": "C1、C2 均可单口输出 28 V / 5 A，C3 最高 40 W。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD 3.1",
+      "PPS",
+      "UFCS"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 140,
+    "pdOutputW": 140,
+    "inputW": null,
+    "weightG": 273,
+    "ports": "USB-C × 3 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "69.05 × 69.3 × 36.37 mm",
+      "输入规格": "100–240 V",
+      "多口输出": "C1 + C2 为 70 + 70 W，C1 或 C2 搭配 C3 为 100 + 40 W；三 C 为 65 + 45 + 30 W。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/382659.html",
+    "sourceLabel": "充电头网 · A2697 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "a1289",
+    "name": "737 Power Bank 24000",
+    "model": "A1289",
+    "brand": "安克",
+    "category": "powerbank",
+    "series": "安克 A1289",
+    "summary": "两只 C 口都测得 28 V / 5 A 档，C1 可回充。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD 3.1",
+      "PPS"
+    ],
+    "capacityMah": 24000,
+    "maxOutputW": 140,
+    "pdOutputW": 140,
+    "inputW": 140,
+    "weightG": 639,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "156 × 54.8 × 49.7 mm",
+      "电池能量": "86.4 Wh",
+      "多口输出": "总功率 140 W，双口逐口档位待核。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/397442.html",
+    "sourceLabel": "充电头网 · A1289 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "cd289",
+    "name": "闪电π 140W 氮化镓",
+    "model": "CD289",
+    "brand": "绿联",
+    "category": "charger",
+    "series": "绿联 CD289",
+    "summary": "C1 支持 28 V / 5 A，C2 最高 20 V / 5 A。双笔记本实测约 64.18 W 与 62.52 W。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD 3.1",
+      "PPS"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 140,
+    "pdOutputW": 140,
+    "inputW": null,
+    "weightG": 276.7,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "76.25 × 75.19 × 33.93 mm",
+      "输入规格": "100–240 V",
+      "多口输出": "双 C 测试为 PD 65 + 65 W，三口 100 + 30 + 10 W。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/383627.html",
+    "sourceLabel": "充电头网 · CD289 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "pb720",
+    "name": "100W 双向快充 20000",
+    "model": "PB720",
+    "brand": "绿联",
+    "category": "powerbank",
+    "series": "绿联 PB720",
+    "summary": "C1 有 20 V / 5 A 固定档，C2 测得最高 12 V / 2.5 A。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD",
+      "PPS"
+    ],
+    "capacityMah": 20000,
+    "maxOutputW": 100,
+    "pdOutputW": 100,
+    "inputW": 65,
+    "weightG": 421,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "139.06 × 81.18 × 26.74 mm",
+      "电池能量": "72 Wh",
+      "多口输出": "铭牌总输出 5 V / 6 A，分配待核。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/395631.html",
+    "sourceLabel": "充电头网 · PB720 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "ccgan45cc",
+    "name": "GaN6 Pro 45W 单口",
+    "model": "CCGAN45CC",
+    "brand": "倍思",
+    "category": "charger",
+    "series": "倍思 CCGAN45CC",
+    "summary": "实测单口固定档含 20 V / 2.25 A，PPS 有 3.3–11 V / 5 A 和 3.3–16 V / 3 A。",
+    "tags": [
+      "轻便"
+    ],
+    "protocols": [
+      "PD",
+      "PPS"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 45,
+    "pdOutputW": 45,
+    "inputW": null,
+    "weightG": 78,
+    "ports": "USB-C × 1",
+    "specs": {
+      "产品尺寸": "33.03 × 33.08 × 37.61 mm",
+      "输入规格": "100–240 V",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/379243.html",
+    "sourceLabel": "充电头网 · CCGAN45CC 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "ppcxz1030",
+    "name": "30W 磁吸旋转支架 10000",
+    "model": "PPCXZ1030",
+    "brand": "倍思",
+    "category": "powerbank",
+    "series": "倍思 PPCXZ1030",
+    "summary": "USB-C 实测有 15 V / 2 A 固定档，PPS 范围 3.3–11 V / 3 A。",
+    "tags": [
+      "磁吸"
+    ],
+    "protocols": [
+      "PD",
+      "PPS"
+    ],
+    "capacityMah": 10000,
+    "maxOutputW": 30,
+    "pdOutputW": 30,
+    "inputW": 18,
+    "weightG": 215,
+    "ports": "USB-C × 1 / 磁吸无线充 × 1",
+    "specs": {
+      "产品尺寸": "108.25 × 71.2 × 18.49 mm",
+      "电池能量": "38.5 Wh",
+      "多口输出": "总输出 5 V / 3 A。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/395780.html",
+    "sourceLabel": "充电头网 · PPCXZ1030 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "a15zm",
+    "name": "67W 氮化镓 2C1A",
+    "model": "A15ZM",
+    "brand": "紫米",
+    "category": "charger",
+    "series": "紫米 A15ZM",
+    "summary": "双 C 单口均有 20 V / 3.25 A 固定档，仅标注高压输入。",
+    "tags": [
+      "笔记本",
+      "轻便"
+    ],
+    "protocols": [
+      "PD",
+      "PPS",
+      "小米澎湃秒充"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 67,
+    "pdOutputW": 65,
+    "inputW": null,
+    "weightG": 110,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "54.18 × 52.98 × 27.86 mm",
+      "输入规格": "200–240 V",
+      "多口输出": "双 C 为 45 + 18 W 或 18 + 45 W。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/243381.html",
+    "sourceLabel": "充电头网 · A15ZM 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "qb826",
+    "name": "20 号移动电源 200W",
+    "model": "QB826",
+    "brand": "紫米",
+    "category": "powerbank",
+    "series": "紫米 QB826",
+    "summary": "双口同时读取 PDO 的照片中，C1 有 20 V / 3.25 A，C2 有 9 V / 3 A 与 20 V / 2.25 A。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD",
+      "PPS"
+    ],
+    "capacityMah": 25000,
+    "maxOutputW": 200,
+    "pdOutputW": 100,
+    "inputW": 65,
+    "weightG": 578,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "188.67 × 80.43 × 27.55 mm",
+      "电池能量": "90.7 Wh",
+      "多口输出": "双 C 同充 65 + 45 W，第三口加入后的固定档待核。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/64061.html",
+    "sourceLabel": "充电头网 · QB826 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "sp170",
+    "name": "赛博棱镜 170W",
+    "model": "SP170",
+    "brand": "闪极",
+    "category": "powerbank",
+    "series": "闪极 SP170",
+    "summary": "两只 C 口单用均标有 28 V / 5 A，双 C 分配与 C 加 A 不同。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD 3.1",
+      "PPS"
+    ],
+    "capacityMah": 24000,
+    "maxOutputW": 170,
+    "pdOutputW": 140,
+    "inputW": 140,
+    "weightG": 675,
+    "ports": "USB-C × 2 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "165 × 62.9 × 61.9 mm",
+      "电池能量": "86.4 Wh",
+      "多口输出": "双 C 为 100 + 65 W，C + A 为 140 + 30 W，三口为 65 + 65 + 18 W。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/365976.html",
+    "sourceLabel": "充电头网 · SP170 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "p0018",
+    "name": "100W 多口全能充电器",
+    "model": "P0018",
+    "brand": "华为",
+    "category": "charger",
+    "series": "华为 P0018",
+    "summary": "两个 C 口固定 PD 均测得 20 V / 3.25 A，华为快充另有 11 V / 6 A 档。",
+    "tags": [
+      "笔记本"
+    ],
+    "protocols": [
+      "PD",
+      "PPS",
+      "华为超级快充"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 100,
+    "pdOutputW": 65,
+    "inputW": null,
+    "weightG": 125.1,
+    "ports": "USB-C × 2 / USB-A × 1（上方 A/C 互斥）",
+    "specs": {
+      "产品尺寸": "45.24 × 56.01 × 31.21 mm",
+      "输入规格": "200–240 V",
+      "多口输出": "仅两路，88 + 18 W 或 66 + 40 W，具体协议需核实。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/369452.html",
+    "sourceLabel": "充电头网 · P0018 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "osa00cb9bc",
+    "name": "100W 小方瓶 · 线条小狗款",
+    "model": "OSA00CB9BC",
+    "brand": "OPPO",
+    "category": "charger",
+    "series": "OPPO OSA00CB9BC",
+    "summary": "高压输入固定档达 20 V / 5 A，低压仅 20 V / 2.25 A。超级闪充需对应设备与线材。",
+    "tags": [
+      "笔记本",
+      "轻便"
+    ],
+    "protocols": [
+      "PD",
+      "PPS",
+      "SUPERVOOC"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 100,
+    "pdOutputW": 100,
+    "inputW": null,
+    "weightG": 88.1,
+    "ports": "USB-C × 1",
+    "specs": {
+      "产品尺寸": "33.59 × 33.60 × 56.31 mm",
+      "输入规格": "100–130 V / 200–240 V",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/1770290267611.html",
+    "sourceLabel": "充电头网 · OSA00CB9BC 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "pbsv06",
+    "name": "80W 超级闪充 12000 · 象牙白",
+    "model": "PBSV06",
+    "brand": "OPPO",
+    "category": "powerbank",
+    "series": "OPPO PBSV06",
+    "summary": "USB-C 固定 PD 档为 20 V / 2.25 A。内置三颗 4100 mAh 电芯，80 W 需匹配超级闪充。",
+    "tags": [],
+    "protocols": [
+      "PD",
+      "PPS",
+      "SUPERVOOC",
+      "UFCS"
+    ],
+    "capacityMah": 12000,
+    "maxOutputW": 80,
+    "pdOutputW": 45,
+    "inputW": 45,
+    "weightG": 283.2,
+    "ports": "USB-C × 1 / USB-A × 1",
+    "specs": {
+      "产品尺寸": "147.05 × 72.73 × 18.5 mm",
+      "额定容量": "7200 mAh（5 V / 5 A）",
+      "型号说明": "包装标示 12000 mAh，电芯典型容量为 4100 mAh × 3。",
+      "多口输出": "双口共享 5 V / 5 A。",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/396666.html",
+    "sourceLabel": "充电头网 · PBSV06 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "v12060l1h0-cn",
+    "name": "120W 氮化镓闪充",
+    "model": "V12060L1H0-CN",
+    "brand": "vivo",
+    "category": "charger",
+    "series": "vivo V12060L1H0-CN",
+    "summary": "单口实测 PD 固定档 20 V / 5 A，PPS 5–20 V / 5 A，私有闪充最高 20 V / 6 A。",
+    "tags": [
+      "笔记本",
+      "轻便"
+    ],
+    "protocols": [
+      "PD",
+      "PPS",
+      "vivo闪充",
+      "UFCS"
+    ],
+    "capacityMah": null,
+    "maxOutputW": 120,
+    "pdOutputW": 100,
+    "inputW": null,
+    "weightG": 114,
+    "ports": "USB-C × 1",
+    "specs": {
+      "产品尺寸": "61.09 × 52.4 × 28.85 mm",
+      "输入规格": "100–240 V",
+      "重量口径": "充电头网样品实测"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/376493.html",
+    "sourceLabel": "充电头网 · V12060L1H0-CN 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "pb2451",
+    "name": "22.5W 自带线 20000",
+    "model": "PB2451",
+    "brand": "vivo",
+    "category": "powerbank",
+    "series": "vivo PB2451",
+    "summary": "自带线 PDO 有 9 V / 2.5 A，接 vivo X100 Pro 实测约 16 W。",
+    "tags": [
+      "自带线"
+    ],
+    "protocols": [
+      "PD",
+      "PPS"
+    ],
+    "capacityMah": 20000,
+    "maxOutputW": 22.5,
+    "pdOutputW": 22.5,
+    "inputW": 22.5,
+    "weightG": 352,
+    "ports": "USB-C × 1 / USB-A × 1 / 自带 USB-C 线 × 1",
+    "specs": {
+      "产品尺寸": "125 × 73 × 30 mm",
+      "电池能量": "74 Wh",
+      "多口输出": "多口共享 5 V / 3 A。",
+      "重量口径": "标称"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/396727.html",
+    "sourceLabel": "充电头网 · PB2451 实测",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "pb1165mi",
+    "name": "自带线充电宝 10000 165W · 浅灰",
+    "model": "PB1165MI",
+    "brand": "小米",
+    "category": "powerbank",
+    "series": "小米 PB1165MI",
+    "summary": "自带线单用有 65 W 固定 PD 档，独立 USB-C 单用为 45 W。165 W 包含小米私有快充，不能按双口 PD 总功率理解。",
+    "tags": ["笔记本", "自带线"],
+    "protocols": ["PD", "PPS", "小米澎湃秒充"],
+    "capacityMah": 10000,
+    "maxOutputW": 165,
+    "pdOutputW": 65,
+    "inputW": 90,
+    "weightG": 315,
+    "ports": "自带 USB-C 线 × 1 / USB-C × 1",
+    "specs": {
+      "产品尺寸": "143 × 48 × 36 mm（不含线）",
+      "电池能量": "36 Wh",
+      "额定容量": "5500 mAh（5 V / 4 A）",
+      "自带 USB-C 线输出": "固定 PD 20 V / 3.25 A，私有档最高 120 W。",
+      "USB-C1 输出": "机身标注 OUT2，固定 PD 20 V / 2.25 A。",
+      "多口输出": "自带线 120 W + 独立 USB-C 45 W，双口同时固定 PD 档待核实。",
+      "重量口径": "官方标称约 315 g"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://www.chongdiantou.com/archives/378419.html",
+    "sourceLabel": "充电头网 · PB1165MI 铭牌照片与单口 PDO",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "vivo-125455",
+    "name": "120W 双 Type-C 闪充套装 · 1 米",
+    "model": "SKU 125455",
+    "brand": "vivo",
+    "category": "charger",
+    "series": "vivo 单口闪充套装",
+    "summary": "双 Type-C 指线材两端，充电器只有一个输出口。高压输入有 100 W 固定 PD 档，100–120 V 时为 65 W。",
+    "tags": ["笔记本"],
+    "protocols": ["PD", "PPS"],
+    "capacityMah": null,
+    "maxOutputW": 120,
+    "pdOutputW": 100,
+    "inputW": null,
+    "weightG": null,
+    "ports": "USB-C × 1",
+    "specs": {
+      "型号说明": "vivo 商城单口套装 SKU，非多口款，充电头铭牌型号待核实。",
+      "输入规格": "100–120 V 或 200–240 V",
+      "低压输入输出上限": "100–120 V 固定 PD 20 V / 3.25 A，私有档最高 80 W。",
+      "USB-C1 输出": "200–240 V 固定 PD 20 V / 5 A，PPS 5–20 V / 5 A，私有档最高 120 W。",
+      "线材长度": "1 m，6 A 或 9.2 A 线随机"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://shopstatic.vivo.com.cn/vivoshop/commodity/commodity/20261116/20261116121157101418_original.jpg.webp",
+    "sourceLabel": "vivo 商城 · 1 米套装官方参数图",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "iqoo-124335",
+    "name": "120W 双 Type-C 闪充套装 · 1 米",
+    "model": "SKU 124335",
+    "brand": "iQOO",
+    "category": "charger",
+    "series": "iQOO 单口闪充套装",
+    "summary": "双 Type-C 指线材两端，充电器只有一个输出口。高压输入有 100 W 固定 PD 档，100–120 V 时为 65 W。",
+    "tags": ["笔记本"],
+    "protocols": ["PD", "PPS"],
+    "capacityMah": null,
+    "maxOutputW": 120,
+    "pdOutputW": 100,
+    "inputW": null,
+    "weightG": null,
+    "ports": "USB-C × 1",
+    "specs": {
+      "型号说明": "iQOO 单口套装 SKU，非多口款，充电头铭牌型号待核实。",
+      "输入规格": "100–120 V 或 200–240 V",
+      "低压输入输出上限": "100–120 V 固定 PD 20 V / 3.25 A，私有档最高 80 W。",
+      "USB-C1 输出": "200–240 V 固定 PD 20 V / 5 A，PPS 5–20 V / 5 A，私有档最高 120 W。",
+      "线材长度": "1 m，6 A 或 9.2 A 线随机"
+    },
+    "image": "",
+    "specImages": [],
+    "sourceUrl": "https://shopstatic.vivo.com.cn/vivoshop/commodity/commodity/20260212/20260212175812451885_original.jpg.webp",
+    "sourceLabel": "vivo 商城 · iQOO 1 米套装官方参数图",
+    "baseProductId": null,
+    "status": "published",
+    "updatedAt": "2026-12-25"
   }
 ]

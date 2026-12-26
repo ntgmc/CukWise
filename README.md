@@ -1,106 +1,118 @@
-# CukWise
+# WattPick 瓦选 · AI 充电选购助手
 
-酷态科产品参数、价格和选购指南，独立运营，人工维护。使用 Astro、TypeScript 和 React 构建，部署在 GitHub Pages；搜索、对比、推荐和收藏在浏览器内完成。收录 88 款产品、8 篇站内指南、65 篇外部资料（含 9 个 B 站视频入口）和 20 条评测摘要。
+告诉我你用什么设备，我来帮你选充电器。
 
-日常更新、来源核对和剩余未知项见 [维护说明](docs/maintenance.md)。选购流程、页面分工和性能实测见 [改版记录](docs/redesign.md)。
+瓦选也支持按场景和预算选择充电宝。首页可直接输入“出差，65 W 笔记本和 iPhone 16 同充，预算 100 元”，再补一句“换成充电宝，预算不限”。结果列出接口分配、线材、建议好价、核对依据和不确定项。
 
-[访问网站](https://ntgmc.github.io/CukWise/) · [GitHub 仓库](https://github.com/ntgmc/CukWise)
+[正式站](https://wattpick.aktools.cn/) · [原 GitHub Pages](https://ntgmc.github.io/CukWise/) · [当前仓库](https://github.com/ntgmc/CukWise) · [上线清单与服务器运行指南](docs/server.md) · [维护与数据口径](docs/maintenance.md) · [历史改版记录](docs/redesign.md)
 
 ## 本地运行
 
-需要 Node.js 24+。
+需要 Node.js 24+。已有依赖时可跳过 `npm ci`。
 
 ```bash
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-打开终端显示的本地地址。构建与预览：
+Astro、React 与 TypeScript 构建静态站。无需模型即可在浏览器完成中文需求解析、兼容性判断、搜索、收藏与对比。产品库筛选和对比型号会写入 URL。收藏和最多四个对比项保存在同源 localStorage。选购条件和最近 20 步撤回记录仅留在当前页面，重新开始或刷新即可清空。点击“常用设备”可显式保存当前一组设备，复用时替换设备、保留预算等条件。可逐个更换或移除。常用设备仅在本机 `cukwise:devices` 保存公开 ID，使用后勾选 AI 再发送时，已选 ID 会随本轮条件提交。
+
+试试“iPhone 16 和 Pixel 9 同充”，再补“预算 100 元”。未识别型号会继续提示，可补充适配器要求或选择“仅核对已识别设备”。输入“撤回”或点“撤回上一步”本地恢复。没找到匹配时，页面只将重算后确有候选的调整列为操作，并列出实际型号和好价缺项。比较有价候选时用同版本好价差、接口、重量或容量说明取舍。
+
+独立服务版允许主动提交“有用 / 无用”和固定原因，也可单独填公开型号。反馈带随机重试编号，不附输入原文、设备清单、身份或结果，不调用模型。失败可原样重试。纯静态版不提供提交入口。
+
+## 推荐范围
+
+- `src/lib/request.ts` 依据设备别名与中文表达更新结构化需求。一次核对 1 至 4 台有线设备，默认按 220 V 充电器处理。机型未收录时，若已知设备需要的固定档，可改用“65W PD 笔记本”等通用要求。解析器只覆盖已实现的词形和条件，需查看页面上的已识别设备与限制。
+- `src/lib/recommend.ts` 遍历同一分配模式下的不同接口，校验固定 PD、电压电流、PPS、私有协议、线材、输入限制与预算。匹配指电源在指定接法下具备所需供电档位，实际功率还取决于设备握手、温度与电量。标准款最多推荐三款，详情页可单独核对限定版。
+- 每个版本最多一个人工建议入手价，附日期和出处。预算筛选跳过缺价产品，推荐会单列待核实项。没有实时价格、券价计算或购买流程。
+- `src/lib/turn.ts` 校验用户授权的本轮需求和模型识别的条件变更。`src/lib/evidence.ts` 检索候选的参数、接法、价格和评测，生成可引用的对比差异。AI 撰写场景建议、取舍和追问。价格、功率及型号来自服务端资料，浏览器重算并逐条复核候选、证据与出处。
+
+## 独立后端与中文管理后台
+
+公开站仍是 Astro 静态文件，可由 Cloudflare Pages 或 GitHub Pages 托管。Node 24 服务提供公开资料及好价、主动反馈、授权后的模型请求和同源后台。小型单机用内置 SQLite，无需另装数据库。浏览器和服务端共用同一份价格，管理员保存后刷新公开页面即可生效。部署、备份和升级见 [服务器运行指南](docs/server.md)。
+
+首次在项目根目录运行以下 Bash 命令。选择独立随机口令，至少 14 位、含 6 种不同字符。服务没有默认口令，不要在命令行参数里写口令。
 
 ```bash
+npm run build:server
+read -rsp '管理员口令: ' cw_password && printf '\n'
+printf '%s' "$cw_password" | npm run admin:init
+unset cw_password
+npm start
+```
+
+初始化只做一次。以后在相同目录直接 `npm start`。打开 [管理后台](http://127.0.0.1:8787/admin/)，用刚设置的口令登录。搜索品牌、型号或版本，点击对应行修改建议好价。进入“模型配置”填写完整 Chat Completions 地址、模型名，选择“设置或更换密钥”，按需勾选启用并保存。初始没有提供模型配置时默认停用。保存不会发起付费测试。管理员另点“测试连接”并确认才向已保存的接口发送一次可能计费的固定 JSON 请求。可设置币种及每百万输入、输出 token 的单价，运营统计仅按调用当时的单价与真实 usage 估算。费用未知时留空。
+
+在“资料管理”维护版本、接口、设备和别名。“资料审核”从已授权文本在浏览器本地提取固定 PD 候选，核对后另行批准或驳回。具体格式、证据和示例见[维护指南](docs/maintenance.md)。[运行指南](docs/server.md)包含旧库原地升级、定时备份、隔离恢复及监测命令。
+
+另开终端运行接入后端的公开站。
+
+```bash
+PUBLIC_API_URL=http://127.0.0.1:8787 npm run dev
+```
+
+访问 `http://127.0.0.1:4321/`。`PUBLIC_API_URL` 只填公开服务来源，不带路径。设置后覆盖旧的 `PUBLIC_ASSISTANT_URL`，接口不可用时会提示并回退内置资料，预算无法核对，仍可在本地匹配已有设备。新增版本使用 `/products/live/?id=…`，需要 JS 和可用的新版服务。留空则沿用纯静态价格。**仅上传 `dist/` 到静态托管。** `runtime/` 只供服务器使用，`var/` 包含数据库和密钥文件，必须单独保管。
+
+## 仅使用原模型服务（兼容旧配置）
+
+两个独立终端分别运行前端和服务。以下命令只启用界面和未配置时的回退，不调用模型。
+
+```bash
+PUBLIC_ASSISTANT_URL=http://127.0.0.1:8787/explain npm run dev -- --host 127.0.0.1
+```
+
+```bash
+SITE_ORIGIN=http://127.0.0.1:4321 npm run assistant
+```
+
+此模式从静态资料读取价格。接入后台后改用 `npm start`，不要同时启动旧服务。以下配置来自进程环境，Node 不会自动读取 Astro 的 `.env`。新服务仅在 `admin:init` 时导入 `MODEL_*`，之后完全以后台保存值为准。
+
+| 服务端变量 | 用途 |
+| --- | --- |
+| `SITE_ORIGIN` | 精确允许的页面来源，含协议和端口，不含项目路径。默认 `http://127.0.0.1:4321` |
+| `PORT` | 仅监听回环地址，默认 `8787` |
+| `MODEL_URL` | OpenAI 兼容的完整 Chat Completions 地址，须支持 JSON 对象响应。仅接受 HTTPS 或本机 HTTP |
+| `MODEL_NAME` | 模型标识 |
+| `MODEL_KEY` | 由服务端环境或密钥管理器注入。不可写入前端、仓库、公开变量或 Pages |
+
+两项公开服务地址均未设置时仅用规则。配置后也默认本地运行。用户勾选并提交才发送本轮输入，按 Enter 等同于点击发送。请勿输入私人信息。前后端拦截部分常见联系方式和账号格式，无法保证识别所有敏感内容。实际调用可能产生费用，请确认提供方与数据条款。
+
+1. `POST /explain` 接受 `{turn, context, focus?}`。第一段只向模型提供本轮文字、已有非默认条件、待补充的字段和允许的设备目录，不转发历史原文、收藏或对比。模型输出条件变更、设备增删及可选追问。未知 ID、无效预算、移除不存在的设备等会触发本地回退。需要澄清时保留已明确的条件，等待下一轮。
+2. 条件齐全后服务端重算端口与预算，只把结构化条件、设备和有出处的候选交给第二段。模型用受限中文词汇写建议与取舍并引用事实字段。服务端绑定字段值和来源，拒绝额外声明、自写数值、越界型号、无关主题或重排。第二段失败仍返回校验后的条件，前端保留规则结果。仅解读或重试用 `{need}`，不再上传原文。每段默认超时 12 秒，服务同时最多处理 3 个请求。
+3. 界面可移除已识别的设备和条件，或继续输入更正。无匹配时，先重新计算再提示可行的条件变更，点击后本地生效。取消勾选可中止等待，无法撤回已发送的内容。模型仍可能误解语义或不符合用词要求，实际能力需在所选提供方另行验证。
+
+## 验证与发布
+
+```bash
+npm run data:audit
 npm run check
+# 首次运行且本机尚无 Chromium 时安装浏览器
+npx playwright install --with-deps chromium
+npm run test:e2e
 npm run preview
 ```
 
-`dist/` 是完整发布产物。站内页面使用目录路由，例如 `/products/15-ultra/`，可以直接访问或刷新。
+`npm run check` 包括类型检查、单元测试、数据校验与静态构建。`tests/assistant.test.ts` 使用回环模拟服务。要覆盖模型勾选、失败和恢复，在构建和浏览器测试时均设置 `PUBLIC_ASSISTANT_URL=http://127.0.0.1:8787/explain`。浏览器测试把请求转到真实的回环 Node 服务，仅模型提供方使用 `tests/mock-provider.ts` 模拟，无需密钥。设置 `CW_REVIEW_SCREENSHOTS=1` 可保存授权、追问、建议、无确认项和失败回退截图。截图和测试输出保存在忽略的 `artifacts/` 与 `test-results/`。
 
-## 部署到 GitHub Pages
-
-1. 仓库为 `ntgmc/CukWise`，默认分支使用 `main`；其他分支名需同步修改 `.github/workflows/pages.yml`。
-2. 在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。
-3. 推送到 `main`，或手动运行 **Build and deploy GitHub Pages**。工作流检查类型和数据、构建、执行浏览器测试，再发布 `dist/`。
-
-工作流从 GitHub Pages 获取域名与项目路径，支持 `https://用户名.github.io/CukWise/`、用户主页仓库和已配置的自定义域名。自定义域名应先在 Pages 设置中配置并完成 DNS 验证。
-
-本地验证项目子路径时，给构建、预览和浏览器测试传入相同的 `BASE_PATH`：
+独立后端联调使用临时目录、回环端口和两个模拟模型，结束后清理数据库。先完成 `npm run check`，再在同一终端执行以下命令。此构建指向本机，仅用于测试，发布前按真实公开来源重新构建。
 
 ```bash
-BASE_PATH=/CukWise SITE_URL=https://ntgmc.github.io npm run build
-BASE_PATH=/CukWise npm run preview
+PUBLIC_API_URL=http://127.0.0.1:18787 npm run build
+PUBLIC_API_URL=http://127.0.0.1:18787 npm run test:e2e -- backend.spec.ts
 ```
 
-在 `http://localhost:4321/CukWise/` 查看。部署配置使用进程环境变量 `SITE_URL`（域名，不含项目路径）和 `BASE_PATH`；不填时使用根路径。`.env.example` 同时列出了可选的公开运营信息，公开变量可在 `.env` 中填写。
+[Cloudflare Pages 工作流](.github/workflows/cloudflare.yml) 配置完成后，每次推送 `main` 都会先测试，再用 Wrangler 将 `dist/` 自动发布到现有项目。也可从 GitHub Actions 选择 **Publish WattPick to Cloudflare Pages → Run workflow → main**。首次设置仓库变量 `CLOUDFLARE_PAGES_PROJECT_NAME` 和仓库 Secrets `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`，核对域名、生产分支和旧工作流，详见[发布与回退](docs/server.md#4-发布-cloudflare-pages)。原 GitHub Pages 仅保留手动回退入口。
 
-## 维护资料
+工作流不部署服务器。修改了后端、资料基线或接口时，先备份并[升级独立服务和代理](docs/server.md#7-已有后端升级顺序)，确认新版 `/prices` 和 `/feedback` 就绪后再推送前端。服务器只接收对应版本的 `runtime/` 和适用的[部署模板](deploy/)。
 
-| 文件 | 内容 |
-| --- | --- |
-| `src/data/products.json` | 型号、版本、功率、协议、接口、重量、自定义参数、图片路径和来源 |
-| `public/images/products/` | 产品主图、`specs/` 下的官方规格图，以及记录原图地址的 `sources.json` |
-| `src/data/prices.json` | 带收录日期、平台、店铺、购买条件和来源的价格记录 |
-| `public/images/prices/` | 人工导入报价的原始截图 |
-| `src/data/readings.json` | 外部选购文章的标题、简介、来源和关联产品 |
-| `src/data/reviews.json` | 具名评测摘要，注明设备、接口、发表日期和原文 |
-| `src/data/guides.ts` | 按用途组织的站内指南、选购清单、关联型号和来源 |
-| `src/data/purchase-links.json` | 从官网公开目录整理的购买入口，移除活动追踪参数 |
-| `src/pages/about.astro`、`privacy.astro` | 资料说明和隐私说明 |
-
-日常查看缺项和覆盖情况可运行 `npm run data:audit`，输出各品类的标准产品、限定版本、报价与外部资料覆盖，以及待核实参数和未关联报价。修改数据后运行 `npm run data:check`。构建也会自动校验标识、产品关联、日期、金额、HTTPS 来源及本地 WebP 图片；通过后提交，工作流会重新发布。产品详情页在构建时生成，更新、添加或归档产品都需要重新构建。
-
-- 产品 `id` 使用小写英文、数字和短横线，作为页面地址；公开后尽量保持稳定。
-- 数值参数未知时填写 `null`，文本参数未知时用空字符串；详情页只列适用项目；未知参数显示“未公开”，跨品类对比中的不适用项目单独标明。对比中的自定义字段未收录时显示“—”。`specs` 使用统一字段名，并按 `src/lib/specifications.ts` 的分组和顺序进入详情及对比。USB 接口分别记录，自带线单列，多口总功率与分配条件合为同一项并注明口径；旧同义字段会被校验拒绝。完整字段规则见[参数字段统一](docs/maintenance.md#参数字段统一)。新增参数仍会进入对比。
-- `image` 填写 `images/products/型号.webp`，`specImages` 填写规格图路径数组。文件放在 `public/` 对应位置，页面自动加上 Pages 项目路径。主图使用 720 × 520 的透明画布，保持产品比例。构建时由 Sharp 生成 360 × 260 的列表缩略图，保留原图供详情页和高像素密度屏幕使用。
-- `maxOutputW` 记录官网标称的最大输出；单口和多口分配分别写入 `specs`。`pdOutputW` 记录单口 PD 固定档输出，不把私有协议或 PPS 峰值填入笔记本 PD 功率。`inputW` 记录公布的输入功率；仅公布电压、电流的交流充电器保留 `null`，把原始参数写入“输入规格”。
-- 限定版本通过 `baseProductId` 关联标准款，参数独立填写。`status: "archived"` 的产品不公开展示。
-- `updatedAt` 填写实际资料核对日期。保留 `sourceUrl` 和 `sourceLabel`。
-- 金额 `amountCents` 使用整数分，如 `8990` 代表 ¥89.90。
-- `kind: "reference"` 为文章参考报价、活动参考价等；`kind: "deal"` 为已确认平台和购买条件的好价。普通用户可用的优惠券记为 `eligibility: "public"`，券面和适用金额写入 `conditions`。会员、新客、地区补贴使用各自的 `eligibility`，不混入普通用户最低价。
-- 截图缺少准确型号时，价格的 `productId` 可填 `null`，同时填写 `productName` 保留原表商品名；记录会出现在好价列表，型号确认后再关联产品。不要为导入简称新建猜测的产品档案。
-- 价格 `sourceUrl` 可使用 HTTPS 来源或 `images/prices/文件名.webp`，本地截图会自动适配 Pages 项目路径。`recordedAt` 为收录日期；活动年份、日期、平台店铺、券条件和套餐差异应如实记录。
-- 好价不要求截止时间，`expiresAt` 可不填或填 `null`，均正常显示为当前好价并参与对应条件的价格计算。若填写截止日期，到期后转为历史好价；归档记录和未来记录不展示为当前好价。
-- `readings.json` 的 `kind` 可为 `review`、`teardown`、`video`、`guide`、`news`，分别代表深度评测、拆解、视频入口、横向选购和新品资料。只关联原文实际包含的型号；旧名称以正文型号核对，不能仅凭标题关联。
-- `reviews.json` 只允许公开字段：`id`、`productId`、`nickname`、`device`、`title`、`content`、`createdAt`、`sourceUrl`、`sourceLabel`。填写有权使用的摘要和出处，不放联系方式或内部备注。
-
-2026-10-31 按酷态科官网目录及各产品规格图整理了 87 条产品档案，补齐全部主图，并保留 155 张去重后的规格图。原有 84 个产品地址保持稳定，新增 CTC615N、CTC515P、CTC515N 三款线材；原标为 USB-A 转 C 的 1 米线已按官网更正为 CTC310N 双 USB-C 线。
-
-官网目录与规格图在部分型号、重量、尺寸、接口及功率上存在差异，产品页的“资料备注”保留具体口径。限定款没有单独公布的重量保留未知；不从标准款推定。户外电源按 Wh 展示电池容量，电池组的 Ah 和电压另外记录。原有 5 条文章参考报价和 2 篇外部选购资料继续保留，未在本次参数整理中重新核价。
-
-2026-10-31 导入用户提供的“10月25日点亮五折”截图：46 行商品整理为 74 条报价，其中活动价 29 条、双十一参考价 45 条，包含一行两档活动价的拆分。53 条关联到 36 款产品，21 条保留原表商品名等待型号区分。按用户确认，这批报价来自 2026 年拼多多百亿补贴店铺，购买时使用表格左侧对应券组。29 条活动价按普通用户可用券好价收录，已关联产品的活动价进入当前价和最低价计算；45 条双十一参考价保留参考价身份。全部无需填写截止时间；“未进活动”和空单元格不生成价格。原表推荐星级随报价保留。
-
-2026-10-31 第二轮补充：新增 CP26 自带线款（LPB150N），按可核对的发布报道及认证报道关联已有 149 元参考价，未转为当前好价；官网暂缺的重量和固定 PD 档保持未知。新增 41 篇外部资料、16 条具名评测摘要与 8 篇站内指南，补入 10 款产品的实测重量。AD653 和 AD653U 按评测读取的 PDO 将固定 PD 上限记为 65 W，保留官网宣传的 90 / 100 W 与输入条件说明。74 个购买入口来自官网公开目录，与活动报价的店铺分别记录。
-
-2026-11-05 补充：新增 22 篇外部资料和 4 条带测试条件的摘要；按准确型号补入 5 款产品重量，分别注明汇总表列值与拆解实测口径。补充 CP24 单线款的 Wh、BF03 桌面风扇的套装与档位条件、BF02 夹式套装的 BOOST 供电要求，并更新相应指南。9 个 B 站入口附标题、作者与发布日期。
-
-## 推荐与浏览器数据
-
-`src/lib/recommend.ts` 在浏览器中计算候选。推荐从标准款中选出最多三款。从详情页进入时，还会单独核对该款，包括限定版本。具体机型只作为备注，匹配依据是所选设备档位和条件。笔记本功率需求以已知的单口 PD 输出判断，不使用多口总功率或私有协议峰值替代。推荐排除协议不匹配或固定 PD 功率不足的产品。PPS 和小米私有协议只确认支持情况，具体机型的功率仍需核对；多设备需求排除单接口产品，并提示多口分配与低压输入条件。填写预算或重量限制时，能确认满足条件的候选优先显示；资料不足的候选标明待核对条件。修改输入会清除上一轮结果，重新提交后计算。
-
-收藏和对比通过 localStorage 保存在当前浏览器，静态页面之间共享，也可在同源标签页间同步。对比链接通过 `ids` 查询参数携带产品标识，最多 4 款；打开链接、增删和排序都会同步浏览器中的对比清单，清空后刷新不会恢复旧产品。参数显隐只保留在当前页面。产品库支持 PD 固定档、协议、当前好价预算和排序筛选，条件保留在 URL 中；型号搜索包含限定版本，支持全角字符和分隔输入，例如 `ＰＢ２００Ｕ`、`PB 200 U`、`10号 Mini`。全站搜索显示总结果数，并可跳转产品库查看全部。参考价只作参考展示，不参与好价预算筛选。纠错通过 GitHub Issues 提交。
-
-## 验证
+目标仓库名为 `WattPick`，npm 包名为 `wattpick`。远程改名前保留现有仓库与 Pages 链接。GitHub Actions 从 Pages 读取实际路径，纠错链接优先使用 `GITHUB_REPOSITORY`。其他平台改名后在构建环境设置 `PUBLIC_REPOSITORY=ntgmc/WattPick`。以下用测试域名验证新旧子路径。
 
 ```bash
-npm run check
-npx playwright install --with-deps chromium
-npm run test:e2e
+for path in /CukWise /WattPick; do
+  SITE_URL=https://github.example.test BASE_PATH=$path npm run check &&
+    SITE_URL=https://github.example.test BASE_PATH=$path npm run test:e2e || break
+done
 ```
 
-测试前先完成构建。测试覆盖价格分类、PD 功率判断、协议不匹配和多设备推荐、指南关联、来源状态、关键规格、全部主图解码、站内路径、搜索筛选恢复、全角与分隔型号、收藏、对比增删排序和跨标签同步、推荐条件与输入变化、同系列版本及参数分组，以及 320 / 375 / 414 / 768 / 1440 px 页面宽度。项目路径构建后，测试也需使用对应路径：
-
-```bash
-BASE_PATH=/CukWise npm run test:e2e
-```
-
-每周一 GitHub Actions 自动执行 `npm run sources:check`，报告在工作流 Summary 和 `source-availability` 附件中；也可手动运行。外部网站的登录、验证码和限流会单独标记，需要人工核对，检查不会改写数据或价格。
-
-截图保存在 `artifacts/`，测试输出在 `test-results/`，均不提交。Node.js 用于开发、构建和测试，发布后的站点由静态文件组成。
+原始报价、购买链接和导入背景见 [历史档案](docs/archive/README.md)。每周来源检查只报告访问情况，资料和建议好价由人工确认。

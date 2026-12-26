@@ -1,0 +1,23 @@
+[Unit]
+Description=WattPick %i
+After=wattpick.service
+RequiresMountsFor=/mnt/secure-backups
+AssertPathIsMountPoint=/mnt/secure-backups
+
+[Service]
+Type=oneshot
+User=wattpick
+Group=wattpick
+WorkingDirectory=/srv/wattpick
+EnvironmentFile=/etc/wattpick/server.env
+ExecStart=/usr/bin/node /srv/wattpick/runtime/server.mjs %i
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/mnt/secure-backups/wattpick /var/lib/wattpick
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost

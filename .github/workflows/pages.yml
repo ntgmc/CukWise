@@ -1,8 +1,6 @@
 name: Build and deploy GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,6 +8,7 @@ permissions:
 
 env:
   ASTRO_TELEMETRY_DISABLED: "1"
+  PUBLIC_ASSISTANT_URL: http://127.0.0.1:8787/explain
 
 concurrency:
   group: pages
@@ -17,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    # Manual fallback only. Cloudflare owns automatic production releases.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -42,6 +43,19 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Test standalone backend with local providers
+        run: npm run build && npm run test:e2e -- backend.spec.ts
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLIC_API_URL: http://127.0.0.1:18787
+      - name: Build publishable static files
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLIC_ASSISTANT_URL: ${{ vars.PUBLIC_ASSISTANT_URL }}
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -526,7 +526,7 @@
       "energy600"
     ],
     "title": "户外充电生态新成员，酷态科电能仓600正式亮相",
-    "description": "PS600N 的发布信息、512 Wh 电池能量与首发报价；额定 AC 600 W 和升维 1000 W 分开记录。",
+    "description": "PS600N 的发布信息、512 Wh 电池能量；额定 AC 600 W 和升维 1000 W 分开记录。",
     "author": "充电头网 · 五姐",
     "date": "2026-07-01",
     "url": "https://www.chongdiantou.com/archives/1782876281743.html",
@@ -534,7 +534,9 @@
   },
   {
     "id": "cdt-278994",
-    "productIds": ["10-power"],
+    "productIds": [
+      "10-power"
+    ],
     "title": "拆解报告：CUKTECH酷态科10号超级电能棒PB100P",
     "description": "PB100P 接口协议与电池结构拆解，C 口支持小米私有 120 W 和固定 PD 100 W。",
     "author": "充电头网 · 捣蛋猫",
@@ -544,7 +546,9 @@
   },
   {
     "id": "cdt-1763980855099",
-    "productIds": ["car10"],
+    "productIds": [
+      "car10"
+    ],
     "title": "拆解报告：CUKTECH酷态科100W 2C1A拉拉线数显车充CC903P",
     "description": "CC903P 约 77 g 样品重量，以及 14 V / 24 V 输入下伸缩 C 线的 PD 65 W 档和其他接口的差别。",
     "author": "充电头网 · 充电一姐",
@@ -554,7 +558,9 @@
   },
   {
     "id": "cdt-1785226828156",
-    "productIds": ["energy600"],
+    "productIds": [
+      "energy600"
+    ],
     "title": "拆解报告：CUKTECH酷态科电能仓600户外电源PS600N",
     "description": "PS600N 电池组、逆变和 USB 输出电路拆解，分别列出 AC、DC 与 USB 功率。",
     "author": "充电头网 · yanhui",
@@ -564,7 +570,9 @@
   },
   {
     "id": "cdt-1769047694947",
-    "productIds": ["10-charger-ultra"],
+    "productIds": [
+      "10-charger-ultra"
+    ],
     "title": "酷态科10号充电器 Ultra 迎来OTA升级，新增多项智慧功能",
     "description": "2026 年 1 月固件更新报道。功能取决于具体固件版本，购买后可通过米家查看更新。",
     "author": "充电头网 · 小张在旅途中",
@@ -574,7 +582,9 @@
   },
   {
     "id": "cdt-1773129950463",
-    "productIds": ["6-screen"],
+    "productIds": [
+      "6-screen"
+    ],
     "title": "拆解报告：CUKTECH酷态科6号屏显充Ultra",
     "description": "6 号屏显充的 PDO 读取、分压供电电路和屏幕结构拆解。",
     "author": "充电头网 · 捣蛋猫",
@@ -584,7 +594,9 @@
   },
   {
     "id": "cdt-1765351438235",
-    "productIds": ["25-se"],
+    "productIds": [
+      "25-se"
+    ],
     "title": "拆解报告：酷态科25号超级电能块SE",
     "description": "LPB252N 自带线、C 口、A 口与五节电池的拆解资料。自带线和插口分别记录。",
     "author": "充电头网 · 落尘",
@@ -594,7 +606,9 @@
   },
   {
     "id": "cdt-1763347400105",
-    "productIds": ["cp24-dual"],
+    "productIds": [
+      "cp24-dual"
+    ],
     "title": "拆解报告：酷态科CP24电能块（自带双线）移动电源",
     "description": "CP24 USB-C + Lightning 双线版本的协议读取和电芯拆解。",
     "author": "充电头网 · 落尘",
@@ -604,7 +618,9 @@
   },
   {
     "id": "cdt-1785494605155",
-    "productIds": ["energy600"],
+    "productIds": [
+      "energy600"
+    ],
     "title": "酷态科首款入局储能开山之作！电能仓600“轻户外”体验",
     "description": "测试 C1 / C2 协议、AC 充放电全程及 25±2 ℃ 下的温度，文中注明样品批次和负载。",
     "author": "充电头网 · Jeremy",
@@ -614,7 +630,10 @@
   },
   {
     "id": "cdt-1774929215329",
-    "productIds": ["cable-dual", "cable-plus"],
+    "productIds": [
+      "cable-dual",
+      "cable-plus"
+    ],
     "title": "小米澎湃秒充新搭档，多款一拖二协议转换快充线盘点",
     "description": "100 W 一分二与 140 W Plus 的长度、协议转换和数据功能差别；接入电源仍需满足对应输入档位。",
     "author": "充电头网 · wuzhenfeng",
@@ -624,7 +643,9 @@
   },
   {
     "id": "cdt-1762223396788",
-    "productIds": ["15-station"],
+    "productIds": [
+      "15-station"
+    ],
     "title": "拆解报告：CUKTECH酷态科15号超级电能站TA1406U",
     "description": "TA1406U 的自带线、多口输出、无线充电位和内部供电结构拆解。",
     "author": "充电头网 · 充电一姐",
@@ -634,7 +655,9 @@
   },
   {
     "id": "smzdm-an97ddxp",
-    "productIds": ["6-power"],
+    "productIds": [
+      "6-power"
+    ],
     "title": "高性能小钢炮，酷态科6号超级电能块评测",
     "description": "PB060 两个 C 口的手机兼容性、固定 PD 39 W 档、多口分配和 25 ℃ 自充测试。",
     "author": "充电头网评测室 · 什么值得买",
@@ -644,7 +667,28 @@
   },
   {
     "id": "cdt-1770341683679",
-    "productIds": ["cp16", "cp12-stand", "cp12-cable", "cp13-pocket", "cp13-cable", "10-power", "10-mini", "10-fusion", "10-magnetic", "10-plus", "15-air", "15-power", "15-se", "15-ultra", "cp24-cable", "cp24-dual", "cp25-cable", "20-power", "25-se", "30-power"],
+    "productIds": [
+      "cp16",
+      "cp12-stand",
+      "cp12-cable",
+      "cp13-pocket",
+      "cp13-cable",
+      "10-power",
+      "10-mini",
+      "10-fusion",
+      "10-magnetic",
+      "10-plus",
+      "15-air",
+      "15-power",
+      "15-se",
+      "15-ultra",
+      "cp24-cable",
+      "cp24-dual",
+      "cp25-cable",
+      "20-power",
+      "25-se",
+      "30-power"
+    ],
     "title": "一图看完酷态科21款充电宝的差别",
     "description": "2026 年 2 月的移动电源规格汇总，按型号列出容量、Wh、尺寸、重量和协议。",
     "author": "充电头网 · 小张在旅途中",
@@ -654,7 +698,23 @@
   },
   {
     "id": "cdt-1770368383512",
-    "productIds": ["30-desktop", "15-station", "15-charger", "10-fusion", "10-charger-ultra", "10-charger-se", "10-charger-mini", "6-mini", "cp16", "cp6-retract", "charger-65", "6-card", "cp3", "charger-30-ac", "charger-30-a18"],
+    "productIds": [
+      "30-desktop",
+      "15-station",
+      "15-charger",
+      "10-fusion",
+      "10-charger-ultra",
+      "10-charger-se",
+      "10-charger-mini",
+      "6-mini",
+      "cp16",
+      "cp6-retract",
+      "charger-65",
+      "6-card",
+      "cp3",
+      "charger-30-ac",
+      "charger-30-a18"
+    ],
     "title": "一图看完酷态科16款充电器的差别",
     "description": "2026 年 2 月的充电器规格汇总，列出输入电压、接口、尺寸和重量，包含 AC301、AC30S、A18C、BA651。",
     "author": "充电头网 · 小张在旅途中",
@@ -664,7 +724,9 @@
   },
   {
     "id": "bili-BV1Fw4m1C7Zt",
-    "productIds": ["15-ultra"],
+    "productIds": [
+      "15-ultra"
+    ],
     "title": "再一次越级！酷态科15号Ultra充电宝首发详细评测",
     "description": "15 号 Ultra 首发视频评测。",
     "author": "B站 · 阿甘体验",
@@ -674,7 +736,9 @@
   },
   {
     "id": "bili-BV1qm421T75Y",
-    "productIds": ["6-power"],
+    "productIds": [
+      "6-power"
+    ],
     "title": "129元迷你小钢炮！首发评测酷态科6号充电宝",
     "description": "6 号电能块首发视频评测。",
     "author": "B站 · 阿甘体验",
@@ -684,7 +748,9 @@
   },
   {
     "id": "bili-BV1rC4y1d7pX",
-    "productIds": ["10-power"],
+    "productIds": [
+      "10-power"
+    ],
     "title": "100W性能小钢炮！酷态科10号充电宝首发详细评测",
     "description": "10 号电能棒 PB100P 首发视频评测。",
     "author": "B站 · 阿甘体验",
@@ -694,7 +760,10 @@
   },
   {
     "id": "bili-BV1iBE56EEd3",
-    "productIds": ["10-plus", "15-air"],
+    "productIds": [
+      "10-plus",
+      "15-air"
+    ],
     "title": "酷态科10plus和15air怎么选？8分钟对比视频",
     "description": "两款 15000 mAh 移动电源：10 号 Plus 与 15 号 Air 的视频对比。",
     "author": "B站 · 北昇充电站",
@@ -704,7 +773,10 @@
   },
   {
     "id": "bili-BV1yXju61EDX",
-    "productIds": ["6-screen", "10-charger-ultra"],
+    "productIds": [
+      "6-screen",
+      "10-charger-ultra"
+    ],
     "title": "酷态科6号ultra，10号ultra：酷态科兄弟俩怎么选？",
     "description": "6 号 Ultra 与 10 号 Ultra 屏显充电器的视频对比。",
     "author": "B站 · 测测君",
@@ -714,7 +786,9 @@
   },
   {
     "id": "bili-BV1KiUrBSES9",
-    "productIds": ["25-se"],
+    "productIds": [
+      "25-se"
+    ],
     "title": "179元真香！首发评测酷态科25号SE 25000mAh",
     "description": "25 号 SE 首发视频评测。",
     "author": "B站 · 阿甘体验",
@@ -724,7 +798,9 @@
   },
   {
     "id": "bili-BV1k577zmEU3",
-    "productIds": ["30-desktop"],
+    "productIds": [
+      "30-desktop"
+    ],
     "title": "300W性能怪兽！首发评测酷态科30号超级电能站Ultra",
     "description": "30 号 Ultra 桌面充电站首发视频评测。",
     "author": "B站 · 阿甘体验",
@@ -734,7 +810,9 @@
   },
   {
     "id": "bili-BV1ZSo2Y5EEs",
-    "productIds": ["10-mini"],
+    "productIds": [
+      "10-mini"
+    ],
     "title": "评测拆解酷态科10号Mini，159元是不是你的菜？",
     "description": "10 号 Mini 移动电源的视频评测与拆解。",
     "author": "B站 · 阿甘体验",
@@ -744,12 +822,256 @@
   },
   {
     "id": "bili-BV12V8CztES2",
-    "productIds": ["10-charger-mini"],
+    "productIds": [
+      "10-charger-mini"
+    ],
     "title": "不止于小！评测拆解酷态科10号Mini充电器",
     "description": "10 号 Mini 充电器的视频评测与拆解。",
     "author": "B站 · 阿甘体验",
     "date": "2025-07-31",
     "url": "https://www.bilibili.com/video/BV12V8CztES2/",
     "kind": "video"
+  },
+  {
+    "id": "lab-sp012",
+    "title": "闪极随行 Mini SP012 拆解",
+    "description": "可更换直插头与自带线的单口、双口输出核对。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2023-12-28",
+    "url": "https://www.chongdiantou.com/archives/293953.html",
+    "productIds": ["sp012"],
+    "kind": "teardown"
+  },
+  {
+    "id": "mi-67-global",
+    "title": "小米 67W GaN 2C1A 欧版官方规格与兼容说明",
+    "description": "核对单口 PD 65 W 和多设备分配条件，注意欧版输入电压。",
+    "author": "小米国际站",
+    "date": "2026-12-25",
+    "url": "https://www.mi.com/global/product/xiaomi-67w-gan-charger-2c1a/",
+    "productIds": ["a07zmeu"],
+    "kind": "guide"
+  },
+  {
+    "id": "lab-mdy-17-ep",
+    "title": "拆解报告：MI小米90W 2C1A氮化镓快充充电器MDY-17-EP",
+    "description": "两只 C 口单独使用均测得 20 V / 3.25 A 固定档。90 W 为小米私有档。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-11-29",
+    "url": "https://www.chongdiantou.com/archives/396194.html",
+    "productIds": [
+      "mdy-17-ep"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-p03mi",
+    "title": "单口140W输出，212W总输出，小米充电宝25000 212W评测",
+    "description": "测试仪读得 C1 有 28 V / 5 A、C2 有 20 V / 2.25 A 固定档。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-10-22",
+    "url": "https://www.chongdiantou.com/archives/383483.html",
+    "productIds": [
+      "p03mi"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-a2697",
+    "title": "拆解报告：ANKER安克140W 3C1A氮化镓充电器A2697",
+    "description": "C1、C2 均可单口输出 28 V / 5 A，C3 最高 40 W。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-10-17",
+    "url": "https://www.chongdiantou.com/archives/382659.html",
+    "productIds": [
+      "a2697"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-a1289",
+    "title": "拆解报告：ANKER安克140W 24000mAh快充移动电源A1289",
+    "description": "两只 C 口都测得 28 V / 5 A 档，C1 可回充。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2024-12-03",
+    "url": "https://www.chongdiantou.com/archives/397442.html",
+    "productIds": [
+      "a1289"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-cd289",
+    "title": "三口皆能充，电脑手机全搞定，绿联140W氮化镓充电器评测",
+    "description": "C1 支持 28 V / 5 A，C2 最高 20 V / 5 A。双笔记本实测约 64.18 W 与 62.52 W。",
+    "author": "充电头网 · 刘",
+    "date": "2024-10-22",
+    "url": "https://www.chongdiantou.com/archives/383627.html",
+    "productIds": [
+      "cd289"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-pb720",
+    "title": "拆解报告：UGREEN绿联100W 20000mAh双向快充移动电源PB720",
+    "description": "C1 有 20 V / 5 A 固定档，C2 测得最高 12 V / 2.5 A。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2024-11-29",
+    "url": "https://www.chongdiantou.com/archives/395631.html",
+    "productIds": [
+      "pb720"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-ccgan45cc",
+    "title": "小巧不伤机，iPhone 16新搭档，倍思GaN6 Pro 氮化镓快充充电器 1C 45W评测",
+    "description": "实测单口固定档含 20 V / 2.25 A，PPS 有 3.3–11 V / 5 A 和 3.3–16 V / 3 A。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-10-08",
+    "url": "https://www.chongdiantou.com/archives/379243.html",
+    "productIds": [
+      "ccgan45cc"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-ppcxz1030",
+    "title": "拆解报告：Baseus倍思30W 10000mAh磁吸旋转支架快充移动电源PPCXZ1030",
+    "description": "USB-C 实测有 15 V / 2 A 固定档，PPS 范围 3.3–11 V / 3 A。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2024-11-29",
+    "url": "https://www.chongdiantou.com/archives/395780.html",
+    "productIds": [
+      "ppcxz1030"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-a15zm",
+    "title": "拆解报告：ZMI紫米67W 2C1A氮化镓充电器A15ZM",
+    "description": "双 C 单口均有 20 V / 3.25 A 固定档，仅标注高压输入。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2023-07-11",
+    "url": "https://www.chongdiantou.com/archives/243381.html",
+    "productIds": [
+      "a15zm"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-qb826",
+    "title": "拆解报告：ZMI紫米25000mAh 200W快充移动电源QB826",
+    "description": "双口同时读取 PDO 的照片中，C1 有 20 V / 3.25 A，C2 有 9 V / 3 A 与 20 V / 2.25 A。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2021-02-01",
+    "url": "https://www.chongdiantou.com/archives/64061.html",
+    "productIds": [
+      "qb826"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-sp170",
+    "title": "内置高性能全极耳21700电池，闪极170W赛博棱镜移动电源拆解",
+    "description": "两只 C 口单用均标有 28 V / 5 A，双 C 分配与 C 加 A 不同。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2024-08-19",
+    "url": "https://www.chongdiantou.com/archives/365976.html",
+    "productIds": [
+      "sp170"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-p0018",
+    "title": "性能强悍！三口+双百瓦协议，华为 100W 多口全能充电器评测",
+    "description": "两个 C 口固定 PD 均测得 20 V / 3.25 A，华为快充另有 11 V / 6 A 档。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-08-29",
+    "url": "https://www.chongdiantou.com/archives/369452.html",
+    "productIds": [
+      "p0018"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-osa00cb9bc",
+    "title": "双百瓦 PD/PPS 封神！OPPO 100W小方瓶线条小狗款评测",
+    "description": "高压输入固定档达 20 V / 5 A，低压仅 20 V / 2.25 A。超级闪充需对应设备与线材。",
+    "author": "充电头网 · 刘",
+    "date": "2026-02-13",
+    "url": "https://www.chongdiantou.com/archives/1770290267611.html",
+    "productIds": [
+      "osa00cb9bc"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-pbsv06",
+    "title": "SVOOC+UFCS多协议覆盖，OPPO SUPERVOOC 80W 超级闪充移动电源 评测",
+    "description": "USB-C 固定 PD 档为 20 V / 2.25 A。内置三颗 4100 mAh 电芯，80 W 需匹配超级闪充。",
+    "author": "充电头网 · CYX",
+    "date": "2024-12-02",
+    "url": "https://www.chongdiantou.com/archives/396666.html",
+    "productIds": [
+      "pbsv06"
+    ],
+    "kind": "review"
+  },
+  {
+    "id": "lab-v12060l1h0-cn",
+    "title": "拆解报告：vivo 120W氮化镓闪充充电器V12060L1H0-CN",
+    "description": "单口实测 PD 固定档 20 V / 5 A，PPS 5–20 V / 5 A，私有闪充最高 20 V / 6 A。",
+    "author": "充电头网 · 五姐",
+    "date": "2024-09-24",
+    "url": "https://www.chongdiantou.com/archives/376493.html",
+    "productIds": [
+      "v12060l1h0-cn"
+    ],
+    "kind": "teardown"
+  },
+  {
+    "id": "lab-pb1165mi",
+    "title": "拆解报告：小米自带线充电宝 10000 165W",
+    "description": "铭牌照片标注 PB1165MI，单口 PDO 测试区分自带线 65 W 与独立接口 45 W。",
+    "author": "充电头网 · 捣蛋猫",
+    "date": "2024-09-29",
+    "url": "https://www.chongdiantou.com/archives/378419.html",
+    "productIds": ["pb1165mi"],
+    "kind": "teardown"
+  },
+  {
+    "id": "vivo-125455-spec",
+    "title": "vivo 120W 双 Type-C 闪充套装 1 米版规格图",
+    "description": "按输入电压分列固定 PD、PPS 和私有档，日期为资料核对日。",
+    "author": "vivo 商城",
+    "date": "2026-12-25",
+    "url": "https://shopstatic.vivo.com.cn/vivoshop/commodity/commodity/20261116/20261116121157101418_original.jpg.webp",
+    "productIds": ["vivo-125455"],
+    "kind": "guide"
+  },
+  {
+    "id": "iqoo-124335-spec",
+    "title": "iQOO 120W 双 Type-C 闪充套装 1 米版规格图",
+    "description": "核对低压输入对应的固定 PD 和 PPS 上限，日期为资料核对日。",
+    "author": "vivo 商城",
+    "date": "2026-12-25",
+    "url": "https://shopstatic.vivo.com.cn/vivoshop/commodity/commodity/20260212/20260212175812451885_original.jpg.webp",
+    "productIds": ["iqoo-124335"],
+    "kind": "guide"
+  },
+  {
+    "id": "lab-pb2451",
+    "title": "20000mAh大容量、多协议覆盖，vivo 22.5W自带线充电宝评测",
+    "description": "自带线 PDO 有 9 V / 2.5 A，接 vivo X100 Pro 实测约 16 W。",
+    "author": "充电头网 · CYX",
+    "date": "2024-12-02",
+    "url": "https://www.chongdiantou.com/archives/396727.html",
+    "productIds": [
+      "pb2451"
+    ],
+    "kind": "review"
   }
 ]

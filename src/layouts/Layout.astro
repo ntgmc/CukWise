@@ -7,13 +7,13 @@ import { SelectionTray } from "../components/selection";
 import { getProducts } from "../data/catalog";
 import { withBase } from "../lib/paths";
 interface Props { title?: string; description?: string; noindex?: boolean; image?: string; schema?: Record<string, unknown> }
-const { title, description = "查酷态科产品参数、对比型号、查看价格记录和选购资料，找到适合自己设备的充电装备。", noindex = false } = Astro.props;
-const pageTitle = title ? `${title} · CukWise` : "CukWise · 酷态科选购指南";
+const { title, description = "告诉我你用什么设备，我来帮你选充电器。也可以按同充需求和预算挑选充电宝，对比不同品牌的接口、协议和建议好价。", noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · WattPick 瓦选` : "WattPick 瓦选 · AI 充电选购助手";
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const products = getProducts();
 const directory = products.map(({ id, name, model, series }) => ({ id, name, model, series }));
 const image = Astro.site && Astro.props.image ? new URL(`${import.meta.env.BASE_URL}${Astro.props.image}`, Astro.site).href : undefined;
-const schema = Astro.props.schema ?? (!title ? { "@type": "WebSite", name: "CukWise" } : undefined);
+const schema = Astro.props.schema ?? (!title ? { "@type": "WebSite", name: "WattPick 瓦选", alternateName: ["WattPick", "瓦选"] } : undefined);
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -25,6 +25,7 @@ const schema = Astro.props.schema ?? (!title ? { "@type": "WebSite", name: "CukW
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content="WattPick 瓦选" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={schema?.["@type"] === "Article" ? "article" : "website"} />
@@ -38,12 +39,15 @@ const schema = Astro.props.schema ?? (!title ? { "@type": "WebSite", name: "CukW
   </head>
   <body data-product-ids={products.map(p => p.id).join(",")}>
     <Header products={products.map(searchEntry)} path={Astro.url.pathname} client:load />
-    <main id="main" tabindex="-1" class="container main-content"><slot /></main>
+    <main id="main" tabindex="-1" class="container main-content">
+      {import.meta.env.PUBLIC_API_URL && <noscript>当前无法加载建议好价。请启用 JavaScript 后刷新页面。</noscript>}
+      <slot />
+    </main>
     <footer class="site-footer container">
-      <div class="footer-brand"><a href={withBase("/")} aria-label="CukWise 首页"><Brand /></a><p>独立整理产品规格、活动价格与评测来源。</p></div>
+      <div class="footer-brand"><a href={withBase("/")} aria-label="WattPick 瓦选首页"><Brand /></a><p>独立整理产品规格、建议好价与评测来源。</p></div>
       <div class="footer-links"><a href={withBase("/about")}>关于本站</a><a href={withBase("/privacy")}>隐私说明</a><a href={withBase("/insights")}>选购资料</a></div>
       <div class="footer-meta">
-        <span>© {new Date().getFullYear()} CukWise · 独立运营的酷态科选购指南</span>
+        <span>© {new Date().getFullYear()} WattPick 瓦选 · 独立运营的充电选购指南</span>
         {import.meta.env.PUBLIC_OPERATOR_NAME && <span>运营：{import.meta.env.PUBLIC_OPERATOR_NAME}</span>}
         {import.meta.env.PUBLIC_ICP_NUMBER && <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">{import.meta.env.PUBLIC_ICP_NUMBER}</a>}
         {import.meta.env.PUBLIC_POLICE_NUMBER && import.meta.env.PUBLIC_POLICE_CODE && <a href={`https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComponent(import.meta.env.PUBLIC_POLICE_CODE)}`} target="_blank" rel="noreferrer">{import.meta.env.PUBLIC_POLICE_NUMBER}</a>}

@@ -49,30 +49,24 @@ export function validateProduct(value: unknown): Product {
     if (!Array.isArray(value) || value.length > max) throw new InputError(`${label}数量过多。`);
     return [...new Set(value.map(v=>text(v,label,50)))];
   };
-  return {id,name:text(v.name,"产品名称",100),model:text(v.model??"","产品型号",80,0),category:choice(v.category,Object.keys(categories) as (keyof typeof categories)[],"产品分类"),
+  return {id,brand:text(v.brand,"品牌",40),name:text(v.name,"产品名称",100),model:text(v.model??"","产品型号",80,0),category:choice(v.category,Object.keys(categories) as (keyof typeof categories)[],"产品分类"),
     series:text(v.series,"产品系列",40),summary:text(v.summary,"产品简介",240),tags:strings(v.tags,"标签",12),protocols:strings(v.protocols,"协议",20),
     capacityMah:numberOrNull(v.capacityMah,"电池容量"),maxOutputW:numberOrNull(v.maxOutputW,"最大输出"),pdOutputW:numberOrNull(v.pdOutputW,"PD 输出"),
     inputW:numberOrNull(v.inputW,"最大输入"),weightG:numberOrNull(v.weightG,"重量"),ports:text(v.ports??"","接口配置",200,0),specs:parsedSpecs,
-    image:productImage(v.image),specImages:strings(v.specImages,"规格图",8).map(productImage),
+    image:v.image === "" ? "" : productImage(v.image),specImages:strings(v.specImages,"规格图",8).map(productImage),
     sourceUrl:safeUrl(v.sourceUrl),sourceLabel:text(v.sourceLabel,"来源名称",100),baseProductId:v.baseProductId?text(v.baseProductId,"标准款标识",80):null,
     status:choice(v.status,["published","archived"] as const,"发布状态"),updatedAt:day(String(v.updatedAt).slice(0,10),"资料更新日期")};
 }
 function priceSourceUrl(value: unknown) {
   return typeof value === "string" && /^images\/prices\/[a-z0-9-]+\.webp$/.test(value) ? value : safeUrl(value);
 }
-export function validatePrice(value: unknown): Omit<PriceRecord,"id"> {
+export function validatePrice(value: unknown): PriceRecord {
   const v=object(value);
+  if(Object.keys(v).some(key=>!["productId","amountCents","recordedAt","sourceUrl","sourceLabel"].includes(key))) throw new InputError("建议好价仅保留型号、金额、日期和出处。");
   if (typeof v.amountCents!=="number" || !Number.isSafeInteger(v.amountCents) || v.amountCents<=0 || v.amountCents>100000000) throw new InputError("价格请填写有效金额，最多保留两位小数。");
   const recordedAt=day(v.recordedAt,"记录日期");
   if (recordedAt > new Date().toISOString().slice(0,10)) throw new InputError("记录日期不能晚于今天。");
-  const expiresAt=v.expiresAt?day(v.expiresAt,"活动截止日期"):null;
-  if(expiresAt && expiresAt<recordedAt) throw new InputError("活动截止日期不能早于记录日期。");
-  const productId = v.productId === null ? null : text(v.productId,"产品",80);
-  const productName = v.productName === undefined ? undefined : text(v.productName,"截图商品名",100);
-  if (productId === null && !productName) throw new InputError("未关联型号的价格请保留截图商品名。");
-  return {productId,productName,amountCents:v.amountCents,platform:text(v.platform,"平台",50),store:text(v.store,"店铺",100),
-    kind:choice(v.kind,["deal","reference"] as const,"价格类型"),eligibility:choice(v.eligibility,["public","member","new","region","other"] as const,"适用条件"),
-    conditions:text(v.conditions,"购买条件",800),recordedAt,expiresAt,sourceUrl:priceSourceUrl(v.sourceUrl),sourceLabel:text(v.sourceLabel,"来源名称",100),archived:v.archived===true};
+  return {productId:text(v.productId,"产品",80),amountCents:v.amountCents,recordedAt,sourceUrl:priceSourceUrl(v.sourceUrl),sourceLabel:text(v.sourceLabel,"来源名称",100)};
 }
 export function centsFromInput(value: string) {
   if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(value.trim())) throw new InputError("价格请填写有效金额，最多保留两位小数。");

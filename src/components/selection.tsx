@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "./link";
+import { usePrices } from "./feed";
 import { withBase } from "@/lib/paths";
 import { Check, ChevronUp, Plus, Heart, ArrowRight, X, Scale } from "lucide-react";
 import type { Product } from "@/lib/domain";
@@ -97,7 +98,19 @@ export function useSelection() {
     },
   };
 }
-export function SelectionTray({ products }: { products: TrayProduct[] }) {
+export function useLiveSelection(seed?: Parameters<typeof usePrices>[0]) {
+  const feed = usePrices(seed);
+  const { library } = feed;
+  useEffect(() => {
+    if (library && library.products.some((p) => !validIds.has(p.id))) {
+      for (const p of library.products) validIds.add(p.id);
+      restore();
+    }
+  }, [library]);
+  return feed;
+}
+export function SelectionTray({ products: seed }: { products: TrayProduct[] }) {
+  const products = useLiveSelection().library?.products ?? seed;
   const { ids, toggle, clear, temporary } = useSelection();
   const comparing = !import.meta.env.SSR && location.pathname === withBase("/compare");
   const modal = useRef<HTMLDialogElement>(null);

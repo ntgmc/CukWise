@@ -6,7 +6,7 @@ test("mobile selection manager removes a hidden selection and lets the user repl
   await page.setViewportSize({ width: 320, height: 812 });
   await page.goto(`${base}/products/`);
   await page.locator("astro-island[component-export='ProductExplorer']:not([ssr])").waitFor();
-  await expect(page.locator(".product-card")).toHaveCount(75);
+  await expect(page.locator(".product-card")).toHaveCount(96);
   const names = await page.locator(".product-card h3").allTextContents();
   for (let index = 0; index < 4; index++) await page.locator(".product-card").nth(index).getByRole("button", { name: "加入对比", exact: true }).click();
   const search = page.getByRole("textbox", { name: "搜索产品名称或型号" });

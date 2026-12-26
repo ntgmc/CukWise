@@ -2,33 +2,30 @@ import Link from "./link";
 import { withBase, withoutBase } from "@/lib/paths";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X, ArrowUpRight, Menu, Heart, ChevronRight } from "lucide-react";
-import { searchProducts, type SearchEntry } from "@/lib/search";
+import { usePrices } from "./feed";
+import { searchEntry, searchProducts, type SearchEntry } from "@/lib/search";
 
 const navigation = [
   ["/", "选购首页"],
   ["/products", "产品库"],
   ["/compare", "参数对比"],
-  ["/deals", "好价记录"],
+  ["/deals", "建议好价"],
   ["/recommend", "帮我选"],
   ["/insights", "选购指南"],
 ] as const;
 export function Brand() {
   return (
     <span className="brand">
-      <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
+      <img className="brand-mark" src={`${import.meta.env.BASE_URL}icon.svg`} width="30" height="30" alt="" />
       <span>
-        Cuk<span className="brand-light">Wise</span>
-        <small>酷态科选购指南</small>
+        Watt<span className="brand-light">Pick</span> <small>瓦选</small>
       </span>
     </span>
   );
 }
-export function Header({ products, path }: { products: SearchEntry[]; path: string }) {
+export function Header({ products: seed, path }: { products: SearchEntry[]; path: string }) {
+  const { library } = usePrices();
+  const products = useMemo(() => library?.products.map(searchEntry) ?? seed, [library, seed]);
   const pathname = withoutBase(path).replace(/\/$/, "") || "/";
   const modal = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -86,7 +83,7 @@ export function Header({ products, path }: { products: SearchEntry[]; path: stri
       <header className="site-header">
         <div className="container header-layout">
           <div className="header-main">
-            <Link href="/" aria-label="CukWise 首页">
+            <Link href="/" aria-label="WattPick 瓦选首页">
               <Brand />
             </Link>
             <button className="search-trigger" aria-label="搜索产品" onClick={open}>
@@ -218,7 +215,7 @@ export function Header({ products, path }: { products: SearchEntry[]; path: stri
               <span>
                 {p.name}
                 <small>
-                  {p.model || p.series}
+                  {p.brand} · {p.model || p.series}
                   {p.alias && ` · 目录 ${p.alias.toUpperCase()}`}
                 </small>
               </span>
@@ -228,7 +225,11 @@ export function Header({ products, path }: { products: SearchEntry[]; path: stri
           {results.length === 0 && <p className="empty-small">没有找到这款产品，换个名称或型号试试。</p>}
         </div>
         {matches.length > 8 && (
-          <Link className="text-link" href={`/products?q=${encodeURIComponent(query.trim())}`} onClick={close}>
+          <Link
+            className="text-link"
+            href={`/products?q=${encodeURIComponent(query.trim())}`}
+            onClick={close}
+          >
             查看全部 {matches.length} 款结果
             <ArrowUpRight size={16} />
           </Link>

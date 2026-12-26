@@ -5,6 +5,7 @@
 @import "./catalog.css";
 @import "./detail.css";
 @import "./tools.css";
+@import "./advisor.css";
 
 body { font-variant-numeric: tabular-nums; }
 main, header, footer, .compare-tray { overflow-wrap: anywhere; }

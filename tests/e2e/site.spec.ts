@@ -31,6 +31,7 @@ test("all catalog photos decode locally and official specifications expand", asy
   await page.goto(route("products/"));
   await page.getByLabel("包含限定版本").check();
   await expect(page.locator(".product-card .product-photo")).toHaveCount(88);
+  await expect(page.locator(".product-card .product-diagram")).toHaveCount(21);
   const decoded = await page.locator(".product-card .product-photo").evaluateAll(async images => Promise.all(images.map(async element => {
     const image = element as HTMLImageElement;
     image.loading = "eager";
@@ -145,68 +146,28 @@ test("comparison aligns canonical fields, groups and built-in cables", async ({ 
   expect(errors).toEqual([]);
 });
 
-test("recommendations are local and deals without expiry stay separate from references", async ({ page }) => {
+test("unconfigured recommendations work entirely locally", async ({ page }) => {
   const requests: string[] = [];
   await page.goto(route("recommend/?category=powerbank"));
   await page.locator("astro-island[component-export='RecommendationForm']:not([ssr])").waitFor();
   page.on("request", request => { if (["fetch", "xhr"].includes(request.resourceType())) requests.push(request.url()); });
-  await page.locator("select[name=device]").selectOption("laptop140");
-  await page.locator("input[name=model]").fill("测试笔记本");
-  await page.getByRole("button", { name: "看看适合哪款" }).click();
-  await expect(page.locator(".recommend-result")).not.toHaveCount(0);
-  await expect(page.locator(".recommend-reasons").first()).toContainText("140 W");
+  await page.locator('textarea').fill('140W 笔记本');
+  await page.locator('textarea').press('Enter');
+  await expect(page.locator('.match-row.confirmed').first()).toContainText('140 W');
   expect(requests).toEqual([]);
-  await page.goto(route("deals/"));
-  await expect(page.locator(".deal-card")).toHaveCount(80);
-  await expect(page.locator(".deal-card .badge").first()).toHaveText("好价");
-  await expect(page.locator(".deal-card").first()).toContainText("拼多多 · 百亿补贴店铺");
-  await page.getByRole("button", { name: "当前好价", exact: true }).click();
-  await expect(page.locator(".deal-card")).toHaveCount(29);
-  await expect(page.locator(".deal-card").first()).toContainText("2026年10月25日活动价");
-  await expect(page.locator(".deal-card").first()).toContainText("购买用券：5折减15");
-  await page.getByRole("button", { name: "历史好价", exact: true }).click();
-  await expect(page.locator(".deal-card")).toHaveCount(0);
-  await page.getByRole("button", { name: "参考报价", exact: true }).click();
-  await expect(page.locator(".deal-card")).toHaveCount(51);
-  await expect(page.locator(".deal-card .badge").first()).toHaveText("参考报价");
 });
 
-test("screenshot quotes preserve unmapped names, coupon terms and local sources", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
-  await page.goto(route("deals/"));
-  const cp26 = page.locator(".deal-card").filter({has:page.getByRole("heading", {name:"CP26 电能块·自带线", exact:true})});
-  await expect(cp26).toContainText("¥149");
-  await expect(cp26).not.toContainText("型号待确认");
-  await expect(cp26.getByRole("heading").getByRole("link")).toHaveAttribute("href",`${base}/products/cp26-cable/`);
-  await expect(cp26).toContainText("7折减50或7.5折减50");
-  const source = cp26.getByRole("link", {name:"查看来源"});
-  await expect(source).toHaveAttribute("href", `${base}/images/prices/1025-discount-guide.webp`);
-  const response = await page.request.get((await source.getAttribute("href"))!);
-  expect(response.ok()).toBe(true);
-  expect(response.headers()["content-type"]).toContain("image/webp");
-  await page.getByRole("combobox", {name:"产品分类", exact:true}).selectOption("charger");
-  await expect(cp26).toHaveCount(0);
-  await page.getByRole("combobox", {name:"产品分类", exact:true}).selectOption("all");
-  await page.getByRole("button", {name:"参考报价", exact:true}).click();
-  await expect(page.locator(".deal-card")).toHaveCount(51);
-  await page.goto(route("products/10-charger-se/"));
-  await expect(page.locator(".price-record")).toHaveCount(2);
-  await expect(page.locator(".detail-price")).toContainText("¥70");
-  await expect(page.locator(".detail-price")).not.toContainText("待补充");
-  await expect(page.locator(".price-record").first()).toContainText("2026年10月25日活动价");
-  await expect(page.locator(".price-record").first()).toContainText("拼多多 · 百亿补贴店铺");
-  await expect(page.locator(".price-record").first()).toContainText("购买用券：7折减50或7.5折减50");
-  await expect(page.locator(".price-record").first()).not.toContainText("截至");
-  await expect(page.locator(".price-record .badge").first()).toHaveText("好价");
-  await expect(page.locator(".price-record").first()).toContainText("¥70");
-  await expect(page.locator(".price-chart")).toHaveCount(0);
-  await expect(page.locator("#prices .detail-callout")).toContainText("普通用户好价仅收录了 2026.10.31 一天");
-  await expect(page.locator(".price-record").first()).toContainText("普通用户");
-  await expect(page.locator(".price-record").last()).toContainText("2026年双十一参考价");
-  await expect(page.locator(".price-record").last()).toContainText("¥71");
-  await expect(page.locator(".price-record a").first()).toHaveAttribute("href", `${base}/images/prices/1025-discount-guide.webp`);
-  expect(errors).toEqual([]);
+test('only curated prices are displayed and their source is accessible', async ({ page }) => {
+  await page.goto(route('products/cp26-cable/'));
+  await expect(page.locator('#prices')).toContainText('尚无可靠好价');
+  await page.goto(route('products/10-charger-se/'));
+  await expect(page.locator('#prices')).toContainText('¥70');
+  await expect(page.locator('main')).not.toContainText('¥71');
+  await expect(page.locator('main')).not.toContainText('用券');
+  const source=page.locator('#prices a');
+  await expect(source).toHaveAttribute('href',`${base}/images/prices/1025-discount-guide.webp`);
+  const response=await page.request.get((await source.getAttribute('href'))!);
+  expect(response.headers()['content-type']).toContain('image/webp');
 });
 
 test("catalog filters survive reload and model search finds limited editions", async ({ page }) => {
@@ -214,7 +175,7 @@ test("catalog filters survive reload and model search finds limited editions", a
   await expect(page.getByRole("combobox",{name:"单口 PD 最低功率"})).toHaveValue("100");
   await expect(page.locator(".product-card")).not.toHaveCount(0);
   await expect(page.locator(".product-card").filter({has:page.getByRole("heading",{name:/6号充电器 Mini|6号屏显充 Ultra/})})).toHaveCount(0);
-  await page.getByRole("combobox",{name:"当前好价预算"}).selectOption("10000");
+  await page.getByRole("combobox",{name:"建议好价预算"}).selectOption("10000");
   await expect(page).toHaveURL(/budget=10000/);
   const count=await page.locator(".product-card").count();
   await page.reload();
@@ -231,7 +192,7 @@ test("skip link moves keyboard focus into main content", async ({ page }) => {
   await expect(page.locator("#main")).toBeFocused();
 });
 
-test("buying guides, attributed summaries and official buying links are usable", async ({ page }) => {
+test("guides and summaries show evidence without a purchase flow", async ({ page }) => {
   const errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));
   await page.goto(route("insights/"));
   await expect(page.locator(".guide-card")).toHaveCount(8);
@@ -246,7 +207,7 @@ test("buying guides, attributed summaries and official buying links are usable",
   await page.goto(route("products/6-mini/"));
   await expect(page.locator(".detail-glance")).toContainText("65 W");
   await expect(page.locator("#experiences")).toContainText("小米 90 W，笔记本按 PD 65 W 选");
-  await expect(page.getByRole("link",{name:"官网购买入口",exact:true})).toHaveAttribute("href",/^https:\/\/item\.jd\.com\//);
+  await expect(page.getByRole("link",{name:"官网购买入口",exact:true})).toHaveCount(0);
   await page.goto(route("products/cable-240/"));
   await expect(page.getByRole("link",{name:"查看选购要点"})).toHaveAttribute("href",`${base}/guides/usb-cables/`);
   await expect(page.getByRole("link",{name:"适合我的设备吗"})).toHaveCount(0);

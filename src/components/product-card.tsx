@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { Listing } from "@/data/catalog";
-import { categories, dateLabel, money, publicQuote } from "@/lib/domain";
+import { categories, dateLabel, money } from "@/lib/domain";
 import Link from "./link";
 import { CompareButton, FavoriteButton } from "./selection";
 import { ProductArt } from "./product-art";
@@ -15,8 +15,8 @@ function keyFacts(p: Listing) {
   return facts.length >= 2 ? facts.join(" · ") : p.summary;
 }
 
-export const ProductCard = memo(function ProductCard({ product: p }: { product: Listing }) {
-  const quote = publicQuote(p.prices, p.id);
+export const ProductCard = memo(function ProductCard({ product: p, unavailable }: { product: Listing; unavailable?: boolean }) {
+  const quote = p.price;
   const href = `/products/${p.id}`;
   return (
     <article className="product-card">
@@ -29,7 +29,7 @@ export const ProductCard = memo(function ProductCard({ product: p }: { product: 
       </div>
       <div className="product-card-body">
         <span className="product-model">
-          {p.model || p.series}
+          {p.brand} · {p.model || p.series}
           {p.alias && ` · 目录 ${p.alias}`}
         </span>
         <h3>
@@ -39,13 +39,13 @@ export const ProductCard = memo(function ProductCard({ product: p }: { product: 
         <div className="product-card-bottom">
           {quote ? (
             <Link href={`${href}#prices`}>
-              <strong className="price">¥{money(quote.record.amountCents)}</strong>
+              <strong className="price">¥{money(quote.amountCents)}</strong>
               <small>
-                {quote.label} · {dateLabel(quote.record.recordedAt)}
+                建议好价 · {dateLabel(quote.recordedAt)}
               </small>
             </Link>
           ) : (
-            <span className="price-missing">暂无公开报价</span>
+            <span className="price-missing">{unavailable ? "好价暂不可用" : "暂无建议好价"}</span>
           )}
           <CompareButton product={p} compact />
         </div>

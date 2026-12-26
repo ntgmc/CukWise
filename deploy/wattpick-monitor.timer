@@ -1,0 +1,10 @@
+[Unit]
+Description=Check WattPick availability, storage and recent errors
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=wattpick-ops@monitor.service
+
+[Install]
+WantedBy=timers.target

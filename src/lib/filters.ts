@@ -1,10 +1,10 @@
 import type { Listing } from "../data/catalog";
-import { categories, currentPrice } from "./domain";
+import { categories } from "./domain";
 import { searchProducts } from "./search";
 
 export const powers = ["20", "45", "65", "100", "140"];
 export const budgets = ["5000", "10000", "20000", "30000"];
-export const protocols = ["PD", "PPS", "小米澎湃秒充", "UFCS"];
+export const protocols = ["PD", "PPS", "小米澎湃秒充", "UFCS", "华为超级快充", "SUPERVOOC", "vivo闪充"];
 export const capacities = ["10000", "15000", "20000", "25000"];
 
 export function readFilters(params: URLSearchParams) {
@@ -17,6 +17,7 @@ export function readFilters(params: URLSearchParams) {
     favorites: params.get("favorites") === "1",
     editions: params.get("editions") === "1",
     q: params.get("q") ?? "",
+    brand: params.get("brand") ?? "",
     tag: params.get("tag") ?? "",
     power: option("power", powers),
     budget: option("budget", budgets),
@@ -37,11 +38,12 @@ export function writeFilters(params: URLSearchParams, filters: Filters) {
 }
 
 export function filterListings(products: Listing[], f: Filters, favorites: string[]) {
-  const price = (p: Listing) => currentPrice(p.prices, p.id)?.amountCents ?? Infinity;
+  const price = (p: Listing) => p.price?.amountCents ?? Infinity;
   const filtered = searchProducts(products, f.q).filter(
     (p) =>
       (f.category === "all" || p.category === f.category) &&
       (!f.favorites || favorites.includes(p.id)) &&
+      (!f.brand || p.brand === f.brand) &&
       (!f.tag || p.tags.includes(f.tag)) &&
       (f.editions || f.favorites || f.q.trim() || !p.baseProductId) &&
       (!f.power || (p.pdOutputW ?? 0) >= Number(f.power)) &&
@@ -57,10 +59,7 @@ export function filterListings(products: Listing[], f: Filters, favorites: strin
     case "pd":
       return filtered.sort((a, b) => (b.pdOutputW ?? 0) - (a.pdOutputW ?? 0));
     case "price":
-      return filtered
-        .map((p) => ({ p, price: price(p) }))
-        .sort((a, b) => a.price - b.price)
-        .map((row) => row.p);
+      return filtered.sort((a,b) => price(a) - price(b));
     default:
       return filtered;
   }

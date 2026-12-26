@@ -1,15 +1,25 @@
 import { getProducts, getPrices, getReadings } from "../src/data/catalog";
 import { catalogCoverage } from "../src/lib/coverage";
 import { baseSpecs, categories } from "../src/lib/domain";
+import { devices } from "../src/data/devices";
+import { outputs } from "../src/data/outputs";
 
 const report = catalogCoverage(getProducts(), getPrices(), getReadings());
 const labels = new Map<string, string>(baseSpecs);
-console.log("# CukWise 数据维护清单\n");
-console.log("数量按标准产品统计，限定版本单列。报价包含参考价；当前好价仅统计已关联型号的普通用户记录。外部资料含评测、拆解、视频、选购与新品报道，不等于全部经过独立实测。\n");
-console.log("| 品类 | 标准产品 | 限定版本 | 有报价 | 有当前好价 | 有外部资料 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |");
-for (const row of report.categories) console.log(`| ${categories[row.category]} | ${row.total} | ${row.editions} | ${row.priced} | ${row.deals} | ${row.researched} |`);
-console.log("\n## 待核实的选购参数\n\n这里只列与品类选购直接相关的缺项。未知值不等于错误；限定版没有单独公开的数值继续保留未知。数据线与配件不因缺少重量或独立评测被列为核心参数缺失。\n");
-if (!report.gaps.length) console.log("当前没有已登记的核心参数缺项。");
-for (const { product, missing } of report.gaps) console.log(`- ${product.name}（${product.model} / ${product.id}）：${missing.map(key => labels.get(key) ?? key).join("、")}。来源：${product.sourceUrl}`);
-console.log("\n## 尚未关联型号的报价\n\n需核对原图的版本、线长、套装后关联，不根据价格或简称猜测型号。\n");
-for (const price of report.ambiguousPrices) console.log(`- ${price.id}：${price.productName}；${price.recordedAt}；${price.sourceUrl}`);
+console.log("# WattPick 瓦选数据维护清单\n\n除限定版列外均按标准款统计。外部资料包含评测、拆解、视频和报道。\n");
+console.log("| 品类 | 品牌 | 标准款 | 限定版 | 建议好价 | 外部资料 |\n| --- | ---: | ---: | ---: | ---: | ---: |");
+for (const r of report.categories)
+  console.log(
+    `| ${categories[r.category]} | ${r.brands} | ${r.total} | ${r.editions} | ${r.priced} | ${r.researched} |`,
+  );
+const rules = Object.values(outputs);
+console.log(
+  `\n设备与通用需求 ${devices.length} 条。已核对部分单口档位 ${rules.filter((x) => x.single.length).length} 款，有同充分配 ${rules.filter((x) => x.simultaneous?.length).length} 款，其中逐口同充 PD 档齐全 ${rules.filter((x) => x.simultaneous?.some((group) => group.every((p) => p.pd))).length} 款。`,
+);
+console.log("\n## 待核实参数\n");
+for (const { product: p, missing } of report.gaps)
+  console.log(
+    `- ${p.brand} ${p.model}（${p.id}） ${missing.map((k) => labels.get(k) ?? k).join("、")} ${p.sourceUrl}`,
+  );
+console.log(`\n## ${report.missingPrices.length} 款充电器与充电宝缺建议好价\n`);
+console.log(report.missingPrices.map((p) => `${p.brand} ${p.model}`).join("、"));

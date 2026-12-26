@@ -17,8 +17,10 @@ import { useSelection } from "./selection";
 import { ProductCard } from "./product-card";
 import { EmptyState } from "./ui";
 import Link from "./link";
+import { useListings } from "./price-feed";
 
-export function ProductExplorer({ products }: { products: Listing[] }) {
+export function ProductExplorer({ products: seed }: { products: Listing[] }) {
+  const { products, message } = useListings(seed);
   const [filters, setFilters] = useState(defaults);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { favorites } = useSelection();
@@ -42,6 +44,7 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
   const searching = search !== filters.q;
   const {
     category,
+    brand,
     q,
     tag,
     editions,
@@ -58,16 +61,18 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
   }
   const noFavorites = onlyFavorites && favorites.length === 0;
   const selected = [
+    brand,
     tag,
     editions && "包含限定版本",
     power && `单口 PD ≥ ${power} W`,
     protocol,
     capacity && `容量 ≥ ${capacity} mAh`,
-    budget && `当前好价 ≤ ¥${Number(budget) / 100}`,
+    budget && `建议好价 ≤ ¥${Number(budget) / 100}`,
   ].filter(Boolean);
   const active = category !== "all" || q || selected.length > 0 || sort !== "default";
   return (
     <>
+      {message && <p role="status">{message}</p>}
       <div className="catalog-toolbar">
         <div className="input-search">
           <Search size={18} />
@@ -97,7 +102,7 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
             <option value="weight">重量从轻到重</option>
             <option value="power">标称输出从高到低</option>
             <option value="pd">单口 PD 从高到低</option>
-            <option value="price">当前好价从低到高</option>
+            <option value="price">建议好价从低到高</option>
           </select>
         </label>
       </div>
@@ -171,6 +176,12 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
             </label>
           </div>
           <div className="catalog-advanced">
+            <label>品牌
+              <select value={brand} onChange={e=>update({brand:e.target.value})}>
+                <option value="">全部品牌</option>
+                {[...new Set(products.map(p=>p.brand))].map(b=><option key={b}>{b}</option>)}
+              </select>
+            </label>
             <label>
               单口 PD 至少
               <select
@@ -211,9 +222,9 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
               </select>
             </label>
             <label>
-              当前好价上限
+              建议好价上限
               <select
-                aria-label="当前好价预算"
+                aria-label="建议好价预算"
                 value={budget}
                 onChange={(e) => update({ budget: e.target.value })}
               >
@@ -230,11 +241,11 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
       </div>
       <div className="results-line" aria-busy={searching}>
         <span aria-live="polite">
-          找到 {filtered.length} 款{onlyFavorites ? "收藏 · 收藏保存在当前浏览器" : "产品"}
+          {budget && message ? "预算筛选暂不可用" : `找到 ${filtered.length} 款${onlyFavorites ? "收藏 · 收藏保存在当前浏览器" : "产品"}`}
         </span>
         <span>
           {budget || sort === "price"
-            ? "仅按普通用户好价计算，参考价不参与"
+            ? "仅按建议入手价比较"
             : q.trim() || onlyFavorites
               ? "搜索和收藏含限定版"
               : "最多对比 4 款"}
@@ -243,19 +254,19 @@ export function ProductExplorer({ products }: { products: Listing[] }) {
       {filtered.length ? (
         <div className="product-grid" inert={searching}>
           {filtered.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} unavailable={!!message} />
           ))}
         </div>
       ) : (
         <EmptyState
           title={
-            noFavorites ? "还没有收藏产品" : onlyFavorites ? "没有符合条件的收藏" : "没有找到符合条件的产品"
+            budget && message ? "暂时无法核对预算" : noFavorites ? "还没有收藏产品" : onlyFavorites ? "没有符合条件的收藏" : "没有找到符合条件的产品"
           }
           description={
             noFavorites
               ? "点击产品旁的爱心，下次用同一浏览器就能接着挑。"
               : budget
-                ? "没有报价或仅有参考价的产品不会出现在预算筛选中。"
+                ? message || "暂无建议好价的型号不参与预算筛选。"
                 : "试试减少筛选条件，或换一个名称、型号。"
           }
           href={noFavorites ? "/products" : undefined}
